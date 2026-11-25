@@ -30,6 +30,13 @@ import {
  *
  * And the URIs keep their `u` for upsilon (`psuchê`), which is no longer the
  * library's default.
+ *
+ * Moving to 1.0.0-rc.13 (cf. `claude/greek-conversion-rc13.md`) changes the
+ * search keys of one query only, for the better: `chhoi` is read as χοἱ (the
+ * `h` of a rough breathing before the diphthong), no longer as χὁι. Morpheus
+ * gets a plain `s` for every sigma, as before (`finalSigma: "contextual"`):
+ * the library now notes by default a sigma whose shape contradicts its place
+ * (`λογοσ` → `logos1`), as the final σ of a search key.
  */
 
 test("normalizeUri: diacritics removed, rough breathing and long vowels kept", () => {
@@ -57,6 +64,8 @@ test("queryToGreek: transliteration", () => {
     "ἐκσαγηνεύω"
   );
   assertEquals(nfc(queryToGreek("Háidēs", "transliteration")), "Ἅιδης");
+  // The `h` of a rough breathing, before the diphthong.
+  assertEquals(nfc(queryToGreek("chhoi", "transliteration")), "χοἱ");
 });
 
 test("toMorpheusBetaCode: Perseus Beta Code", () => {
@@ -64,6 +73,9 @@ test("toMorpheusBetaCode: Perseus Beta Code", () => {
   assertEquals(toMorpheusBetaCode("Ἀθῆναι"), "*)aqh=nai");
   assertEquals(toMorpheusBetaCode("ᾧ"), "w(=|");
   assertEquals(toMorpheusBetaCode("Ἅιδης"), "*(/aidhs");
+  // A plain `s`, whatever the shape of the sigma.
+  assertEquals(toMorpheusBetaCode("λογοσ"), "logos");
+  assertEquals(toMorpheusBetaCode("Ἐράςιππος"), "*)era/sippos");
 });
 
 test("fromMorpheusBetaCode, lemmaToGreek: Morpheus' words in Greek", () => {

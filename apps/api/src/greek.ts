@@ -5,7 +5,7 @@
  * changes.
  */
 
-import { convert, type Format, reencode } from "@humanities/greek-conversion";
+import { convert, type Format, prepareOptions, reencode } from "@humanities/greek-conversion";
 
 export type { Format };
 
@@ -25,9 +25,17 @@ export function queryToGreek(
   return convert(query, inputMode, "greek", { transliteration: TRANSLITERATION });
 }
 
-/** A Greek form in the Beta Code Morpheus reads (Perseus: lowercase ASCII). */
+/**
+ * The Beta Code options for Morpheus: Perseus (lowercase ASCII), with a plain
+ * `s` for every sigma (`finalSigma: "contextual"`), which Morpheus reads; by
+ * default, the library notes a sigma whose shape contradicts its place (`s1`,
+ * `s2`), as a search key's final σ (`λογοσ` → `logos1`).
+ */
+const MORPHEUS_BETA_CODE = prepareOptions({ preset: "perseus", greek: { finalSigma: "contextual" } });
+
+/** A Greek form in the Beta Code Morpheus reads. */
 export function toMorpheusBetaCode(form: string): string {
-  return convert(form, "greek", "beta-code", { preset: "perseus" });
+  return convert(form, "greek", "beta-code", MORPHEUS_BETA_CODE);
 }
 
 /**
