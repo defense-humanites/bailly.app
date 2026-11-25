@@ -24,7 +24,7 @@ const GREEK_RUN = /[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿̀-ͯ]*\.?/gu;
  * @example transliterateGreek("λόγος") // "logos"
  */
 export function transliterateGreek(greek: string): string {
-  const prepared = greek.replace(/ϐ/g, "β").replace(/·/g, "§").replace(/·/g, "¤");
+  const prepared = greek.replace(/·/g, "§").replace(/·/g, "¤");
   return convert(prepared, greekReader, transliterationWriter, alaLcAncient)
     .replace(/§/g, "·")
     .replace(/¤/g, "·");
