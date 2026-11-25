@@ -147,6 +147,8 @@ test("normalizes Greek (typed or pasted)", () => {
   expect(toSearchGreek("λόγος")).toBe("λόγος");
   expect(toSearchGreek("ἄνθρωπος")).toBe("ἄνθρωπος");
   expect(toSearchGreek("ά")).toBe("ά"); // Oxia → tonos (NFC).
+  // Marks other than Beta Code's kept in their order (a macron, then an acute).
+  expect(toSearchGreek("ᾱ́")).toBe("ᾱ́");
   expect(normalizeSearchGreek("ϐιοσ ϲωμα")).toBe("βιος σωμα");
   expect(normalizeSearchGreek("λογοςα")).toBe("λογοσα");
 });

@@ -65,6 +65,13 @@ const WILDCARDS = /[?*]/;
 const PENDING_DIACRITICS = new RegExp(`[${[...DIACRITICS_BY_FORM.keys()].filter(form => !/\p{M}/u.test(form)).join("")}]`, "gu");
 
 /**
+ * What `applyDiacritics` has to apply: a Beta Code diacritic (the keys of
+ * `DIACRITICS`), a spacing form waiting for its letter, or a capital mark.
+ * Most keystrokes have none (a letter typed after Greek already converted).
+ */
+const TO_APPLY = new RegExp(String.raw`[)(+/\\=|*]|${PENDING_DIACRITICS.source}`, "u");
+
+/**
  * What makes a `*` a wildcard rather than a capital mark: a letter, a mark or
  * a wildcard before it.
  */
@@ -119,9 +126,11 @@ const accepts = (letter: Letter, diacritic: Diacritic): boolean =>
   && !letter.diacritics.some(({ class: c }) => c === diacritic.class);
 
 const renderLetter = (letter: Letter): string =>
-  letter.base
-  + CLASS_ORDER.map(c => letter.diacritics.find(d => d.class === c)?.mark ?? "").join("")
-  + letter.others;
+  !letter.diacritics.length && !letter.others
+    ? letter.base
+    : letter.base
+      + CLASS_ORDER.map(c => letter.diacritics.find(d => d.class === c)?.mark ?? "").join("")
+      + letter.others;
 
 /**
  * The spacing forms of diacritics that didn't find a letter.
@@ -137,8 +146,12 @@ const renderAlone = (diacritics: Diacritic[]): string =>
  *   form (`᾿`), as after the capital mark (`*` + `)` → `*᾿`); the next letter
  *   takes it (`*᾿` + `α` → `Ἀ`), unless it can't (`᾿` + `σ` → `᾿σ`) or the
  *   next character isn't a letter: the spacing form then stays alone.
+ * Without anything to apply (cf. `TO_APPLY`), the text is only normalized:
+ * the marks already on their letters stay there.
  */
 function applyDiacritics(text: string): string {
+  if (!TO_APPLY.test(text)) return text.normalize("NFC");
+
   const output: (string | Letter)[] = [];
   // (Not narrowed to `null`: `flush` resets it.)
   let pending = null as Pending | null;
