@@ -22,7 +22,9 @@
   const letters = Array.from("αβγδεζηθικλμνξοπρστυφχψω", greek => greek).map((greek, index) => ({
     name: NAMES[index]!,
     greek: `${greek}${greek === "σ" ? " ς" : ""}`,
-    betaCode: convert(greek, "greek", "beta-code"),
+    // The sigma converted in its final form: alone, a medial sigma is out of
+    // place, which the library notes (`s1`).
+    betaCode: convert(greek === "σ" ? "ς" : greek, "greek", "beta-code"),
     transliteration: [CIRCUMFLEXED[greek], convert(greek, "greek", "transliteration"), VARIANTS[greek]].filter(Boolean).join(", "),
   }));
 

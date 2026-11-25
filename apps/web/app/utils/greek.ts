@@ -3,10 +3,13 @@ import { convert } from "@humanities/greek-conversion";
 /**
  * A run of Greek letters (with their combining diacritics, if decomposed),
  * e.g. a word: the text around it (French, punctuation, spaces) is kept as is.
+ * A period after it goes with it: the library writes a capital consonant alone
+ * in full capitals (`Θ` → `TH`, a letter name), but an abbreviated initial
+ * with its first letter only (`Θ.` → `Th.`).
  */
 // The combining diacritics are listed on purpose (decomposed Greek).
 // eslint-disable-next-line no-misleading-character-class
-const GREEK_RUN = /[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿̀-ͯ]*/gu;
+const GREEK_RUN = /[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿̀-ͯ]*\.?/gu;
 
 /**
  * Transliterates Greek (ALA-LC), keeping the ano teleia and the middle dot
