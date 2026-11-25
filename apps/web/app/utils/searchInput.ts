@@ -1,4 +1,7 @@
-import { convert } from "@humanities/greek-conversion";
+import { convert } from "@humanities/greek-conversion/core";
+import { betaCodeReader } from "@humanities/greek-conversion/beta-code";
+import { greekReader, greekWriter } from "@humanities/greek-conversion/greek";
+import { transliterationReader, transliterationWriter } from "@humanities/greek-conversion/transliteration";
 import { GREEK_LETTER, normalizeSearchGreek } from "#shared/utils/searchGreek";
 import { InputMode } from "~/enums";
 
@@ -209,7 +212,7 @@ function applyDiacritics(text: string): string {
  */
 export function toSearchGreek(input: string): string {
   return normalizeSearchGreek(applyDiacritics(
-    input.replace(POSITION_METACHARACTERS, "").replace(PSI_AS_PS, (_, pi: string) => (pi === "Π" ? "*y" : "y")).replace(BETA_CODE_LETTERS, run => convert(run, "beta-code", "greek")),
+    input.replace(POSITION_METACHARACTERS, "").replace(PSI_AS_PS, (_, pi: string) => (pi === "Π" ? "*y" : "y")).replace(BETA_CODE_LETTERS, run => convert(run, betaCodeReader, greekWriter)),
   ));
 }
 
@@ -293,7 +296,7 @@ export function toLookupQuery(input: string, inputMode: InputMode): string {
   const segments = input.replace(POSITION_METACHARACTERS, "").split(/([?*])/);
   const greek = segments.map((segment, index) => {
     if (index % 2) return segment;
-    const converted = convert(segment, "transliteration", "greek");
+    const converted = convert(segment, transliterationReader, greekWriter);
     // Within a word, no breathing (added to the vowel starting a segment).
     const before = segments.slice(0, index).join("").replace(/[?*]/g, "");
     return before && !/\s$/.test(before)
@@ -324,6 +327,6 @@ export function toTransliteratedInput(input: string): string {
  */
 export function convertSearchInput(input: string, inputMode: InputMode): string {
   return inputMode === InputMode.Transliteration
-    ? convert(toSearchQuery(input), "greek", "transliteration")
+    ? convert(toSearchQuery(input), greekReader, transliterationWriter)
     : toLookupQuery(input, InputMode.Transliteration);
 }

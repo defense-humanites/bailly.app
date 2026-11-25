@@ -1,6 +1,5 @@
 <script setup lang="ts">
   import { deferMount } from "~/utils/deferredMount";
-  import { convert } from "@humanities/greek-conversion";
   import type { OutlineItem, SenseStep } from "~/utils/sensePath";
 
   definePageMeta({
@@ -275,7 +274,7 @@
   usePreloadBoldFace();
 
   useSeoMeta({
-    title: `${plainGreek(entry.word)} (${convert(entry.word, "greek", "transliteration", { preset: "ala-lc-ancient" })})`,
+    title: `${plainGreek(entry.word)} (${transliterateGreek(entry.word)})`,
     description: entry.excerpt,
   });
 

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-  import { convert } from "@humanities/greek-conversion";
+  import { convert } from "@humanities/greek-conversion/core";
+  import { betaCodeWriter } from "@humanities/greek-conversion/beta-code";
+  import { greekReader } from "@humanities/greek-conversion/greek";
+  import { transliterationWriter } from "@humanities/greek-conversion/transliteration";
 
   /**
    * The correspondence of the Greek letters with the two input modes (cf.
@@ -24,8 +27,8 @@
     greek: `${greek}${greek === "σ" ? " ς" : ""}`,
     // The sigma converted in its final form: alone, a medial sigma is out of
     // place, which the library notes (`s1`).
-    betaCode: convert(greek === "σ" ? "ς" : greek, "greek", "beta-code"),
-    transliteration: [CIRCUMFLEXED[greek], convert(greek, "greek", "transliteration"), VARIANTS[greek]].filter(Boolean).join(", "),
+    betaCode: convert(greek === "σ" ? "ς" : greek, greekReader, betaCodeWriter),
+    transliteration: [CIRCUMFLEXED[greek], convert(greek, greekReader, transliterationWriter), VARIANTS[greek]].filter(Boolean).join(", "),
   }));
 
   /**

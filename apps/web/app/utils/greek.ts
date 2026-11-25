@@ -1,4 +1,11 @@
-import { convert } from "@humanities/greek-conversion";
+// The library's `core` entry point, with the readers, writers and presets used
+// only (also in `searchInput.ts`, `ConversionTable.vue`): a lighter bundle than
+// `convert()` from the main entry point, which brings every format and the
+// validation of the options.
+import { convert } from "@humanities/greek-conversion/core";
+import { greekReader } from "@humanities/greek-conversion/greek";
+import { alaLcAncient } from "@humanities/greek-conversion/presets";
+import { transliterationWriter } from "@humanities/greek-conversion/transliteration";
 
 /**
  * A run of Greek letters (with their combining diacritics, if decomposed),
@@ -18,7 +25,7 @@ const GREEK_RUN = /[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿̀-ͯ]*\.?/gu;
  */
 export function transliterateGreek(greek: string): string {
   const prepared = greek.replace(/ϐ/g, "β").replace(/·/g, "§").replace(/·/g, "¤");
-  return convert(prepared, "greek", "transliteration", { preset: "ala-lc-ancient" })
+  return convert(prepared, greekReader, transliterationWriter, alaLcAncient)
     .replace(/§/g, "·")
     .replace(/¤/g, "·");
 }
