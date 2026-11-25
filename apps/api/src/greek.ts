@@ -64,12 +64,15 @@ function toDiphthong(betaCode: string): string {
 }
 
 /**
- * A lemma of Morpheus (digits of homonyms removed) in Greek, to find its entry in
- * the dictionary (cf. `getMorpheusLemmaSearchKey()`): without quantity marks, an
- * initial diphthong as the Bailly writes it.
+ * A lemma of Morpheus in Greek, to find its entry in the dictionary (cf.
+ * `getMorpheusLemmaSearchKey()`): without its homonym number (`ei)mi/1`), nor
+ * the TLG Beta Code sign of a form that LSJ assumes, unattested (`fla/zw%2`,
+ * `%2` being the asterisk of LSJ's *φλάζω; `%`, a dagger), nor quantity marks;
+ * an initial diphthong as the Bailly writes it.
  */
 export function lemmaToGreek(lemma: string): string {
-  return convert(toDiphthong(lemma.replace(/[_^]/g, "")), "beta-code", "greek");
+  const word = lemma.replace(/(?:%\d*|\d+)$/, "").replace(/[_^]/g, "");
+  return convert(toDiphthong(word), "beta-code", "greek");
 }
 
 /**

@@ -90,6 +90,11 @@ test("fromMorpheusBetaCode, lemmaToGreek: Morpheus' words in Greek", () => {
   assertEquals(nfc(lemmaToGreek("e)u/klwstos")), "εὔκλωστος");
   assertEquals(nfc(lemmaToGreek("o)isto/s")), "οἰστός");
   assertEquals(nfc(lemmaToGreek("a)i/+ssw")), "ἀΐσσω");
+  // Without the homonym number, nor the TLG sign of a form LSJ assumes (`%2`,
+  // the asterisk of *φλάζω; `%`, a dagger).
+  assertEquals(nfc(lemmaToGreek("ei)mi/1")), "εἰμί");
+  assertEquals(nfc(lemmaToGreek("fla/zw%2")), "φλάζω");
+  assertEquals(nfc(lemmaToGreek("fe/nw%")), "φένω");
 });
 
 test("GET /lookup?inputMode=betacode: a headword in ἐκσ- is found", async () => {

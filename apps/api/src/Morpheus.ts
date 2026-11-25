@@ -290,7 +290,7 @@ export class Morpheus {
 
     return Object.fromEntries(
       Object.entries(grouped).map(([lemma, values]) => {
-        const greekLemma = lemmaToGreek(lemma.replace(/\d+$/, ""));
+        const greekLemma = lemmaToGreek(lemma);
 
         return [`${greekLemma}|${surfaceForm}`, values ?? []];
       })
