@@ -17,12 +17,17 @@ export type { Format };
  */
 const TRANSLITERATION = { upsilon: "u" } as const;
 
+// The options of each conversion are prepared once (`prepareOptions`): the
+// library otherwise checks and resolves an object of options at each call.
+
+const QUERY = prepareOptions({ transliteration: TRANSLITERATION });
+
 /** A query typed in Beta Code or in transliteration, in Greek (`GET /lookup`). */
 export function queryToGreek(
   query: string,
   inputMode: "beta-code" | "transliteration"
 ): string {
-  return convert(query, inputMode, "greek", { transliteration: TRANSLITERATION });
+  return convert(query, inputMode, "greek", QUERY);
 }
 
 /**
@@ -75,14 +80,16 @@ export function lemmaToGreek(lemma: string): string {
   return convert(toDiphthong(word), "beta-code", "greek");
 }
 
+const URI = prepareOptions({
+  diacritics: { all: "remove", roughBreathing: "preserve" },
+  transliteration: { ...TRANSLITERATION, longVowels: "circumflex" }
+});
+
 /**
  * A malformed URI in the form of the dictionary's URIs (e.g. "hódos" or "hēmera"
  * for "hodos" and "hêmera"): every diacritic removed but the rough breathing's
  * `h`, long vowels with a circumflex.
  */
 export function normalizeUri(uri: string): string {
-  return reencode(uri, "transliteration", {
-    diacritics: { all: "remove", roughBreathing: "preserve" },
-    transliteration: { ...TRANSLITERATION, longVowels: "circumflex" }
-  });
+  return reencode(uri, "transliteration", URI);
 }
