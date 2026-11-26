@@ -17,7 +17,7 @@ test("transliterateText: the Greek only", () => {
 
 test("transliterateText: an abbreviated initial, a letter alone", () => {
   expect(transliterateText("ἡ Θ. Anth. App. 94")).toBe("hē Th. Anth. App. 94");
-  expect(transliterateText("Θ, ϑ, θ (θῆτα)")).toBe("TH, th, th (thēta)");
+  expect(transliterateText("Θ, ϑ, θ (θῆτα)")).toBe("Th, th, th (thēta)");
 });
 
 test("transliterateHtml: the text, not the tags", () => {

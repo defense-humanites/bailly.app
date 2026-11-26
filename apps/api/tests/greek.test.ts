@@ -36,7 +36,9 @@ import {
  * `h` of a rough breathing before the diphthong), no longer as χὁι. Morpheus
  * gets a plain `s` for every sigma, as before (`finalSigma: "contextual"`):
  * the library now notes by default a sigma whose shape contradicts its place
- * (`λογοσ` → `logos1`), as the final σ of a search key.
+ * (`λογοσ` → `logos1`), as the final σ of a search key. Moving to 1.0.0-rc.14
+ * changes nothing (`claude/greek-conversion-rc13.md`): a lone capital of the
+ * URIs, which rc.13 wrote in full capitals (`TH`), is `Th` again.
  */
 
 test("normalizeUri: diacritics removed, rough breathing and long vowels kept", () => {
