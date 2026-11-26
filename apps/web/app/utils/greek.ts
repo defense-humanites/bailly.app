@@ -1,34 +1,10 @@
-// The library's `core` entry point, with the readers, writers and presets used
-// only (also in `searchInput.ts`, `ConversionTable.vue`): a lighter bundle than
-// `convert()` from the main entry point, which brings every format and the
+// The library's `core` entry point, with the writers and presets used only
+// (also in `searchInput.ts`, `ConversionTable.vue`): a lighter bundle than the
+// functions of the main entry point, which bring every format and the
 // validation of the options.
-import { convert } from "@humanities/greek-conversion/core";
-import { greekReader } from "@humanities/greek-conversion/greek";
+import { convertGreekPassages } from "@humanities/greek-conversion/core";
 import { alaLcAncient } from "@humanities/greek-conversion/presets";
 import { transliterationWriter } from "@humanities/greek-conversion/transliteration";
-
-/**
- * A run of Greek letters (with their combining diacritics, if decomposed),
- * e.g. a word: the text around it (French, punctuation, spaces) is kept as is.
- * A period after it goes with it: the library writes a capital consonant alone
- * in full capitals (`Θ` → `TH`, a letter name), but an abbreviated initial
- * with its first letter only (`Θ.` → `Th.`).
- */
-// The combining diacritics are listed on purpose (decomposed Greek).
-// eslint-disable-next-line no-misleading-character-class
-const GREEK_RUN = /[Ͱ-Ͽἀ-῿][Ͱ-Ͽἀ-῿̀-ͯ]*\.?/gu;
-
-/**
- * Transliterates Greek (ALA-LC), keeping the ano teleia and the middle dot
- * (·), which the library would turn into semicolons.
- * @example transliterateGreek("λόγος") // "logos"
- */
-export function transliterateGreek(greek: string): string {
-  const prepared = greek.replace(/·/g, "§").replace(/·/g, "¤");
-  return convert(prepared, greekReader, transliterationWriter, alaLcAncient)
-    .replace(/§/g, "·")
-    .replace(/¤/g, "·");
-}
 
 /**
  * Greek for the browser's own text (the window's title, its native
@@ -41,11 +17,18 @@ export function plainGreek(text: string): string {
 }
 
 /**
- * Transliterates the Greek of a text, e.g. an excerpt, leaving the rest.
+ * Transliterates the Greek of a text (ALA-LC), e.g. a headword or an excerpt,
+ * leaving the rest as it is, its punctuation included (the French `;`, the
+ * middle dot of the headwords: `λογο·τέχνης` → `logo·technēs`; an ano teleia
+ * too, as the middle dot that NFC makes it, where the library would write a
+ * semicolon). The library
+ * sees the whole text: a capital before a period is an initial (`Θ.` →
+ * `Th.`), a capital on its own takes the case of the words around it (`Θ, θ`
+ * → `Th, th`).
  * @example transliterateText("λόγος, ου (ὁ) parole") // "logos, ou (ho) parole"
  */
 export function transliterateText(text: string): string {
-  return text.replace(GREEK_RUN, transliterateGreek);
+  return convertGreekPassages(text.normalize("NFC"), transliterationWriter, alaLcAncient);
 }
 
 /**

@@ -1,18 +1,24 @@
 import { expect, test } from "vitest";
-import { transliterateGreek, transliterateHtml, transliterateText } from "../../app/utils/greek";
+import { transliterateHtml, transliterateText } from "../../app/utils/greek";
 
-test("transliterateGreek", () => {
-  expect(transliterateGreek("λόγος")).toBe("logos");
-  expect(transliterateGreek("ϐίος")).toBe("bios");
-  // The ano teleia and the middle dot are kept.
-  expect(transliterateGreek("ἔργα·")).toBe("erga·");
-  expect(transliterateGreek("λογο·τέχνης")).toBe("logo·technēs");
+test("transliterateText: a headword", () => {
+  expect(transliterateText("λόγος")).toBe("logos");
+  expect(transliterateText("ϐίος")).toBe("bios");
+  // The ano teleia and the middle dot are kept (the ano teleia as the middle
+  // dot that NFC makes it).
+  expect(transliterateText("ἔργα·")).toBe("erga·");
+  expect(transliterateText("λογο·τέχνης")).toBe("logo·technēs");
 });
 
 test("transliterateText: the Greek only", () => {
   expect(transliterateText("λογο·τέχνης, ου (ὁ) habile artisan de paroles"))
     .toBe("logo·technēs, ou (ho) habile artisan de paroles");
   expect(transliterateText("Étym. à propos")).toBe("Étym. à propos");
+});
+
+test("transliterateText: the punctuation of the text as it is", () => {
+  expect(transliterateText("Voir λόγος ; cf. Θ. Δημητρίου.")).toBe("Voir logos ; cf. Th. Dēmētriou.");
+  expect(transliterateText("§ 3 λόγος")).toBe("§ 3 logos");
 });
 
 test("transliterateText: an abbreviated initial, a letter alone", () => {

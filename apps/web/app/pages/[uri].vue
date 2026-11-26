@@ -274,7 +274,7 @@
   usePreloadBoldFace();
 
   useSeoMeta({
-    title: `${plainGreek(entry.word)} (${transliterateGreek(entry.word)})`,
+    title: `${plainGreek(entry.word)} (${transliterateText(entry.word)})`,
     description: entry.excerpt,
   });
 
