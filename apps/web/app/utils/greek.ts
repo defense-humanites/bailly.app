@@ -2,9 +2,16 @@
 // (also in `searchInput.ts`, `ConversionTable.vue`): a lighter bundle than the
 // functions of the main entry point, which bring every format and the
 // validation of the options.
-import { convertGreekPassages } from "@humanities/greek-conversion/core";
-import { alaLcAncient } from "@humanities/greek-conversion/presets";
+import { convertGreekPassages, prepareOptions } from "@humanities/greek-conversion/core";
 import { transliterationWriter } from "@humanities/greek-conversion/transliteration";
+
+/**
+ * ALA-LC (Ancient Greek), the numerals left in letters (`θʹ` → `thʹ`, `͵θ` →
+ * `͵th`): written in figures, as the preset does (`9`, `9000`), the entries of
+ * the letters said « comme chiffre, 9 = 9 ». Prepared once (`prepareOptions`,
+ * some 2.8 kB with gzip: a prepared preset of the library may replace it).
+ */
+const TRANSLITERATION = prepareOptions({ preset: "ala-lc-ancient", text: { numerals: "alphabetic" } });
 
 /**
  * Greek for the browser's own text (the window's title, its native
@@ -28,7 +35,7 @@ export function plainGreek(text: string): string {
  * @example transliterateText("λόγος, ου (ὁ) parole") // "logos, ou (ho) parole"
  */
 export function transliterateText(text: string): string {
-  return convertGreekPassages(text.normalize("NFC"), transliterationWriter, alaLcAncient);
+  return convertGreekPassages(text.normalize("NFC"), transliterationWriter, TRANSLITERATION);
 }
 
 /**

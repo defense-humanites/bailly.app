@@ -26,6 +26,10 @@ test("transliterateText: an abbreviated initial, a letter alone", () => {
   expect(transliterateText("Θ, ϑ, θ (θῆτα)")).toBe("Th, th, th (thēta)");
 });
 
+test("transliterateText: the numerals in letters", () => {
+  expect(transliterateText("comme chiffre, θʹ = 9, ͵θ = 9000")).toBe("comme chiffre, thʹ = 9, ͵th = 9000");
+});
+
 test("transliterateHtml: the text, not the tags", () => {
   expect(transliterateHtml(`<span class="grec" title="λόγος"><a href="/ho_(1)">ὁ</a></span> λ. <a data-linked-entries="hai_(1)">αἱ</a>`))
     .toBe(`<span class="grec" title="λόγος"><a href="/ho_(1)">ho</a></span> l. <a data-linked-entries="hai_(1)">hai</a>`);
