@@ -28,6 +28,8 @@ test("transliterateText: an abbreviated initial, a letter alone", () => {
 
 test("transliterateText: the numerals in letters", () => {
   expect(transliterateText("comme chiffre, θʹ = 9, ͵θ = 9000")).toBe("comme chiffre, thʹ = 9, ͵th = 9000");
+  // The Greek numeral sign (U+0374), as NFC writes it (U+02B9).
+  expect(transliterateText("ιβ\u0374")).toBe("ib\u02B9");
 });
 
 test("transliterateHtml: the text, not the tags", () => {
