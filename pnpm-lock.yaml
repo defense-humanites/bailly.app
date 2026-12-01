@@ -165,8 +165,8 @@ settings:
 catalogs:
   default:
     '@humanities/greek-conversion':
-      specifier: 1.0.0-rc.14
-      version: 1.0.0-rc.14
+      specifier: 1.0.0-rc.17
+      version: 1.0.0-rc.17
     '@types/node':
       specifier: ^24.19.2
       version: 24.19.2
@@ -197,7 +197,7 @@ importers:
         version: 2.1.6(hono@4.13.17)
       '@humanities/greek-conversion':
         specifier: 'catalog:'
-        version: 1.0.0-rc.14
+        version: 1.0.0-rc.17
       '@libmorpheus/wasm':
         specifier: ^0.1.4
         version: 0.1.4
@@ -231,7 +231,7 @@ importers:
         version: link:../../packages/api-types
       '@humanities/greek-conversion':
         specifier: 'catalog:'
-        version: 1.0.0-rc.14
+        version: 1.0.0-rc.17
       '@nuxt/ui':
         specifier: ^4.12.0
         version: 4.12.0(737ffa2322483bd63dbeb8044a1af9a8)
@@ -991,9 +991,9 @@ packages:
     resolution: {integrity: sha512-ZZ1w0aoQkwuUuC7Yf+7sdeaNfqQiiLcSRbfI08oAxqLtpXQr9AIVX7Ay7HLDuiLYAaFPu8oBYNq/QIi9URHJ3Q==}
     engines: {node: '>=18.18.0'}
 
-  '@humanities/greek-conversion@1.0.0-rc.14':
-    resolution: {integrity: sha512-JdjL3VCfQW2r8SVa22dbN5Vb0ck5+h/4ZZF65n52f+iGkUww6wZ0cUbakeob5eB/M17wGpoIatjSsWFgrO/Rcw==}
-    engines: {node: '>=24'}
+  '@humanities/greek-conversion@1.0.0-rc.17':
+    resolution: {integrity: sha512-QBzCellrgpWgb20Sn2+7zd9dFE5qSEEu5C2g9bDe5PjyZJpwt5n09ciPw+4l67HQirfszqGmHR1DEbyNWtRQng==}
+    engines: {node: '>=22.13'}
 
   '@humanwhocodes/module-importer@1.0.1':
     resolution: {integrity: sha512-bxveV4V8v5Yb4ncFTT3rPSgZBOpCkjfK0y4oVVVJwIuDVBRMDXrPyXRL988i5ap9m9bnyEEjWfm5WkBmtffLfA==}
@@ -6236,7 +6236,7 @@ snapshots:
 
   '@humanfs/types@0.15.0': {}
 
-  '@humanities/greek-conversion@1.0.0-rc.14': {}
+  '@humanities/greek-conversion@1.0.0-rc.17': {}
 
   '@humanwhocodes/module-importer@1.0.1': {}
 

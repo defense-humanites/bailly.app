@@ -9,7 +9,8 @@ import { transliterationWriter } from "@humanities/greek-conversion/transliterat
  * ALA-LC (Ancient Greek), the numerals left in letters (`θʹ` → `thʹ`, `͵θ` →
  * `͵th`): written in figures, as the preset does (`9`, `9000`), the entries of
  * the letters said « comme chiffre, 9 = 9 ». Prepared once (`prepareOptions`,
- * some 2.8 kB with gzip: a prepared preset of the library may replace it).
+ * some 5.4 kB with gzip since 1.0.0-rc.15: a prepared preset of the library
+ * may replace it).
  */
 const TRANSLITERATION = prepareOptions({ preset: "ala-lc-ancient", text: { numerals: "alphabetic" } });
 
