@@ -5,7 +5,13 @@
  * changes.
  */
 
-import { convert, type Format, prepareOptions, reencode } from "@humanities/greek-conversion";
+// The library's `core` entry point, with the readers and writers used only:
+// the main one also brings the code of the character options (`characters`,
+// some 34 kB, 11 kB with gzip, since `1.0.0-rc.17`), which the API doesn't use.
+import { convert, type Format, prepareOptions, reencode } from "@humanities/greek-conversion/core";
+import { betaCodeReader, betaCodeWriter } from "@humanities/greek-conversion/beta-code";
+import { greekReader, greekWriter } from "@humanities/greek-conversion/greek";
+import { transliterationFormat, transliterationReader } from "@humanities/greek-conversion/transliteration";
 
 export type { Format };
 
@@ -27,7 +33,7 @@ export function queryToGreek(
   query: string,
   inputMode: "beta-code" | "transliteration"
 ): string {
-  return convert(query, inputMode, "greek", QUERY);
+  return convert(query, inputMode === "beta-code" ? betaCodeReader : transliterationReader, greekWriter, QUERY);
 }
 
 /**
@@ -40,7 +46,7 @@ const MORPHEUS_BETA_CODE = prepareOptions({ preset: "perseus", greek: { finalSig
 
 /** A Greek form in the Beta Code Morpheus reads. */
 export function toMorpheusBetaCode(form: string): string {
-  return convert(form, "greek", "beta-code", MORPHEUS_BETA_CODE);
+  return convert(form, greekReader, betaCodeWriter, MORPHEUS_BETA_CODE);
 }
 
 /**
@@ -51,7 +57,7 @@ export function toMorpheusBetaCode(form: string): string {
  * keep them as text).
  */
 export function fromMorpheusBetaCode(betaCode: string): string {
-  return convert(betaCode.replace(/[_^]/g, ""), "beta-code", "greek").normalize("NFC");
+  return convert(betaCode.replace(/[_^]/g, ""), betaCodeReader, greekWriter).normalize("NFC");
 }
 
 /**
@@ -77,7 +83,7 @@ function toDiphthong(betaCode: string): string {
  */
 export function lemmaToGreek(lemma: string): string {
   const word = lemma.replace(/(?:%\d*|\d+)$/, "").replace(/[_^]/g, "");
-  return convert(toDiphthong(word), "beta-code", "greek");
+  return convert(toDiphthong(word), betaCodeReader, greekWriter);
 }
 
 const URI = prepareOptions({
@@ -91,5 +97,5 @@ const URI = prepareOptions({
  * `h`, long vowels with a circumflex.
  */
 export function normalizeUri(uri: string): string {
-  return reencode(uri, "transliteration", URI);
+  return reencode(uri, transliterationFormat, URI);
 }
