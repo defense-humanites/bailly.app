@@ -39,7 +39,8 @@ import {
  * (`λογοσ` → `logos1`), as the final σ of a search key. Moving to 1.0.0-rc.14
  * changes nothing (`claude/greek-conversion-rc13.md`): a lone capital of the
  * URIs, which rc.13 wrote in full capitals (`TH`), is `Th` again. Nor does
- * moving to 1.0.0-rc.17.
+ * moving to 1.0.0-rc.17, nor to 1.0.0-rc.21 (the Greek output writes the
+ * acute with tonos, as NFC does).
  */
 
 test("normalizeUri: diacritics removed, rough breathing and long vowels kept", () => {
