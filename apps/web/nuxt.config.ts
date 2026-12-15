@@ -186,10 +186,6 @@ export default defineNuxtConfig({
   },
   compatibilityDate: "2025-07-15",
   nitro: {
-    /** The site map, a static file (cf. `server/routes/sitemap.xml.ts`). */
-    prerender: {
-      routes: ["/sitemap.xml"],
-    },
     /**
      * Cloudflare builds: `.output/server/wrangler.json` is generated from
      * `wrangler.jsonc` (Worker's name, D1 binding), with the entry point, the
@@ -296,5 +292,9 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     // Their CSS in the style sheet (cf. `iconClasses`).
     serverKnownCssClasses: iconClasses,
+  },
+  /** The site map, a static file (cf. `server/routes/sitemap.xml.ts`). */
+  prerender: {
+    routes: ["/sitemap.xml"],
   },
 });

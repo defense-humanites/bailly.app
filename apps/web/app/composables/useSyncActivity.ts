@@ -7,7 +7,7 @@ export const useSyncActivity = () => {
   const syncStore = useSyncStore();
   const { status, lastSyncedAt } = storeToRefs(syncStore);
 
-  const now = useNow({ interval: 30_000 });
+  const now = useNow({ scheduler: callback => useIntervalFn(callback, 30_000) });
   const relativeTime = new Intl.RelativeTimeFormat("fr-FR", { numeric: "auto" });
 
   /**
