@@ -257,8 +257,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
       tailwind-safe-insets:
-        specifier: ^0.1.0
-        version: 0.1.0(tailwind-merge@3.7.3)(tailwindcss@4.3.5)
+        specifier: ^0.2.0
+        version: 0.2.0(tailwind-merge@3.7.3)(tailwindcss@4.3.5)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -5034,8 +5034,8 @@ packages:
   tailwind-merge@3.7.3:
     resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
-  tailwind-safe-insets@0.1.0:
-    resolution: {integrity: sha512-rENM9zuIqKijOnEIgXiaZfSrUMFvQdkrkpOcEdukyco4OUp2/Jq58dTTw4fXJHFQUkhYBevrM5C5bA06SFvASg==}
+  tailwind-safe-insets@0.2.0:
+    resolution: {integrity: sha512-piFPVOg6whrvC3psLKYjFq8e9XLmTtjsY2PBXFf1+fQrzyYdiJYZuv198hwqbFdnrI84ypiYqpKTukpm6xbBTg==}
     peerDependencies:
       tailwind-merge: ^3.0.0
       tailwindcss: ^4.0.0
@@ -11049,7 +11049,7 @@ snapshots:
 
   tailwind-merge@3.7.3: {}
 
-  tailwind-safe-insets@0.1.0(tailwind-merge@3.7.3)(tailwindcss@4.3.5):
+  tailwind-safe-insets@0.2.0(tailwind-merge@3.7.3)(tailwindcss@4.3.5):
     dependencies:
       tailwindcss: 4.3.5
     optionalDependencies:
