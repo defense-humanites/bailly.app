@@ -55,7 +55,7 @@
     "typescript": "catalog:",
     "ufo": "^1.6.4",
     "vitest": "catalog:",
-    "vue-tsc": "3.3.13",
+    "vue-tsc": "^3.4.1",
     "wrangler": "catalog:"
   },
   "engines": {
