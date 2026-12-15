@@ -165,3 +165,15 @@ dans `apps/web`), ou depuis la racine avec `--filter` (`pnpm --filter bailly-api
 test`). Les versions partagées (TypeScript, Vitest, Wrangler…) sont fixées dans
 le catalogue de `pnpm-workspace.yaml`.
 
+<br>
+
+<p align="center"><sub>Un projet de</sub></p>
+
+<p align="center">
+  <a href="https://humanites.fr/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://humanites.fr/logos/logo-horizontal-dark.svg">
+      <img src="https://humanites.fr/logos/logo-horizontal-light.svg" alt="Association pour la défense des humanités" width="184">
+    </picture>
+  </a>
+</p>
