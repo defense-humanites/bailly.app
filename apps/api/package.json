@@ -24,7 +24,7 @@
     "@hono/node-server": "^2.1.12",
     "@humanities/greek-conversion": "catalog:",
     "@libmorpheus/wasm": "^0.1.4",
-    "hono": "^4.13.27",
+    "hono": "^5.0.3",
     "zod": "catalog:"
   },
   "devDependencies": {
