@@ -862,6 +862,39 @@
           </div>
         </div>
         <!--
+          The association's imprint, after the credits. Its logo is a copy
+          (the app makes no third-party request), one per theme as the
+          navigation's logo.
+        -->
+        <div class="mt-9 text-center font-serif text-sm/6">
+          <p :class="['mb-2 text-muted', SMALL_CAPS]">
+            Un projet de
+          </p>
+          <a
+            href="https://humanites.fr/"
+            target="_blank"
+            rel="noopener"
+            class="inline-block"
+          >
+            <img
+              src="../assets/images/humanites-light.svg"
+              alt="Association pour la défense des humanités"
+              width="184"
+              height="40"
+              loading="lazy"
+              class="dark:hidden"
+            >
+            <img
+              src="../assets/images/humanites-dark.svg"
+              alt="Association pour la défense des humanités"
+              width="184"
+              height="40"
+              loading="lazy"
+              class="hidden dark:block"
+            >
+          </a>
+        </div>
+        <!--
           Not a credit: apart, in the interface's font, under a short double
           rule (a thick and a thin one, as the hero's frame) in the color of
           the asterisms and of the colophon's lozenges: a single rule read as

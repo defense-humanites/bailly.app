@@ -1,0 +1,15 @@
+Association pour la défense des humanités marks
+
+Copyright (C) 2026 Antoine Boquet. All rights reserved.
+
+This notice covers the logos of the Association pour la défense des humanités
+(the engraved portrait, in its medallion or whole, and the association's
+name), in all their versions, including the files listed under
+LicenseRef-humanites-marks in REUSE.toml. These files are not licensed under
+the GNU Affero General Public License that covers the rest of the repository.
+
+You may reproduce these files without modification to refer to the
+association or to its projects, for example in a README, an article or a
+presentation about them. Any other use, including modification, use as or in
+another mark, or any use suggesting endorsement, requires prior written
+permission.

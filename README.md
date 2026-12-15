@@ -123,7 +123,9 @@ with this program. If not, see https://www.gnu.org/licenses/agpl-3.0.fr.html.
 Les logos de Bailly.app (le monogramme et l'icône, listés dans `REUSE.toml`) ne
 relèvent pas de cette licence : tous droits réservés, cf.
 [`LicenseRef-bailly-app-marks`](LICENSES/LicenseRef-bailly-app-marks.txt). Une
-version modifiée de l'application doit employer ses propres logos.
+version modifiée de l'application doit employer ses propres logos. Il en va de
+même du logo de l'Association pour la défense des humanités, cf.
+[`LicenseRef-humanites-marks`](LICENSES/LicenseRef-humanites-marks.txt).
 
 ## Pour les développeurs
 

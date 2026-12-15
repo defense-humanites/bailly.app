@@ -15,3 +15,13 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Antoine Boquet"
 SPDX-License-Identifier = "LicenseRef-bailly-app-marks"
+
+# The association's logos, copied from humanites.fr (cf. the README).
+[[annotations]]
+path = [
+  "apps/web/app/assets/images/humanites-light.svg",
+  "apps/web/app/assets/images/humanites-dark.svg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Antoine Boquet"
+SPDX-License-Identifier = "LicenseRef-humanites-marks"
