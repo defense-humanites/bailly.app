@@ -37,11 +37,25 @@
   // Greek may be transliterated (a preference).
   const greek = useGreek();
 
-  const links = computed(() => historyStore.entries.map(entry => ({
-    uri: entry.uri,
-    ...splitExcerpt(entry.word, entry.excerpt),
-    to: entryRoute(entry.uri),
-  })));
+  /**
+   * The rows are plain links, as the search's results are plain options
+   * (cf. `SearchResultOption`): sixty `NuxtLink`s (route resolution,
+   * listeners, prefetching) made most of the panel's opening, which grew
+   * with the history. One listener on the list navigates within the
+   * application (cf. `onClick`); the address is the router's own
+   * (`encodeURI`, as vue-router encodes a path, and as `route.path` reads,
+   * for the current page's `aria-current`).
+   */
+  const links = computed(() => historyStore.entries.map((entry) => {
+    const { path, hash } = entryRoute(entry.uri);
+    const encoded = encodeURI(path);
+    return {
+      uri: entry.uri,
+      ...splitExcerpt(entry.word, entry.excerpt),
+      path: encoded,
+      href: encoded + hash,
+    };
+  }));
 
   /**
    * The history read once the page is idle (cf. `idleFaces`): the panel
@@ -99,6 +113,19 @@
     if (target === undefined) return;
     event.preventDefault();
     items[target]?.focus();
+  }
+
+  /**
+   * A click on a row navigates within the application, as a `NuxtLink`
+   * would; with a modifier key or another button (a new tab, a new window),
+   * the browser follows the link itself.
+   */
+  function onClick(event: MouseEvent): void {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    void navigateTo(link.getAttribute("href"));
   }
 
   async function clear(): Promise<void> {
@@ -164,13 +191,15 @@
           v-else
           ref="list"
           class="isolate"
+          @click="onClick"
         >
           <li
             v-for="link in links"
             :key="link.uri"
           >
-            <NuxtLink
-              :to="link.to"
+            <a
+              :href="link.href"
+              :aria-current="link.path === route.path ? 'page' : undefined"
               class="relative flex items-start gap-2 p-2 text-sm text-default outline-none transition-colors before:absolute before:inset-px before:-z-1 before:rounded-md before:transition-colors hover:text-highlighted hover:before:bg-(--app-highlight) focus-visible:text-highlighted focus-visible:before:bg-(--app-highlight)"
             >
               <span class="line-clamp-2 grow font-serif text-sm/6"><span class="font-semibold">{{ greek.text(link.word) }}</span>{{ greek.text(link.rest) }}</span>
@@ -178,7 +207,7 @@
                 :uri="link.uri"
                 class="mt-1"
               />
-            </NuxtLink>
+            </a>
           </li>
         </ul>
 

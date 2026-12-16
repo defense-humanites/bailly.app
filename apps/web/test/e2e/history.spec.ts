@@ -66,6 +66,27 @@ test.describe("history of the viewed entries", () => {
     await expect(historyLinks(page).nth(0)).toContainText("λόγος");
   });
 
+  // The rows are plain links (cf. `SearchHistory`): their address the
+  // router's, the current entry marked, a click handled by the application.
+  test("its rows are links, followed within the application", async ({ page, goto }) => {
+    await goto(encodeURI("/thnêskô"), { waitUntil: "hydration" });
+    await openHistory(page);
+    await expect(historyLinks(page)).toHaveCount(1);
+    await goto("/logos", { waitUntil: "hydration" });
+
+    await openHistory(page);
+    await expect(historyLinks(page).nth(0)).toHaveAttribute("aria-current", "page");
+    await expect(historyLinks(page).nth(1)).not.toHaveAttribute("aria-current");
+    await expect(historyLinks(page).nth(1)).toHaveAttribute("href", encodeURI("/thnêskô"));
+
+    // Followed without loading the page again.
+    await page.evaluate(() => Object.assign(window, { kept: true }));
+    await historyLinks(page).nth(1).click();
+    await expect(page).toHaveURL(new RegExp(`${encodeURI("/thnêskô")}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("θνῄσκω");
+    expect(await page.evaluate(() => "kept" in window)).toBe(true);
+  });
+
   test("on a phone, within the bar (no overflow to its right)", async ({ page, goto }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await goto("/logos", { waitUntil: "hydration" });
