@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@humanities/greek-conversion':
-      specifier: 1.0.0-rc.21
-      version: 1.0.0-rc.21
+      specifier: 1.0.0
+      version: 1.0.0
     '@types/node':
       specifier: ^24.19.5
       version: 24.19.5
@@ -216,7 +216,7 @@ importers:
         version: 2.1.12(hono@5.0.3)
       '@humanities/greek-conversion':
         specifier: 'catalog:'
-        version: 1.0.0-rc.21
+        version: 1.0.0
       '@libmorpheus/wasm':
         specifier: ^0.3.0
         version: 0.3.0
@@ -250,7 +250,7 @@ importers:
         version: link:../../packages/api-types
       '@humanities/greek-conversion':
         specifier: 'catalog:'
-        version: 1.0.0-rc.21
+        version: 1.0.0
       '@nuxt/ui':
         specifier: ^4.13.2
         version: 4.13.2(72dd94eddd399e0fbd7541c8e7e4ad50)
@@ -874,8 +874,8 @@ packages:
     resolution: {integrity: sha512-ZZ1w0aoQkwuUuC7Yf+7sdeaNfqQiiLcSRbfI08oAxqLtpXQr9AIVX7Ay7HLDuiLYAaFPu8oBYNq/QIi9URHJ3Q==}
     engines: {node: '>=18.18.0'}
 
-  '@humanities/greek-conversion@1.0.0-rc.21':
-    resolution: {integrity: sha512-TTu8HyFWsB3KcWB0xa+ZiRGKcj+pffA3bFb/VoeG9XIB28KElisrNbPER6i1n+gn9rwiPlYRXFu3YceNuPDTpw==}
+  '@humanities/greek-conversion@1.0.0':
+    resolution: {integrity: sha512-IWAkrBXsqBceo7RG/ki/9WyElsJz5Qqe5ka1eg7plImmF9ohvwoDlVyGxoDkjNhGEr6sACx4KxK2c+205r7lMQ==}
     engines: {node: '>=22.13'}
 
   '@humanwhocodes/module-importer@1.0.1':
@@ -6306,7 +6306,7 @@ snapshots:
 
   '@humanfs/types@0.15.0': {}
 
-  '@humanities/greek-conversion@1.0.0-rc.21': {}
+  '@humanities/greek-conversion@1.0.0': {}
 
   '@humanwhocodes/module-importer@1.0.1': {}
 
