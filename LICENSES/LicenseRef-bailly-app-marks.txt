@@ -1,0 +1,21 @@
+Bailly.app marks
+
+Copyright (C) 2026 Antoine Boquet. All rights reserved.
+
+This notice covers the Bailly.app logos: the "Bailly" monogram with its "APP"
+label, and the icon in terracotta bookbinding cloth and gold, in all their
+versions and sizes, including the files listed under
+LicenseRef-bailly-app-marks in REUSE.toml. These files are not licensed under
+the GNU Affero General Public License that covers the rest of the repository.
+
+You may reproduce these files without modification to refer to Bailly.app,
+for example in an article, a presentation or a list of resources about it.
+Any other use, including modification, use as or in another mark, or any use
+suggesting endorsement, requires prior written permission.
+
+This permission does not extend to a modified version of the application, nor
+to any service run from this repository other than bailly.app: these must use
+their own marks.
+
+The letters of the logos are drawn from GFS Didot, licensed under the SIL Open
+Font License, Version 1.1.

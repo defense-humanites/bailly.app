@@ -120,6 +120,11 @@ PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
 You should have received a copy of the GNU Affero General Public License along
 with this program. If not, see https://www.gnu.org/licenses/agpl-3.0.fr.html.
 
+Les logos de Bailly.app (le monogramme et l'icône, listés dans `REUSE.toml`) ne
+relèvent pas de cette licence : tous droits réservés, cf.
+[`LicenseRef-bailly-app-marks`](LICENSES/LicenseRef-bailly-app-marks.txt). Une
+version modifiée de l'application doit employer ses propres logos.
+
 ## Pour les développeurs
 
 ### Organisation du dépôt

@@ -1,0 +1,17 @@
+version = 1
+
+# Bailly.app's visual identity, not covered by the AGPL (cf. the README).
+[[annotations]]
+path = [
+  "apps/web/app/assets/images/bailly-app.svg",
+  "apps/web/app/assets/images/bailly-app-light.svg",
+  "apps/web/app/assets/images/bailly-app-dark.svg",
+  "apps/web/app/assets/icons/bailly.svg",
+  "apps/web/public/favicon.ico",
+  "apps/web/public/apple-touch-icon.png",
+  "apps/web/public/apple-touch-icon-precomposed.png",
+  "apps/web/public/favicon/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Antoine Boquet"
+SPDX-License-Identifier = "LicenseRef-bailly-app-marks"
