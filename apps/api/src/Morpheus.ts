@@ -253,9 +253,16 @@ export class Morpheus {
     }
   }
 
+  /**
+   * The key of an analysis, to drop the duplicates (the same reading of a form,
+   * found through several of its variants). The lemma keeps its case (the `*` of
+   * a capital): a proper noun and the common word it is spelled as (Μαλλός and
+   * μαλλός, Δάφνη and δάφνη) are two readings, which may share all their
+   * grammar.
+   */
   #analysisKey(analysis: MorpheusAnalysis): string {
     return JSON.stringify({
-      lemma: analysis.lemma.replace(/^\*/, ""),
+      lemma: analysis.lemma,
       partOfSpeech: analysis.partOfSpeech,
       genders: analysis.genders.toSorted(),
       grammaticalCases: analysis.grammaticalCases.toSorted(),

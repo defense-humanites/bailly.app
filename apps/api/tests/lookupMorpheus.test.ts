@@ -2,6 +2,8 @@ import { assert, assertEquals, equal } from "./support/assert.ts";
 import { app, morpheusAvailable } from "#test-app";
 import { json } from "./support/http.ts";
 import { test as denoTest } from "./support/test.ts";
+import { Morpheus } from "../src/Morpheus.ts";
+import type { Lemmatizer, MorpheusAnalysis } from "../src/morpheus/lemmatizer.ts";
 
 /*
  * Morpheus results in `/lookup` (default search: case and diacritics insensitive).
@@ -60,6 +62,9 @@ const cases: [string, string[]][] = [
   ["ρωμης", ["rhômê"]],
   // Case.
   ["διος", ["Zeus"]],
+  // A proper noun and the common word it is spelled as: both readings.
+  ["κεφαλων", ["kephalê", "Kephalê"]],
+  ["αιγλας", ["aiglê", "Aiglê"]],
   ["Διὸς", ["Zeus"]],
   ["αθηνας", ["Athênai"]],
   ["ομηρου", ["Homêros"]],
@@ -213,4 +218,28 @@ test("GET /lookup/ἁνα?morphology=true: a crasis and a direct reading kept ap
       reading.crasis && equal(reading.crasis, { first: "ὁ", second: "ἀνά" })
     )
   );
+});
+
+/*
+ * The duplicates dropped by `Morpheus.lookup()` keep the case of the lemmas: a
+ * proper noun (`*mallo/s`) and the common word it is spelled as (`mallo/s`),
+ * with the same grammar, are two readings (an analyzer stand-in, as libmorpheus
+ * returns them for `*mallon`; without the stem data too).
+ */
+denoTest("Morpheus.lookup: a proper noun is not a duplicate of the common word", async () => {
+  const reading = (lemma: string): MorpheusAnalysis => ({
+    partOfSpeech: "noun", dialects: [], geographicRegions: [], person: null,
+    grammaticalNumber: "singular", genders: ["masculine"], grammaticalCases: ["accusative"],
+    tense: null, mood: null, voices: [], degree: null, raw: "*mallon",
+    workword: lemma.replace("o/s", "o/n"), lemma, preverb: "", augment: "",
+    stem: "mall", suffix: "", ending: "o/n", crasis: "", dictionaryForm: "",
+    englishForm: "", rawPreverb: "", domains: "", morphFlags: ["suffix-accent"],
+    truncatedFields: []
+  });
+  const lemmatizer: Lemmatizer = {
+    analyze: (betaCode) =>
+      Promise.resolve(betaCode.startsWith("*") ? [reading("*mallo/s"), reading("mallo/s")] : [reading("mallo/s")])
+  };
+  const result = await new Morpheus(lemmatizer).lookup("μαλλον", { caseSensitive: false, diacriticSensitive: false });
+  assertEquals(Object.keys(result).toSorted(), ["Μαλλός|μαλλον", "μαλλός|μαλλον"]);
 });
