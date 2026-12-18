@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 import { formatStamp } from "../../app/idb/clock";
 import {
@@ -28,20 +28,20 @@ const recordArb: fc.Arbitrary<PreferenceRecord> = fc.record({
 const recordsArb = fc.array(recordArb, { maxLength: 8 });
 
 describe("merging the preferences is a CRDT", () => {
-  test("commutative", () => {
-    fc.assert(fc.property(recordsArb, recordsArb, (a, b) => {
+  test("commutative", async () => {
+    await fc.assert(fc.property(recordsArb, recordsArb, (a, b) => {
       expect(mergePreferenceRecords(a, b)).toEqual(mergePreferenceRecords(b, a));
     }));
   });
 
-  test("associative", () => {
-    fc.assert(fc.property(recordsArb, recordsArb, recordsArb, (a, b, c) => {
+  test("associative", async () => {
+    await fc.assert(fc.property(recordsArb, recordsArb, recordsArb, (a, b, c) => {
       expect(mergePreferenceRecords(mergePreferenceRecords(a, b), c)).toEqual(mergePreferenceRecords(a, mergePreferenceRecords(b, c)));
     }));
   });
 
-  test("idempotent", () => {
-    fc.assert(fc.property(recordsArb, (a) => {
+  test("idempotent", async () => {
+    await fc.assert(fc.property(recordsArb, (a) => {
       const merged = mergePreferenceRecords(a);
       expect(mergePreferenceRecords(merged, merged)).toEqual(merged);
     }));

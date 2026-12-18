@@ -50,7 +50,7 @@
     "db0": "^0.3.4",
     "eslint": "^10.17.0",
     "fake-indexeddb": "^6.2.9",
-    "fast-check": "^4.11.1",
+    "fast-check": "^5.0.1",
     "happy-dom": "^21.0.4",
     "typescript": "catalog:",
     "ufo": "^1.6.4",

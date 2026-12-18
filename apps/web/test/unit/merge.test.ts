@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 import { formatStamp } from "../../app/idb/clock";
 import {
@@ -83,20 +83,20 @@ const stateArb: fc.Arbitrary<BookmarksState> = fc.record({
 const canonicalState = (state: BookmarksState) => mergeStates(state, emptyState());
 
 describe("mergeStates is a CRDT merge", () => {
-  test("commutative", () => {
-    fc.assert(fc.property(stateArb, stateArb, (a, b) => {
+  test("commutative", async () => {
+    await fc.assert(fc.property(stateArb, stateArb, (a, b) => {
       expect(mergeStates(a, b)).toEqual(mergeStates(b, a));
     }));
   });
 
-  test("associative", () => {
-    fc.assert(fc.property(stateArb, stateArb, stateArb, (a, b, c) => {
+  test("associative", async () => {
+    await fc.assert(fc.property(stateArb, stateArb, stateArb, (a, b, c) => {
       expect(mergeStates(mergeStates(a, b), c)).toEqual(mergeStates(a, mergeStates(b, c)));
     }));
   });
 
-  test("idempotent", () => {
-    fc.assert(fc.property(stateArb, stateArb, (a, b) => {
+  test("idempotent", async () => {
+    await fc.assert(fc.property(stateArb, stateArb, (a, b) => {
       const merged = mergeStates(a, b);
       expect(mergeStates(merged, merged)).toEqual(merged);
       expect(mergeStates(merged, b)).toEqual(merged);
@@ -105,8 +105,8 @@ describe("mergeStates is a CRDT merge", () => {
 });
 
 describe("normalize", () => {
-  test("idempotent, and leaves no homonymous tags", () => {
-    fc.assert(fc.property(stateArb, (a) => {
+  test("idempotent, and leaves no homonymous tags", async () => {
+    await fc.assert(fc.property(stateArb, (a) => {
       const normalized = normalize(canonicalState(a));
       expect(normalize(normalized)).toEqual(normalized);
 
@@ -115,8 +115,8 @@ describe("normalize", () => {
     }));
   });
 
-  test("devices synchronizing through a server converge", () => {
-    fc.assert(fc.property(
+  test("devices synchronizing through a server converge", async () => {
+    await fc.assert(fc.property(
       fc.array(stateArb, { minLength: 2, maxLength: 4 }),
       fc.array(fc.nat(), { maxLength: 8 }),
       (devices, schedule) => {
@@ -139,9 +139,9 @@ describe("normalize", () => {
     ));
   });
 
-  test("the locker keeps within the limits: a merge beyond them is not applied", () => {
+  test("the locker keeps within the limits: a merge beyond them is not applied", async () => {
     const limits = { maxTags: 2, tagMaxItems: 1 };
-    fc.assert(fc.property(
+    await fc.assert(fc.property(
       fc.array(stateArb, { minLength: 2, maxLength: 4 }),
       fc.array(fc.nat(), { maxLength: 12 }),
       (devices, schedule) => {
