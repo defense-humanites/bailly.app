@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@bailly/api-types": "workspace:*",
-    "@hono/node-server": "^2.1.12",
+    "@hono/node-server": "^2.1.13",
     "@humanities/greek-conversion": "catalog:",
     "@libmorpheus/wasm": "^0.3.0",
     "hono": "^5.0.3",

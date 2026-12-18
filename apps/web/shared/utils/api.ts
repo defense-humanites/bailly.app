@@ -1,10 +1,4 @@
 /**
- * The most URIs of a request for excerpts (`GET /entries/excerpts`): the
- * contract's, shared with the API.
- */
-export { MAX_EXCERPTS_URIS } from "@bailly/api-types";
-
-/**
  * A value of an API parameter.
  */
 export type ApiQueryValue = string | number | boolean | readonly (string | number | undefined)[] | undefined;

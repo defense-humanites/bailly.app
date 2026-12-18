@@ -21,7 +21,8 @@ import {
 import { comparableTagName, type RemovedRecords } from "~/idb/merge";
 import { parseBookmarksFile, toBookmarksFile, type BookmarksFile } from "~/idb/transfer";
 import type { ApiExcerptsData, ApiResponse } from "#shared/types/api";
-import { MAX_EXCERPTS_URIS, toApiQuery } from "#shared/utils/api";
+import { MAX_EXCERPTS_URIS } from "@bailly/api-types";
+import { toApiQuery } from "#shared/utils/api";
 import { toastTitle } from "~/utils/toastTitle";
 
 /**
