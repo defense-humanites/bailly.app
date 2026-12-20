@@ -24,6 +24,18 @@
     overflow: hidden;
   }
 
+  /*
+   * On a very large screen seen at its full definition (wider than 120rem,
+   * 1920px), the whole page grows with it, up to an eighth at 160rem
+   * (2560px): every size is in rem, so the layout keeps its proportions.
+   * Media queries keep counting in the browser's own rem (16px).
+   */
+  @media (min-width: 120rem) {
+    html {
+      font-size: clamp(100%, 0.3125vw + 0.625rem, 112.5%);
+    }
+  }
+
   @media print {
     html {
       overflow: visible;
