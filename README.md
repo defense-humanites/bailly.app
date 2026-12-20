@@ -1,9 +1,6 @@
 <p align="center">
-  <br><img width="192" height="192" src="apps/web/app/assets/icons/bailly.svg" alt="Logo de l'application Bailly">
+  <br><img width="256" src="apps/web/app/assets/images/bailly-app-light.svg" alt="Bailly.app">
 </p>
-
-<h1 align="center">Application Bailly</h1>
-
 <p align="center">
   <strong>Le dictionnaire grec-français d’Anatole Bailly, librement accessible en ligne.</strong>
 </p>
