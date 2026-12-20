@@ -180,7 +180,7 @@
   }[] = [
     {
       title: "Application Bailly (bailly.app)",
-      authors: ["Antoine Boquet & Benjamin Georges", "Association pour la défense des humanités"],
+      authors: ["Antoine Boquet & Benjamin Georges"],
       licence: "GNU Affero General Public License (AGPL-3.0-or-later)",
       links: [
         { label: "Licence", href: "https://github.com/defense-humanites/bailly.app/#licence" },
