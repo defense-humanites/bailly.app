@@ -8,7 +8,7 @@ catalog:
   "@types/node": ^24.19.5
   typescript: ~6.0.3
   vitest: ^5.1.2
-  wrangler: ^4.175.0
+  wrangler: ^4.176.0
   zod: 4.6.7
 
 # The dependencies allowed to run their install scripts (the others are skipped).
