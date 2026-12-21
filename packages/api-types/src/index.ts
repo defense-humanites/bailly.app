@@ -159,10 +159,15 @@ export type LookupEntry<F extends EntryField = EntryField> = Entry<F> & {
   morphology?: MorphologyGroups;
 };
 
-/** `GET /entry/:uri`. An unknown entry is an empty object. */
+/**
+ * `GET /entry/:uri`. An unknown entry is an empty object, with the entries its URI may
+ * stand for, if any (`alternatives`): e.g. `nomos` for `nomos_(1)` and `nomos_(2)`, or
+ * `poieô` for `poieô-ô`.
+ */
 export type ApiEntryData<F extends EntryField, S extends EntryField = F> = {
   entry: Entry<F> | Record<string, never>;
   siblings?: Siblings<S>;
+  alternatives?: Pick<EntryData, "uri" | "word">[];
 };
 
 /** `GET /entry/random`. */
@@ -177,8 +182,9 @@ export type ApiRandomEntryData<F extends EntryField, S extends EntryField = F> =
  * data, never by the request. A form linked to several entries in the definitions
  * (`span[data-linked-entries]`) gets those entries, in their order there; another
  * Greek word, the entries it matches as a whole word (headwords, from the strictest
- * comparison to the loosest, or else the lemmas of its inflected form). An unknown
- * form, or one that isn't a Greek word, gets no entries.
+ * comparison to the loosest, or else the lemmas of its inflected form). A URI shared
+ * by several words, without their numbers (`nomos`), gets these words. An unknown form
+ * gets no entries.
  */
 export type ApiFormData<F extends EntryField> = {
   form: string;

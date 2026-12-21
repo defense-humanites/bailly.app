@@ -10,6 +10,51 @@ import type {
 import { normalizeUri } from "../greek.ts";
 import { Settings } from "../Settings.ts";
 
+/** The most entries an unknown URI may stand for (four at most in the data). */
+const MAX_ALTERNATIVES = 10;
+
+/**
+ * The entries an unknown URI may stand for: the links of other sites to an entry
+ * whose URI changed with a revision of the data, or typed without its ending.
+ *
+ *   1. The words told apart by a number: `nomos` for `nomos_(1)` (νομός) and
+ *      `nomos_(2)` (νόμος).
+ *   2. Without any, the headwords written with their contracted ending: `poieô` for
+ *      `poieô-ô` (ποιέω-ῶ).
+ *   3. The other way round, a number the word no longer has: `hals_(2)` for `hals`.
+ *
+ * Ranges on the index of `uri` (cf. `uriMatch` below), read only when the URI matches
+ * nothing. A group of homonyms (`x#1`, `x#2`) counts for one entry, `x`.
+ */
+export async function getAlternatives(
+  db: Dictionary,
+  uri: string
+): Promise<Pick<DatabaseEntry, "uri" | "word">[]> {
+  if (!uri) return [];
+
+  // A range each, in one round trip: joined by `OR`, SQLite would scan the table.
+  const range = "SELECT uri, word FROM bailly WHERE uri > ?1 AND uri < ?2 ORDER BY uri LIMIT 50";
+  const numberless = uri.replace(/_\(\d+\)$/, "");
+  const results = await db.batch<Pick<DatabaseEntry, "uri" | "word">>([
+    { sql: range, params: [`${uri}_(`, `${uri}_)`] },
+    { sql: range, params: [`${uri}-`, `${uri}.`] },
+    ...(numberless !== uri
+      ? [
+        { sql: "SELECT uri, word FROM bailly WHERE uri = ?1", params: [numberless] },
+        { sql: range, params: [`${numberless}#`, `${numberless}$`] }
+      ]
+      : [])
+  ]);
+  const rows = results.find((rows) => rows.length) ?? [];
+
+  return [
+    ...new Map(rows.map(({ uri, word }) => {
+      const group = uri.replace(/#\d$/, "");
+      return [group, { uri: group, word }] as const;
+    })).values()
+  ].slice(0, MAX_ALTERNATIVES);
+}
+
 /**
  * @param siblingsFields The fields of the siblings (with `siblings`), `fields` by
  *   default. A page usually needs the whole entry, but only a preview of its
@@ -77,11 +122,14 @@ export async function getEntry<
   const siblings = asIs!.length ? siblingsOf(0) : siblingsOf(1);
 
   if (!data.length) {
+    const alternatives = await getAlternatives(db, normalizedQ);
+
     return {
       data: {
         version: settings.dbVersion,
         entry: {} as Entry<K>,
-        siblings: {}
+        siblings: {},
+        ...(alternatives.length ? { alternatives } : {})
       }
     };
   }

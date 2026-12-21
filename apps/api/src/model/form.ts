@@ -7,9 +7,10 @@ import type {
   QueryableFields
 } from "../definitions.ts";
 import type { Morpheus } from "../Morpheus.ts";
+import { normalizeUri } from "../greek.ts";
 import { Settings } from "../Settings.ts";
 import { getDerivedData } from "./derived.ts";
-import { getEntry } from "./entry.ts";
+import { getAlternatives, getEntry } from "./entry.ts";
 import { getEntries } from "./lookup.ts";
 
 /**
@@ -25,6 +26,9 @@ import { getEntries } from "./lookup.ts";
  *      sent before the page is interactive): the entries it matches as a whole
  *      word, from the strictest comparison to the loosest; without any, the lemmas
  *      of its inflected form (as the former search page did).
+ *   3. A URI shared by several words, without their numbers (`nomos`: `nomos_(1)`,
+ *      `nomos_(2)`): these words. Not found by their Greek form, which would lose
+ *      what the URI tells (`ho` is not ο).
  */
 
 /** The longest form looked up (the linked forms have 20 characters at most). */
@@ -97,7 +101,9 @@ async function formUris(
     if (row) return row.uris.split(",");
   }
 
-  return isGreekWord(form) ? await lookUpWord(db, morpheus, form) : [];
+  return isGreekWord(form)
+    ? await lookUpWord(db, morpheus, form)
+    : (await getAlternatives(db, normalizeUri(form))).map(({ uri }) => uri);
 }
 
 /**

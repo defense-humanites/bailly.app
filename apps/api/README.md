@@ -34,10 +34,10 @@ est refusée (400), jamais remplacée ; les paramètres inconnus sont ignorés.
 | Route | Paramètres |
 |---|---|
 | `GET /lookup/:q` | `fields`, `inputMode` (`greek`, `betacode`, `transliteration`), `morphology`, `caseSensitive`, `diacriticSensitive`, `skipMorpheus`, `limit` (au plus `QUERY_MAX_ROWS`) |
-| `GET /entry/:uri` | `fields`, `siblings`, `siblingsFields` |
+| `GET /entry/:uri` | `fields`, `siblings`, `siblingsFields` ; une URI inconnue donne une entrée vide, avec les entrées qu'elle peut désigner s'il y en a (`alternatives` : `nomos` pour `nomos_(1)` et `nomos_(2)`, `poieô` pour `poieô-ô`) |
 | `GET /entry/random` | `fields`, `lengthRange` (`400,700`, ou une borne), `siblings`, `siblingsFields` |
 | `GET /entries/excerpts` | `uris` (1 à 100 URI, séparées par des virgules) |
-| `GET /form/:form` | `fields` : les entrées auxquelles une forme peut appartenir, d'après les données (cf. `src/model/form.ts`) : celles de ses liens dans les définitions (table `bailly_form`), sinon celles qu'elle désigne comme mot entier |
+| `GET /form/:form` | `fields` : les entrées auxquelles une forme peut appartenir, d'après les données (cf. `src/model/form.ts`) : celles de ses liens dans les définitions (table `bailly_form`), sinon celles qu'elle désigne comme mot entier ; une URI commune à plusieurs mots, sans leur numéro (`nomos`), donne ces mots |
 | `POST /entry`, `POST /lookup` | **en développement seulement** (`API_ENV=development` : le convertisseur des données, contre un serveur local) ; un corps JSON avec les mêmes paramètres, `q` une liste ou une chaîne séparée par des virgules |
 
 - `fields`, `siblingsFields` : des champs séparés par des virgules, parmi `word`,

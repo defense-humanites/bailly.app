@@ -62,6 +62,12 @@ test({
   }
 });
 
+test("GET /form/:form: a URI shared by several words, these words", async () => {
+  assertEquals(uris(await getForm("nomos")), ["nomos_(1)", "nomos_(2)"]);
+  // The URI tells the breathing: not Ο.
+  assertEquals(uris(await getForm("ho")), ["ho_(1)", "ho_(2)"]);
+});
+
 test("GET /form/:form: nothing for an unknown form or what isn't a Greek word", async () => {
   for (const form of ["ξξξξ", "hello", "λόγος λόγος", "λ*γος", "λ".repeat(51)]) {
     const data = await getForm(form);

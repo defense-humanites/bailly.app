@@ -133,6 +133,42 @@ describe("GET /entry: no false matches", () => {
   ]);
 });
 
+describe("GET /entry: the entries an unknown URI may stand for", () => {
+  const cases: [string, string[] | undefined][] = [
+    // Words told apart by a number.
+    ["nomos", ["nomos_(1)", "nomos_(2)"]],
+    ["aulos", ["aulos_(1)", "aulos_(2)"]],
+    // Numbered, rather than the prefix `aga-`.
+    ["aga", ["aga_(1)", "aga_(2)"]],
+    // A malformed one too.
+    ["nómos", ["nomos_(1)", "nomos_(2)"]],
+    // Contracted endings.
+    ["poieô", ["poieô-ô"]],
+    ["timôreô", ["timôreô-ô"]],
+    ["osteon", ["osteon-oun"]],
+    // A number the word doesn't have; a group of homonyms counts for one.
+    ["logos_(2)", ["logos"]],
+    ["oudos_(2)", ["oudos"]],
+    // Nothing: no field. A URI is not a pattern.
+    ["xyz", undefined],
+    ["nomo", undefined],
+    ["nomo%", undefined],
+    // An entry: no field either.
+    ["logos", undefined]
+  ];
+
+  for (const [uri, expected] of cases) {
+    test(`GET /entry/${uri}`, async () => {
+      const response = await app.request(`/entry/${encodeURIComponent(uri)}?fields=uri`);
+      const { data } = await json(response);
+      assertEquals(
+        data.alternatives?.map((entry: { uri: string }) => entry.uri),
+        expected
+      );
+    });
+  }
+});
+
 describe("POST /entry (batch)", () => {
   test("POST /entry: homoios,agapaô-ô,hódos", async () => {
     const response = await app.request("/entry", {
