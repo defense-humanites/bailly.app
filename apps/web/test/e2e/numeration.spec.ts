@@ -24,6 +24,32 @@ test.describe("Greek numerals", () => {
     await expect(page.getByRole("region", { name: "Les chiffres grecs de 1 à 100" }).getByRole("listitem").nth(4)).toHaveText("5εʹ");
   });
 
+  // GFS Didot's koppa has no advance width: the next letter fell on it.
+  test("in every reading font, no letter over another", async ({ page, goto }) => {
+    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+    const widths = await page.evaluate(async () => {
+      const result: Record<string, number> = {};
+      const span = document.createElement("span");
+      document.body.append(span);
+      for (const family of ["Bailly Book", "GFS Didot", "GFS Artemisia", "GFS Bodoni", "GFS Neohellenic"]) {
+        for (const style of ["normal", "italic"]) {
+          for (const weight of ["400", "700"]) {
+            const font = `${style} ${weight} 100px "${family}", IFAOGrec`;
+            await document.fonts.load(font, "αβϛϟϡ");
+            span.style.font = font;
+            for (const letter of "αβϛϟϡ") {
+              span.textContent = letter;
+              result[`${letter} ${font}`] = span.getBoundingClientRect().width;
+            }
+          }
+        }
+      }
+      span.remove();
+      return result;
+    });
+    for (const [letter, width] of Object.entries(widths)) expect(width, letter).toBeGreaterThan(30);
+  });
+
   // On paper: the whole page, without the application around it.
   test("prints whole", async ({ page, goto }) => {
     await goto(encodeURI("/numération"), { waitUntil: "hydration" });
