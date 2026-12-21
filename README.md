@@ -1,5 +1,10 @@
+<br>
+
 <p align="center">
-  <br><img width="256" src="apps/web/app/assets/images/bailly-app-light.svg" alt="Bailly.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/app/assets/images/bailly-app-dark.svg">
+    <img src="apps/web/app/assets/images/bailly-app-light.svg" alt="Bailly.app" width="256">
+  </picture>
 </p>
 <p align="center">
   <strong>Le dictionnaire grec-français d’Anatole Bailly, librement accessible en ligne.</strong>
