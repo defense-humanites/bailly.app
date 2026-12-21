@@ -98,7 +98,7 @@
   -->
   <header
     ref="header"
-    class="group/header fixed inset-x-0 top-0 z-[99] overflow-hidden border-b [scrollbar-gutter:stable] bg-bar transition-[border-color] duration-300 ease-out motion-reduce:transition-none md:h-(--header-height) md:px-safe-6"
+    class="group/header fixed inset-x-0 top-0 z-[99] overflow-hidden border-b [scrollbar-gutter:stable] bg-bar transition-[border-color] duration-300 ease-out motion-reduce:transition-none print:hidden md:h-(--header-height) md:px-safe-6"
     :class="[scrolled && !extended ? 'border-default' : 'border-transparent']"
   >
     <nav

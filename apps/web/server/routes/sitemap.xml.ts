@@ -11,6 +11,7 @@ export default defineEventHandler((event) => {
   const pages = [
     "/",
     "/à-propos",
+    "/numération",
     ...(FEATURES.news ? ["/nouveautés"] : []),
     "/signets",
     "/préférences",

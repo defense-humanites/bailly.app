@@ -87,7 +87,7 @@
     { title: "Préface d'Anatole Bailly", href: "/documents/préface-anatole-bailly.pdf", pages: 6, size: 75 },
     { title: "Abréviations et signes usuels", href: "/documents/abréviations-signes-usuels.pdf", pages: 5, size: 49 },
     { title: "Liste des auteurs et des ouvrages", href: "/documents/liste-auteurs-ouvrages.pdf", pages: 59, size: 319 },
-    { title: "Mesures", href: "/documents/mesures.pdf", pages: 7, size: 77 },
+    { title: "Numération, mesures, monnaies et calendrier", href: "/documents/mesures.pdf", pages: 7, size: 77 },
     { title: "Notice de l'édition 2020", href: "/documents/notice-édition-2020.pdf", pages: 6, size: 85 },
   ];
 
@@ -685,6 +685,19 @@
           Ressources
         </h2>
         <ol class="mx-auto max-w-2xl text-center">
+          <li>
+            <NuxtLink
+              :to="encodeURI('/numération')"
+              class="group flex flex-col py-1.5 sm:flex-row sm:items-baseline sm:gap-2"
+            >
+              <span class="font-serif text-base/7 group-hover:text-primary">Les chiffres et les nombres grecs</span>
+              <span
+                aria-hidden="true"
+                class="hidden min-w-6 flex-1 border-b-2 border-dotted border-dimmed/60 sm:block"
+              />
+              <span class="shrink-0 text-sm text-muted">Page à lire ou à imprimer</span>
+            </NuxtLink>
+          </li>
           <li
             v-for="resource in resources"
             :key="resource.href"

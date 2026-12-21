@@ -46,6 +46,7 @@ test.describe("search engines", () => {
     expect(locations).toEqual([
       "https://bailly.app/",
       "https://bailly.app/à-propos",
+      "https://bailly.app/numération",
       ...(FEATURES.news ? ["https://bailly.app/nouveautés"] : []),
       "https://bailly.app/signets",
       "https://bailly.app/préférences",
