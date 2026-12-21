@@ -53,4 +53,34 @@ test.describe("search engines", () => {
     ]);
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://bailly.app/sitemap.xml");
   });
+
+  // An entry's description: its definition's beginning; for a group of
+  // homonyms, those of its entries.
+  test("a group of homonyms has a description", async ({ page, goto }) => {
+    await goto("/oudos", { waitUntil: "hydration" });
+    await expect(page.locator("meta[name=description]")).toHaveAttribute("content", /^οὐδός.+ — οὐδός/);
+  });
+
+  // A trailing slash: the page's own address, its query kept.
+  test("a trailing slash is redirected", async ({ request }) => {
+    const response = await request.get("/logos/?source=test", { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe("/logos?source=test");
+  });
+
+  // Links of other sites to addresses that no longer lead to an entry.
+  test("a former address leads to the entry it stands for", async ({ page, request }) => {
+    const one = await request.get(encodeURI("/poieô"), { maxRedirects: 0 });
+    expect(one.status()).toBe(301);
+    expect(decodeURI(one.headers().location!)).toBe("/poieô-ô");
+    // Several: the page offering them.
+    const several = await request.get("/nomos", { maxRedirects: 0 });
+    expect(several.status()).toBe(302);
+    expect(decodeURI(several.headers().location!)).toBe("/forme/nomos");
+    await page.goto("/nomos");
+    await expect(page.locator("main article, main section").getByText("νόμος").first()).toBeVisible();
+    await expect(page.locator("main article, main section").getByText("νομός").first()).toBeVisible();
+    // None: not found.
+    expect((await request.get("/une-entree-inexistante")).status()).toBe(404);
+  });
 });

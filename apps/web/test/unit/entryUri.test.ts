@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { entryRoute, homonymAnchor, numberHeadword } from "../../app/utils/entryUri";
+import { alternativesRoute, entryDescription, entryRoute, homonymAnchor, numberHeadword } from "../../app/utils/entryUri";
 
 test("entryRoute", () => {
   expect(entryRoute("logos")).toEqual({ path: "/logos", hash: "" });
@@ -21,4 +21,20 @@ test("numberHeadword", () => {
   // No headword: unchanged.
   const html = "<span class=\"ital\">v.</span> <span class=\"grec\">ὁδός</span>";
   expect(numberHeadword(html, "2")).toBe(html);
+});
+
+test("alternativesRoute", () => {
+  expect(alternativesRoute([])).toBeUndefined();
+  // The only one: its page, for good.
+  expect(alternativesRoute([{ uri: "poieô-ô" }])).toEqual({ path: `/${encodeURIComponent("poieô-ô")}`, permanent: true });
+  // Several: the page that offers them.
+  expect(alternativesRoute([{ uri: "nomos_(1)" }, { uri: "nomos_(2)" }])).toEqual({ path: "/forme/nomos", permanent: false });
+});
+
+test("entryDescription", () => {
+  expect(entryDescription({ excerpt: "λόγος, ου (ὁ) parole" })).toBe("λόγος, ου (ὁ) parole");
+  // A group of homonyms, without an excerpt of its own.
+  expect(entryDescription({ excerpt: "", children: [{ excerpt: "δέω, lier " }, { excerpt: "" }, { excerpt: "δέω, manquer" }] }))
+    .toBe("δέω, lier — δέω, manquer");
+  expect(entryDescription({ excerpt: "" })).toBe("");
 });

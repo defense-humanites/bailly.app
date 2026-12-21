@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { deferMount } from "~/utils/deferredMount";
+  import { alternativesRoute, entryDescription } from "~/utils/entryUri";
   import type { OutlineItem, SenseStep } from "~/utils/sensePath";
 
   definePageMeta({
@@ -25,6 +26,11 @@
 
   const entry = data.value?.entry;
   if (!entry) {
+    // An address that led to an entry before (or nearly does): to the entries
+    // it may stand for (a link from another site, hence the server only).
+    const target = import.meta.server ? alternativesRoute(data.value?.alternatives ?? []) : undefined;
+    if (target) await navigateTo(target.path, { redirectCode: target.permanent ? 301 : 302 });
+
     throw createError({
       status: 404,
       message: "La page demandée n'existe pas.",
@@ -275,7 +281,7 @@
 
   useSeoMeta({
     title: `${plainGreek(entry.word)} (${transliterateText(entry.word)})`,
-    description: entry.excerpt,
+    description: entryDescription(entry),
   });
 
   // For the reference managers (Zotero's connector, cf. `entryMetadata`).

@@ -4,6 +4,7 @@ import type {
   ApiLookupData,
   ApiResponse,
   Entry,
+  EntryData,
   EntryField,
   EntryParams,
   FormParams,
@@ -19,6 +20,8 @@ export type EntryResult<F extends EntryField, S extends EntryField = F> = {
   /** The entry, or `null` if it doesn't exist. */
   entry: Entry<F> | null;
   siblings: Siblings<S>;
+  /** The entries an unknown URI may stand for (cf. `alternativesRoute`). */
+  alternatives?: Pick<EntryData, "uri" | "word">[];
   /** The version of the data (`YYYY-MM-DD`, e.g. for a citation). */
   version?: string;
 };
@@ -47,6 +50,7 @@ export function useApiEntry<F extends EntryField, S extends EntryField = F>(
       // The API answers unknown entries with an empty object.
       entry: Object.keys(data.entry).length ? (data.entry as Entry<F>) : null,
       siblings: data.siblings ?? {},
+      alternatives: data.alternatives,
       version: data.version,
     }),
   });

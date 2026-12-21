@@ -544,6 +544,128 @@
    }
   }
  },
+ "/entry/nomos?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
+  "data": {
+   "$query": {
+    "q": "nomos",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ],
+    "siblings": true,
+    "siblingsFields": [
+     "word",
+     "uri",
+     "excerpt"
+    ]
+   },
+   "version": "2023-02-28",
+   "entry": {},
+   "siblings": {},
+   "alternatives": [
+    {
+     "uri": "nomos_(1)",
+     "word": "νομός"
+    },
+    {
+     "uri": "nomos_(2)",
+     "word": "νόμος"
+    }
+   ]
+  }
+ },
+ "/entry/oudos?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
+  "data": {
+   "$query": {
+    "q": "oudos",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ],
+    "siblings": true,
+    "siblingsFields": [
+     "word",
+     "uri",
+     "excerpt"
+    ]
+   },
+   "version": "2023-02-28",
+   "entry": {
+    "word": "οὐδός",
+    "uri": "oudos",
+    "excerpt": "",
+    "htmlDefinition": "",
+    "children": [
+     {
+      "word": "οὐδός",
+      "uri": "oudos#1",
+      "excerpt": "οὐδός, οῦ (ὁ) 1 seuil d’une porte, Il. 9, 404 ; Od. 7, 83, 89 ; 8, 80, etc. ; Hés. Th. 749 || 2 seuil, d’où entrée, en gén. Il. 8, 15 ; Od. 1, 104 ; …",
+      "htmlDefinition": "<span class=\"entreea\"><span class=\"grec\">οὐδός,</span></span> <span class=\"gens\">οῦ</span> (<span class=\"grec\"><a href=\"/ho_(1)\">ὁ</a></span>)\n<div class=\"pp\"><span class=\"ppa\">1</span> seuil d’une porte,\n<span class=\"aut\">Il.</span> <span class=\"refch\">9, 404 ;</span>\n<span class=\"aut\">Od.</span> <span class=\"refch\">7, 83, 89 ;</span>\n<span class=\"refch\">8, 80,</span> <span class=\"ital\">etc. ;</span>\n<span class=\"aut\">Hés.</span> <span class=\"oeuv\">Th.</span>\n<span class=\"refch\">749</span> ||</div>\n<div class=\"pp\"><span class=\"ppa\">2</span> seuil, <span class=\"ital\">d’où</span> entrée, <span class=\"ital\">en gén.</span>\n<span class=\"aut\">Il.</span> <span class=\"refch\">8, 15 ;</span>\n<span class=\"aut\">Od.</span> <span class=\"refch\">1, 104 ;</span>\n<span class=\"aut\">Soph.</span> <span class=\"oeuv\">O.C.</span>\n<span class=\"refch\">57, 1590 ;</span> <span class=\"ital\">fig.</span> <span class=\"grec\"><a href=\"/epi_(1)\">ἐπὶ</a> <a href=\"/gêras_(2)\">γήραος</a> <span data-linked-self>οὐδῷ</span>,</span>\n<span class=\"aut\">Il.</span> <span class=\"refch\">22, 60 ;</span>\n<span class=\"aut\">Od.</span> <span class=\"refch\">15, 348 ;</span>\n<span class=\"aut\">Hdt.</span> <span class=\"refch\">3, 14,</span>\n<span class=\"ital\">etc.</span> sur le seuil <span class=\"ital\">ou</span> au terme de la vieillesse, <span class=\"ital\">c. à\nd.</span> à la limite qui sépare la vieillesse de la mort,\n<span class=\"ital\">c. à d.</span> à l’extrême vieillesse ;\n<span class=\"grec\"><a href=\"/mechri\">μέχρι</a> <a href=\"/gêras_(2)\">γήραος</a> <span data-linked-self>οὐδοῦ</span>,</span> <span class=\"aut\">Ps.-Phocyl.</span> <span class=\"refch\">230,</span> jusqu’au\nterme de la vieillesse ; <span class=\"grec\"><a href=\"/gêras_(2)\">γήραος</a> <span data-linked-self>οὐδὸν</span>\n<span data-linked-entries=\"hikesthai,hikneomai-oumai\">ἱκέσθαι</span>,</span> <span class=\"aut\">Od.</span> <span class=\"refch\">15, 246 ;</span> <span class=\"refch\">23, 212,</span> être\nparvenu au terme de la vieillesse ; <span class=\"grec\"><a href=\"/biotos\">βιότου</a>\n<span data-linked-self>οὐδός</span>,</span> <span class=\"aut\">Q. Sm.</span> <span class=\"refch\">10, 426,</span> terme de la vie ||</div>\n<div class=\"fleche\"><span class=\"flechea\">E</span> <span class=\"ital\">Att.</span> <span class=\"grec\"><span data-linked-self data-linked-alternatives=\"odos\">ὀδός</span>,</span> <span class=\"aut\">Soph.</span> <span class=\"oeuv\">O.C.</span> <span class=\"refch\">57, 1590 ;</span> <span class=\"aut\">Lycurg.</span>\n<span class=\"refch\">153, 5</span>.</div>\n<div class=\"etymrev\"><span class=\"etiqetymrev\">Étym.</span>\n<span class=\"ital\">Étymol. inconnue ;</span> <span class=\"ital\">cf.</span> <span class=\"grec\"><a href=\"/oudas\">οὖδας</a></span>.</div>\n"
+     },
+     {
+      "word": "οὐδός",
+      "uri": "oudos#2",
+      "excerpt": "οὐδός, v. ὁδός.",
+      "htmlDefinition": "<span class=\"entreea\"><span class=\"grec\">οὐδός,</span></span> <span class=\"ital\">v.</span> <span class=\"grec\"><a href=\"/hodos\">ὁδός</a></span>."
+     }
+    ]
+   },
+   "siblings": {
+    "previous": {
+     "word": "οὐδοπωστιοῦν",
+     "uri": "oudopôstioun",
+     "excerpt": "οὐδ·οπωσ·τι·οῦν, adv. c. le préc. Att. Étym. οὐδέ, ὅπως, τί, οὖν. "
+    },
+    "next": {
+     "word": "οὐδοστισοῦν",
+     "uri": "oudostisoun",
+     "excerpt": "οὐδ·οστισοῦν, ou mieux οὐδ’ ὁστισοῦν, neutre οὐδ·οτιοῦν, Att. pas même qui ou quoi que ce soit, pas la moindre personne, pas le moins du monde."
+    }
+   }
+  }
+ },
+ "/entry/pente?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
+  "data": {
+   "$query": {
+    "q": "pente",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ],
+    "siblings": true,
+    "siblingsFields": [
+     "word",
+     "uri",
+     "excerpt"
+    ]
+   },
+   "version": "2023-02-28",
+   "entry": {
+    "word": "πέντε",
+    "uri": "pente",
+    "excerpt": "πέντε (οἱ, αἱ, τὰ) n. de n. indécl., cinq, Hom. Att. etc. || E Éol. πέμπε, Ps.-Hdt. V. Hom. 37 ; gén. πέμπων, Alc. 33, 7. Étym. indo-europ. *pénkwe ;…",
+    "htmlDefinition": "<span class=\"entreea\"><span class=\"grec\">πέντε</span></span> (<span class=\"grec\"><span data-linked-entries=\"he,ho_(1),hoi_(1)\">οἱ</span>, <span data-linked-entries=\"hai_(1),ho_(1)\">αἱ</span>, <span data-linked-entries=\"ho_(1),ta_(1),tis_(1)\">τὰ</span></span>)\n<span class=\"ital\">n. de n. indécl.,</span> cinq, <span class=\"aut\">Hom.</span> <span class=\"aut\">Att.</span> <span class=\"ital\">etc.</span> ||\n<div class=\"fleche\"><span class=\"flechea\">E</span> <span class=\"ital\">Éol.</span> <span class=\"grec\"><span data-linked-self data-linked-alternatives=\"pempe,pempô\">πέμπε</span>,</span> <span class=\"aut\">Ps.-Hdt.</span> <span class=\"oeuv\">V. Hom.</span>\n<span class=\"refch\">37 ;</span> <span class=\"ital\">gén.</span>\n<span class=\"grec\"><a href=\"/pempô\">πέμπων</a>,</span> <span class=\"aut\">Alc.</span>\n<span class=\"refch\">33, 7</span>.</div>\n<div class=\"etymrev\"><span class=\"etiqetymrev\">Étym.</span>\n<span class=\"ital\">indo-europ.</span> <span class=\"indoeurop\">*pénk<span class=\"upr\">w</span>e</span> ; <span class=\"ital\">cf.</span> <span class=\"ital\">lat.</span> <span class=\"lat\">quīnque,</span> <span class=\"ital\">sscr.</span> <span class=\"sscr\">páñca,</span> <span class=\"ital\">gotique</span> <span class=\"gotique\">fimf</span>.</div>\n"
+   },
+   "siblings": {
+    "previous": {
+     "word": "πενταχῶς",
+     "uri": "pentachôs",
+     "excerpt": "πενταχῶς [ᾰ] adv. de cinq manières, Sext. M. 1, 122. Étym. πέντε, -χως. "
+    },
+    "next": {
+     "word": "πεντέϐαθμος",
+     "uri": "pentebathmos",
+     "excerpt": "πεντέ·ϐαθμος, ος, ον, à cinq échelons, Jos. B.J. 5, 5, 2. Étym. π. βαθμός. "
+    }
+   }
+  }
+ },
  "/entry/plektanê?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
   "data": {
    "$query": {
@@ -580,6 +702,34 @@
      "excerpt": "πλεκτάνιον, ου (τὸ) dim. du préc. Eub. 3, 258 Meineke."
     }
    }
+  }
+ },
+ "/entry/poieô?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
+  "data": {
+   "$query": {
+    "q": "poieô",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ],
+    "siblings": true,
+    "siblingsFields": [
+     "word",
+     "uri",
+     "excerpt"
+    ]
+   },
+   "version": "2023-02-28",
+   "entry": {},
+   "siblings": {},
+   "alternatives": [
+    {
+     "uri": "poieô-ô",
+     "word": "ποιέω-ῶ"
+    }
+   ]
   }
  },
  "/entry/Polemôn?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
@@ -700,6 +850,28 @@
    }
   }
  },
+ "/entry/une-entree-inexistante?fields=word,uri,excerpt,htmlDefinition&siblings=true&siblingsFields=word,uri,excerpt": {
+  "data": {
+   "$query": {
+    "q": "une-entree-inexistante",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ],
+    "siblings": true,
+    "siblingsFields": [
+     "word",
+     "uri",
+     "excerpt"
+    ]
+   },
+   "version": "2023-02-28",
+   "entry": {},
+   "siblings": {}
+  }
+ },
  "/form/Le professeur est nul?fields=word,uri,excerpt,htmlDefinition": {
   "data": {
    "$query": {
@@ -714,6 +886,35 @@
    "version": "2023-02-28",
    "form": "Le professeur est nul",
    "entries": []
+  }
+ },
+ "/form/nomos?fields=word,uri,excerpt,htmlDefinition": {
+  "data": {
+   "$query": {
+    "form": "nomos",
+    "fields": [
+     "word",
+     "uri",
+     "excerpt",
+     "htmlDefinition"
+    ]
+   },
+   "version": "2023-02-28",
+   "form": "nomos",
+   "entries": [
+    {
+     "word": "νομός",
+     "uri": "nomos_(1)",
+     "excerpt": "νομός, οῦ (ὁ) propr. « part, portion », d’où : I division de territoire, particul. 1 province, district, région, Pd. O. 7, 62 ; Soph. O.C. 1061 ; Eur…",
+     "htmlDefinition": "<span class=\"entreea\"><span class=\"grec\">νομός,</span></span> <span class=\"gens\">οῦ</span>\n<span class=\"art\">(<span class=\"grec\"><a href=\"/ho_(1)\">ὁ</a></span>)</span> <span class=\"ital\">propr.</span> « part, portion », <span class=\"ital\">d’où :</span>\n<div class=\"rub\"><span class=\"ruba\">I</span> division de\nterritoire, <span class=\"ital\">particul.</span>\n<div class=\"pp\"><span class=\"ppa\">1</span> province, district,\nrégion, <span class=\"aut\">Pd.</span> <span class=\"oeuv\">O.</span>\n<span class=\"refch\">7, 62 ;</span> <span class=\"aut\">Soph.</span>\n<span class=\"oeuv\">O.C.</span> <span class=\"refch\">1061 ;</span>\n<span class=\"aut\">Eur.</span> <span class=\"oeuv\">Rhes.</span>\n<span class=\"refch\">477 ;</span> <span class=\"aut\">Hdt.</span>\n<span class=\"refch\">5, 92,</span> <span class=\"ital\">etc.</span> ||</div>\n<div class=\"pp\"><span class=\"ppa\">2</span> nome d’Égypte,\n<span class=\"aut\">Hdt.</span> <span class=\"refch\">2, 166 ;</span>\n<span class=\"aut\">Str.</span> <span class=\"refch\">541</span> ||</div>\n<div class=\"pp\"><span class=\"ppa\">3</span> satrapie des empires\nbabylonien <span class=\"ital\">ou</span> persan, <span class=\"aut\">Hdt.</span> <span class=\"refch\">1, 192 ;</span> <span class=\"refch\">3, 90,</span> <span class=\"ital\">etc.</span> ||</div>\n<div class=\"pp\"><span class=\"ppa\">4</span> zone de territoire\n<span class=\"ital\">en Scythie,</span> <span class=\"aut\">Hdt.</span>\n<span class=\"refch\">4, 62,</span> <span class=\"ital\">etc.</span> ||</div>\n</div>\n<div class=\"rub\"><span class=\"ruba\">II</span> pâturage, pacage,\n<span class=\"aut\">Od.</span> <span class=\"refch\">10, 159 ;</span>\n<span class=\"aut\">Eur.</span> <span class=\"oeuv\">Cycl.</span>\n<span class=\"refch\">61,</span> <span class=\"ital\">d’où</span>\nherbe, fourrage, <span class=\"aut\">Hh.</span> <span class=\"oeuv\">Merc.</span> <span class=\"refch\">198,</span> <span class=\"ital\">et,</span> <span class=\"ital\">p. ext.</span> nourriture,\n<span class=\"aut\">Hés.</span> <span class=\"oeuv\">O.</span>\n<span class=\"refch\">524 ;</span> <span class=\"aut\">Ar.</span>\n<span class=\"oeuv\">Av.</span> <span class=\"refch\">239 ;</span>\n<span class=\"ital\">fig.</span> <span class=\"grec\"><a href=\"/epos\">ἐπέων</a> <a href=\"/polus\">πολὺς</a>\n<span data-linked-self>νομός</span>,</span> <span class=\"aut\">Il.</span> <span class=\"refch\">20,\n249,</span> <span class=\"ital\">propr.</span> vaste est le champ des\nparoles, <span class=\"ital\">c. à d.</span> on peut parler et\ns’injurier indéfiniment.</div>\n<div class=\"etymor\"><span class=\"etiqetymor\">Étym.</span>\n<span class=\"grec\"><a href=\"/nemô\">νέμω</a></span>.</div>\n"
+    },
+    {
+     "word": "νόμος",
+     "uri": "nomos_(2)",
+     "excerpt": "νόμος, ου (ὁ) I ce qui est attribué en partage, d’où ce qu’on possède ou dont on fait usage, d’où usage, coutume, Hés. Th. 66 ; avec l’inf. : τόνδε ν…",
+     "htmlDefinition": "<span class=\"entreea\"><span class=\"grec\">νόμος,</span></span> <span class=\"gens\">ου</span>\n<span class=\"art\">(<span class=\"grec\"><a href=\"/ho_(1)\">ὁ</a></span>)</span>\n<div class=\"rub\"><span class=\"ruba\">I</span> ce qui est attribué en\npartage, <span class=\"ital\">d’où</span> ce qu’on possède\n<span class=\"ital\">ou</span> dont on fait usage, <span class=\"ital\">d’où</span> usage, coutume, <span class=\"aut\">Hés.</span>\n<span class=\"oeuv\">Th.</span> <span class=\"refch\">66 ;</span>\n<span class=\"ital\">avec l’inf. :</span> <span class=\"grec\"><a href=\"/hode\">τόνδε</a> <span data-linked-self>νόμον</span> <a href=\"/diatassô\">διέταξε</a> <span data-linked-entries=\"Kronia,Kronios,Kroniôn\">Κρονίων</span>, <a href=\"/ichthus\">ἰχθύσι</a> <a href=\"/men\">μὲν</a> <a href=\"/kai\">καὶ</a> <a href=\"/thêr\">θηρσὶ</a> <a href=\"/kai\">καὶ</a>\n<a href=\"/oiônos\">οἰωνοῖς</a> <span data-linked-entries=\"eistithêmi,esthô\">ἐσθέμεν</span> <a href=\"/allêlôn\">ἀλλήλους</a>,</span> <span class=\"aut\">Hés.</span>\n<span class=\"oeuv\">O.</span> <span class=\"refch\">276,</span> le\nfils de Kronos a établi pour les poissons, les bêtes sauvages et\nles oiseaux de proie cette coutume qu’ils se mangent les uns les\nautres ; <span class=\"grec\"><a href=\"/kata_(1)\">κατὰ</a> <span data-linked-self>νόμον</span>,</span> <span class=\"aut\">Hés.</span> <span class=\"oeuv\">Th.</span> <span class=\"refch\">417 ;</span> <span class=\"aut\">Hdt.</span> <span class=\"refch\">1, 61 ;</span> <span class=\"ital\">dor.</span> <span class=\"grec\"><a href=\"/kan_(3)\">κὰν</a> <span data-linked-self>νόμον</span>,</span> <span class=\"aut\">Pd.</span> <span class=\"oeuv\">O.</span> <span class=\"refch\">8, 103,</span> selon l’usage,\nd’après la coutume ; <span class=\"grec\"><span data-linked-entries=\"he,ho_(1),hoi_(1)\">οἱ</span> <a href=\"/kata_(1)\">κατὰ</a> <span data-linked-self>νόμον</span> <a href=\"/eimi_(1)\">ὄντες</a>\n<a href=\"/theos\">θεοί</a>,</span> <span class=\"aut\">Plat.</span> <span class=\"oeuv\">Leg.</span> <span class=\"refpa\">904</span><span class=\"refpb\">a</span>, les dieux traditionnels, reconnus par l’État ;\n<span class=\"grec\"><span data-linked-self>νόμου</span> <a href=\"/charis\">χάριν</a>,</span> <span class=\"aut\">Anth.</span> <span class=\"refch\">6, 349 ;</span> <span class=\"refch\">11, 141,</span> pour l’amour de la coutume, pour se\nconformer à l’usage ; <span class=\"grec\"><span data-linked-entries=\"thea_(1),thea_(2),theaô,theos\">θεῶν</span> <span data-linked-self>νόμοι</span>,</span>\n<span class=\"aut\">Pd.</span> <span class=\"oeuv\">P.</span>\n<span class=\"refch\">2, 81,</span> les usages des dieux ;\n<span class=\"grec\"><a href=\"/gunaikeios\">γυναικεῖος</a> <span data-linked-self>νόμος</span>,</span> <span class=\"aut\">Eschl.</span> <span class=\"oeuv\">Ag.</span> <span class=\"refch\">594,</span> la coutume des femmes ; <span class=\"grec\"><span data-linked-entries=\"eis_(1),en\">ἐν</span>\nἈδραστείῳ <span data-linked-self>νόμῳ</span>,</span> <span class=\"aut\">Pd.</span> <span class=\"oeuv\">N.</span> <span class=\"refch\">10, 52,</span> d’après le\nrèglement des jeux Néméens ||</div>\n<div class=\"rub\"><span class=\"ruba\">II</span> <span class=\"ital\">p.\nsuite :</span>\n<div class=\"pp\"><span class=\"ppa\">1</span> opinion générale,\nmaxime, <span class=\"aut\">Hdt.</span> <span class=\"refch\">4,\n39 ;</span> <span class=\"ital\">d’où</span> règle de conduite,\n<span class=\"aut\">Soph.</span> <span class=\"oeuv\">Tr.</span>\n<span class=\"refch\">613</span> ||</div>\n<div class=\"pp\"><span class=\"ppa\">2</span> usage, coutume ayant\nforce de loi, loi : <span class=\"grec\"><span data-linked-self>νόμῳ</span>,</span>\n<span class=\"aut\">Att.</span> d’après la loi ; <span class=\"grec\"><span data-linked-self>νόμῳ</span> <a href=\"/kai\">καὶ</a> <span data-linked-entries=\"dikein,dikê\">δίκῃ</span>,</span> <span class=\"aut\">Att.</span> d’après\nla loi et le droit ; <span class=\"grec\"><span data-linked-self>νόμῳ</span> <a href=\"/kai\">καὶ</a> <span data-linked-entries=\"ethos,ethô,theô\">ἔθει</span>,</span>\n<span class=\"aut\">Plat.</span> <span class=\"oeuv\">Crat.</span>\n<span class=\"refpa\">384</span><span class=\"refpb\">d</span>, selon\nle droit et la coutume ; <span class=\"ital\">avec un\ngén. :</span> <span class=\"grec\"><a href=\"/houtos\">οὗτός</a> <a href=\"/su\">τοι</a> <span data-linked-entries=\"pedaô-ô,pedion\">πεδίων</span> <a href=\"/pelô\">πέλεται</a>\n<span data-linked-self>νόμος</span>,</span> <span class=\"aut\">Hés.</span> <span class=\"oeuv\">O.</span> <span class=\"refch\">386,</span> telle est la loi\npour les pays de plaine ; <span class=\"grec\"><span data-linked-entries=\"pharmakaô-ô,pharmakon,pharmakoô-ô\">φαρμάκων</span> <span data-linked-self>νόμον</span>,</span>\n<span class=\"aut\">Pd.</span> <span class=\"oeuv\">N.</span>\n<span class=\"refch\">3, 96,</span> l’usage dans l’emploi des\nremèdes ; <span class=\"grec\"><span data-linked-entries=\"eis_(1),es\">ἐς</span> <span data-linked-entries=\"cheir,cheiroô-ô\">χειρῶν</span> <span data-linked-self>νόμον</span> <a href=\"/aphikneomai-oumai\">ἀπικέσθαι</a>,</span>\n<span class=\"aut\">Hdt.</span> <span class=\"refch\">9, 48,</span> en\nvenir aux mains ||</div>\n<div class=\"pp\"><span class=\"ppa\">3</span> <span class=\"ital\">t. de\nmus.</span> mode musical, <span class=\"ital\">en parl. des cinq\nmodes phrygien, lydien, ionien, éolien et dorien :</span>\n<span class=\"grec\"><span data-linked-self>νόμοι</span> <span data-linked-entries=\"aoidê,ôdê\">ᾠδῆς</span>,</span> <span class=\"aut\">Hh.</span>\n<span class=\"oeuv\">Ap.</span> <span class=\"refch\">20,</span> les\nmodes du chant, <span class=\"ital\">d’où</span> air, chant,\n<span class=\"aut\">Eschl.</span> <span class=\"oeuv\">Pr.</span>\n<span class=\"refch\">575,</span> <span class=\"oeuv\">Ch.</span>\n<span class=\"refch\">823 ;</span> <span class=\"aut\">Soph.</span>\n<span class=\"refch\">fr. 414 ;</span> <span class=\"grec\"><span data-linked-self>νόμος</span>\n<a href=\"/oxus\">ὀξύς</a></span> <span class=\"ital\">et</span> <span class=\"grec\"><a href=\"/orthios\">ὄρθιος</a>,</span> <span class=\"aut\">Eschl.</span> <span class=\"oeuv\">Sept.</span> <span class=\"refch\">954,</span> <span class=\"oeuv\">Ag.</span> <span class=\"refch\">1153 ;</span> <span class=\"aut\">Ar.</span> <span class=\"oeuv\">Eq.</span> <span class=\"refch\">1279,</span> mélodie qui se chante sur un ton élevé.</div>\n</div>\n"
+    }
+   ]
   }
  },
  "/form/αἱ?fields=word,uri,excerpt,htmlDefinition": {
