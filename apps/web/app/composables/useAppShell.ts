@@ -1,3 +1,4 @@
+import { SITE_TITLE } from "#shared/utils/site";
 import { READING_FONTS } from "~/utils/fonts";
 
 /**
@@ -34,13 +35,13 @@ export function useAppShell(): void {
      * structured data); without one (the home page), the site's.
      */
     titleTemplate: (title) => {
-      return title ? title : "Bailly.app — Dictionnaire grec-français en ligne";
+      return title ? title : SITE_TITLE;
     },
     meta: [
       {
         name: "description",
         content:
-          "Consultez le dictionnaire grec-français d'Anatole Bailly, dans une application libre et gratuite.",
+          "Consultez le dictionnaire grec ancien-français d'Anatole Bailly, dans une application libre et gratuite.",
       },
       { property: "og:site_name", content: "Bailly.app" },
     ],

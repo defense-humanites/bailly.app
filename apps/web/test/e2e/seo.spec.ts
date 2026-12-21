@@ -6,8 +6,8 @@ test.describe("search engines", () => {
   // name for the search engines (structured data).
   test("the home page's head", async ({ page, goto }) => {
     await goto("/", { waitUntil: "hydration" });
-    await expect(page).toHaveTitle("Bailly.app — Dictionnaire grec-français en ligne");
-    await expect(page.locator("meta[name=description]")).toHaveAttribute("content", /^Le dictionnaire grec-français d'Anatole Bailly/);
+    await expect(page).toHaveTitle("Bailly.app — Dictionnaire grec ancien-français en ligne");
+    await expect(page.locator("meta[name=description]")).toHaveAttribute("content", /^Le Bailly en ligne\u00a0: le dictionnaire de référence du grec ancien/);
     await expect(page.locator("meta[name=description]")).toHaveCount(1);
     const data = JSON.parse((await page.locator("script[type='application/ld+json']").textContent())!) as { "@type": string; "name": string };
     expect(data).toMatchObject({ "@type": "WebSite", "name": "Bailly.app" });

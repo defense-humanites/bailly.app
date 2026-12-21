@@ -8,7 +8,7 @@
 
   useSeoMeta({
     title: "À propos",
-    description: "Le dictionnaire grec-français d'Anatole Bailly, révisé par Gérard Gréco et son équipe\u00a0: une application libre et gratuite pour le consulter.",
+    description: "Le dictionnaire grec ancien-français d'Anatole Bailly, révisé par Gérard Gréco et son équipe\u00a0: une application libre et gratuite pour le consulter.",
   });
 
   const searchFocus = useSearchFocus();

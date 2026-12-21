@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { FEATURES } from "#shared/utils/features";
-  import { SITE_URL } from "#shared/utils/site";
+  import { SITE_TITLE, SITE_URL } from "#shared/utils/site";
 
   const searchFocus = useSearchFocus();
 
@@ -12,10 +12,10 @@
    * and a description of its own, after the page's text (the search engines
    * rewrite a description farther from it).
    */
-  const DESCRIPTION = "Le dictionnaire grec-français d'Anatole Bailly, dans le texte révisé par Gérard Gréco et son équipe\u00a0: une application libre et gratuite, sans compte ni publicité.";
+  const DESCRIPTION = "Le Bailly en ligne\u00a0: le dictionnaire de référence du grec ancien au français, dans le texte révisé par Gérard Gréco et son équipe. Libre et gratuit, sans compte ni publicité.";
   useSeoMeta({
     description: DESCRIPTION,
-    ogTitle: "Bailly.app — Dictionnaire grec-français en ligne",
+    ogTitle: SITE_TITLE,
     ogDescription: DESCRIPTION,
     ogType: "website",
     ogUrl: `${SITE_URL}/`,
@@ -223,7 +223,7 @@
         </UPopover></span>
       </h1>
       <p class="order-3 text-lg text-pretty text-muted md:order-none">
-        Une application libre et gratuite, pensée pour la lecture et la recherche (<NuxtLink
+        Une application libre et gratuite, pensée pour la lecture du grec ancien et la recherche (<NuxtLink
           :to="encodeURI('/à-propos')"
           class="link"
         >en savoir plus</NuxtLink>).
