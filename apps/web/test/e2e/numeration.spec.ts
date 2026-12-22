@@ -1,4 +1,5 @@
 import { expect, test } from "@nuxt/test-utils/playwright";
+import { searchInput, searchResults } from "./helpers";
 
 test.describe("Greek numerals", () => {
   test("the numbers from 1 to 100, the words leading to their entries", async ({ page, goto }) => {
@@ -24,6 +25,20 @@ test.describe("Greek numerals", () => {
     await expect(page.getByRole("heading", { name: "Compter en grec ancien" })).toBeInViewport();
     await goto("/logos", { waitUntil: "hydration" });
     await expect(page.getByText("Voir aussi")).toHaveCount(0);
+  });
+
+  test("found by the search bar: a number, a numeral, a word", async ({ page, goto }) => {
+    await goto("/", { waitUntil: "hydration" });
+    const option = searchResults(page).getByRole("option");
+    for (const [search, result] of [["me'", "45 = μεʹ"], ["alphabet", "Rang et valeur des 24 lettres"], ["45", "45 = μεʹ"]] as const) {
+      await searchInput(page).fill("");
+      await searchInput(page).pressSequentially(search);
+      await expect(option).toHaveText([result]);
+    }
+    // The only answer: Enter opens it.
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/num%C3%A9ration#de-1-a-100$/);
+    await expect(searchResults(page)).toBeHidden();
   });
 
   // The words transliterated (a preference), never the letters used as figures.

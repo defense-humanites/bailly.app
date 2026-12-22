@@ -1,4 +1,5 @@
 import { InputMode } from "../../app/enums";
+import { searchNumerals } from "../../app/utils/numeralSearch";
 import { toLookupQuery, toSearchGreek } from "../../app/utils/searchInput";
 import { searchForm } from "./legacySearch";
 
@@ -11,6 +12,22 @@ import { searchForm } from "./legacySearch";
  * search links (cf. `redirectToForm`).
  */
 
+const submittedQuery = (q: unknown, mode: unknown): string => {
+  const input = typeof q === "string" ? q.trim() : "";
+  return mode === InputMode.Transliteration
+    ? toLookupQuery(input, InputMode.Transliteration)
+    : toLookupQuery(toSearchGreek(input), InputMode.BetaCode);
+};
+
+/**
+ * The page of the numerals, if a submitted search is about them.
+ * @example searchSubmissionPage("45", undefined) // "/num%C3%A9ration#de-1-a-100"
+ */
+export function searchSubmissionPage(q: unknown, mode: unknown): string | undefined {
+  const found = searchNumerals(submittedQuery(q, mode).slice(0, 50));
+  return found && found.path + found.hash;
+}
+
 /**
  * The Greek form of a submitted search.
  * @returns `undefined` for an empty input; `null` if it isn't a Greek word
@@ -22,8 +39,5 @@ import { searchForm } from "./legacySearch";
 export function searchSubmissionForm(q: unknown, mode: unknown): string | null | undefined {
   const input = typeof q === "string" ? q.trim() : "";
   if (!input) return undefined;
-  const greek = mode === InputMode.Transliteration
-    ? toLookupQuery(input, InputMode.Transliteration)
-    : toLookupQuery(toSearchGreek(input), InputMode.BetaCode);
-  return searchForm(greek);
+  return searchForm(submittedQuery(q, mode));
 }

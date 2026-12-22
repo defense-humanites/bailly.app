@@ -3,6 +3,7 @@
   import { entryRoute } from "~/utils/entryUri";
   import { formatCount } from "~/utils/numbers";
   import { takeSearchHandoff } from "~/utils/searchHandoff";
+  import { searchNumerals } from "~/utils/numeralSearch";
   import { convertSearchInput, hasWildcards, toLookupQuery, toSearchGreek, toSearchQuery, toTransliteratedInput } from "~/utils/searchInput";
   import { searchResultGroups, type SearchResultItem } from "~/utils/searchResults";
 
@@ -388,9 +389,11 @@
   /**
    * The results, in their groups (cf. `searchResultGroups`): none until a
    * search is answered (cf. `answered`). They change with the result (and
-   * not as letters are typed): the list is only rendered again then.
+   * not as letters are typed): the list is only rendered again then. Before
+   * them, what the search says about the numerals (`45`, `μεʹ`).
    */
-  const groups = computed(() => (answered.value ? searchResultGroups(result.value?.entries ?? []) : []));
+  const numerals = computed(() => (answered.value ? searchNumerals(toLookupQuery(resultQuery.value, inputMode.value)) : undefined));
+  const groups = computed(() => (answered.value ? searchResultGroups(result.value?.entries ?? [], numerals.value) : []));
   const results = computed((): SearchResultItem[] => groups.value.flatMap(group => group.items));
 
   const hasMorpheusResults = computed((): boolean =>
@@ -446,15 +449,15 @@
    * closed and the input left (the blur closes a mobile keyboard; the
    * results remain, shown again as the input gets the focus).
    */
-  const openResult = (uri: string): void => {
+  const openResult = (to: { path: string; hash: string }): void => {
     open.value = false;
     input.value?.blur();
-    void navigateTo(entryRoute(uri));
+    void navigateTo(to);
   };
 
   const select = (index: number): void => {
     const item = results.value[index];
-    if (item) openResult(item.uri);
+    if (item) openResult(item.page ?? entryRoute(item.uri));
   };
 
   /** A result pointed at: highlighted. */
@@ -464,14 +467,17 @@
 
   /**
    * Enter without a chosen result: the only exact match (an entry, or
-   * homonyms under their headword) is opened; otherwise, the first result is
-   * highlighted, for a second Enter to open it.
+   * homonyms under their headword) is opened, or the numerals' page if it is
+   * the only result; otherwise, the first result is highlighted, for a
+   * second Enter to open it.
    */
   const onEnter = (): void => {
     const exact = result.value?.entries.filter(entry => entry.isExact) ?? [];
 
     if (exact.length === 1) {
-      openResult(exact[0]!.uri);
+      openResult(entryRoute(exact[0]!.uri));
+    } else if (results.value.length === 1 && results.value[0]!.page) {
+      select(0);
     } else if (results.value.length) {
       highlighted.value = 0;
     }
@@ -629,7 +635,7 @@
             class="size-3.5 animate-spin"
           />
           <template v-else>
-            {{ formatCount(result?.countAll ?? 0) }}
+            {{ formatCount((result?.countAll ?? 0) + (numerals ? 1 : 0)) }}
           </template>
         </UBadge>
       </span>

@@ -1,18 +1,24 @@
 import type { LookupEntry } from "#shared/types/api";
 import { splitExcerpt } from "~/helpers";
 import { homonymAnchor } from "~/utils/entryUri";
+import type { NumeralSearchResult } from "~/utils/numeralSearch";
 
 /** The fields of the entries in the search results. */
 type ResultEntry = Pick<LookupEntry<"word" | "uri" | "excerpt">, "word" | "uri" | "excerpt" | "isExact" | "isMorpheus" | "children">;
 
-/** A result of the search bar: an entry, or homonyms' common headword. */
+/**
+ * A result of the search bar: an entry, homonyms' common headword, or a page
+ * of the application (`page`: the numerals').
+ */
 export type SearchResultItem = {
   /** Its key among the results (its URI; a headword's, prefixed). */
   key: string;
   /** Its place among all the results (the arrow keys, the highlight). */
   index: number;
-  /** The entry's URI, which the result opens. */
+  /** The entry's URI, which the result opens (empty for a page). */
   uri: string;
+  /** The page's address, which the result opens instead. */
+  page?: { path: string; hash: string };
   /** The headword, in bold (empty if the excerpt doesn't start with it). */
   word: string;
   /** The rest of the excerpt. */
@@ -37,8 +43,10 @@ export type SearchResultGroup = {
  * found through their inflected form last), then the other entries; each
  * entry a result, or its homonyms under their common headword (which leads
  * to the whole entry page). Each result numbered in the order of all.
+ * @param numerals What the search says about the numerals, if anything (cf.
+ * `searchNumerals`): first, in a group of its own.
  */
-export function searchResultGroups(entries: readonly ResultEntry[]): SearchResultGroup[] {
+export function searchResultGroups(entries: readonly ResultEntry[], numerals?: NumeralSearchResult): SearchResultGroup[] {
   let index = 0;
   const item = (entry: Pick<ResultEntry, "word" | "uri" | "excerpt"> & { isMorpheus?: boolean }, nested: boolean, headword = false): SearchResultItem => {
     const { word, rest } = headword ? { word: entry.word, rest: "" } : splitExcerpt(entry.word, entry.excerpt);
@@ -58,9 +66,20 @@ export function searchResultGroups(entries: readonly ResultEntry[]): SearchResul
       ? [item(entry, false, true), ...entry.children.map(child => item(child, true))]
       : [item(entry, false)];
 
+  const page = numerals && {
+    key: "page:numerals",
+    index: index++,
+    uri: "",
+    page: { path: numerals.path, hash: numerals.hash },
+    word: numerals.title,
+    rest: numerals.rest,
+    nested: false,
+    isMorpheus: false,
+  };
   const exact = entries.filter(entry => entry.isExact);
   const others = entries.filter(entry => !entry.isExact);
   return [
+    { key: "numerals", label: "La numération grecque", items: page ? [page] : [] },
     { key: "exact", label: "Correspondances exactes", items: exact.flatMap(items) },
     { key: "others", label: exact.length ? "Autres entrées" : "Entrées", items: others.flatMap(items) },
   ].filter(group => group.items.length);

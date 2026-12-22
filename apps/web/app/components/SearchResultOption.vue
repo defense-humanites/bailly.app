@@ -16,7 +16,8 @@
   headword first, in bold (a homonym's number after it, as in its
   definition), on two lines at most; its tags, and whether the
   morphological analysis found it. Nuxt UI's input menu's classes; a
-  homonym indented under its headword. Rendered again only when the result
+  homonym indented under its headword; a page's title as is (the figures of
+  the numerals are never transliterated). Rendered again only when the result
   or its highlight change.
 -->
 <template>
@@ -33,14 +34,17 @@
         <span
           class="font-serif text-sm/6"
           :data-nested="item.nested || undefined"
-        ><span class="font-semibold">{{ greek.text(item.word) }}<sup
+        ><span class="font-semibold">{{ item.page ? item.word : greek.text(item.word) }}<sup
           v-if="item.homonym"
           class="ms-px"
         >{{ item.homonym }}</sup></span>{{ greek.text(item.rest) }}</span>
       </span>
     </span>
     <span class="ms-auto inline-flex items-center gap-2">
-      <EntryBookmarkIndicator :uri="item.uri" />
+      <EntryBookmarkIndicator
+        v-if="item.uri"
+        :uri="item.uri"
+      />
       <UIcon
         v-if="item.isMorpheus"
         name="i-lucide-sparkles"

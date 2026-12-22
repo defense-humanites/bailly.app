@@ -155,3 +155,40 @@ const SECTIONS_BY_URI = new Map<string, NumeralsSection>([
 export function numeralsSection(uri: string): NumeralsSection | undefined {
   return SECTIONS_BY_URI.get(uri);
 }
+
+/** The value of each letter used as a figure. */
+const LETTER_VALUES = new Map<string, number>(
+  ([[1, "units"], [10, "tens"], [100, "hundreds"]] as const).flatMap(([rank, key]) =>
+    NUMERAL_LETTERS[key].map((letter, index) => [letter, (index + 1) * rank] as const)),
+);
+
+/**
+ * The number a Greek numeral stands for: letters closed by a keraia (or an
+ * apostrophe, easier to type), thousands after a lower keraia (or a comma).
+ * @returns `undefined` for anything else, e.g. letters alone (με is a word),
+ * or out of order (εμʹ).
+ * @remarks The search writes a sigma ending a word `ς`, which also stands
+ * for a stigma where it is typed so: whichever makes a numeral.
+ * @example parseGreekNumeral("με'") // 45
+ */
+export function parseGreekNumeral(text: string): number | undefined {
+  const [, letters = "", keraia] = /^(.*?)(['\u2019\u02B9\u0374]?)$/su.exec(text.trim().toLowerCase())!;
+  const thousands = /^[,\u0375]/.test(letters);
+  if (!keraia && !thousands) return undefined;
+
+  for (const sigma of ["σ", "ϛ"]) {
+    let number = 0;
+    let rank = 1;
+    for (const character of letters.replace(/ς/g, sigma).replace(/ϙ/g, "ϟ")) {
+      if (character === "," || character === LOWER_KERAIA) {
+        rank = 1000;
+        continue;
+      }
+      number += (LETTER_VALUES.get(character) ?? Number.NaN) * rank;
+      rank = 1;
+    }
+    const canonical = letters.replace(/ς/g, sigma).replace(/ϙ/g, "ϟ").replace(/,/g, LOWER_KERAIA);
+    if (number >= 1 && number <= 999_999 && greekNumeral(number).replace(KERAIA, "") === canonical) return number;
+  }
+  return undefined;
+}
