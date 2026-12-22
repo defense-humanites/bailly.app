@@ -126,3 +126,32 @@ export const ALPHABET: { letter: string; name: string; uri: string; value: numbe
   { letter: "Ψ ψ", name: "psi", uri: "PS", value: 700 },
   { letter: "Ω ω", name: "oméga", uri: "Ô", value: 800 },
 ];
+
+/** The page about the numerals, and its sections (their ids, their titles). */
+export const NUMERALS_PATH = encodeURI("/numération");
+export const NUMERALS_SECTIONS = {
+  letters: { hash: "#lettres", title: "Les lettres employées comme chiffres" },
+  upTo100: { hash: "#de-1-a-100", title: "Les chiffres grecs de 1 à 100" },
+  words: { hash: "#compter", title: "Compter en grec ancien" },
+  above999: { hash: "#au-dela-de-999", title: "Au-delà de 999" },
+  alphabet: { hash: "#alphabet", title: "Rang et valeur des 24 lettres" },
+} as const;
+
+type NumeralsSection = (typeof NUMERALS_SECTIONS)[keyof typeof NUMERALS_SECTIONS];
+
+/** The section about each entry the page links to, by its URI. */
+const SECTIONS_BY_URI = new Map<string, NumeralsSection>([
+  ...NUMBERS.flatMap(({ cardinal, ordinal }) => [cardinal.uri, ordinal.uri]).map(uri => [uri, NUMERALS_SECTIONS.words] as const),
+  ...LARGE_NUMBERS.map(({ cardinal }) => [cardinal.uri, NUMERALS_SECTIONS.words] as const),
+  ...ALPHABET.map(({ uri }) => [uri, NUMERALS_SECTIONS.alphabet] as const),
+  ["koppa", NUMERALS_SECTIONS.letters],
+  ["sampi", NUMERALS_SECTIONS.letters],
+]);
+
+/**
+ * The section of the page about an entry: a number's name, a letter.
+ * @example numeralsSection("pente")?.title // "Compter en grec ancien"
+ */
+export function numeralsSection(uri: string): NumeralsSection | undefined {
+  return SECTIONS_BY_URI.get(uri);
+}

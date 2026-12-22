@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { ACROPHONIC_SIGNS, ALPHABET, greekNumeral, LARGE_NUMBERS, NUMBERS, NUMERAL_LETTERS } from "../../app/utils/greekNumerals";
+import { ACROPHONIC_SIGNS, ALPHABET, greekNumeral, LARGE_NUMBERS, NUMBERS, NUMERAL_LETTERS, numeralsSection } from "../../app/utils/greekNumerals";
 
 describe("greekNumeral", () => {
   // The examples of the dictionary's annex (« Numération des Grecs »).
@@ -31,4 +31,12 @@ test("the tables are in order, the alphabet's values those of the letters", () =
   // The three signs that are not letters of the alphabet.
   const letters = ALPHABET.map(({ letter }) => letter.at(-1));
   expect(Object.values(NUMERAL_LETTERS).flat().filter(sign => !letters.includes(sign))).toEqual(["ϛ", "ϟ", "ϡ"]);
+});
+
+test("numeralsSection: of a number's name, a letter; none for another entry", () => {
+  expect(numeralsSection("pente")?.hash).toBe("#compter");
+  expect(numeralsSection("murioi")?.hash).toBe("#compter");
+  expect(numeralsSection("K")?.hash).toBe("#alphabet");
+  expect(numeralsSection("koppa")?.hash).toBe("#lettres");
+  expect(numeralsSection("logos")).toBeUndefined();
 });

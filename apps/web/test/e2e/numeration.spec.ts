@@ -16,6 +16,16 @@ test.describe("Greek numerals", () => {
     await expect(page.locator("main h1")).toHaveText("πέντε");
   });
 
+  // The way back from an entry it links to; none elsewhere.
+  test("a number's entry leads to the page", async ({ page, goto }) => {
+    await goto("/pente", { waitUntil: "hydration" });
+    await page.getByRole("link", { name: "Compter en grec ancien" }).click();
+    await expect(page).toHaveURL(/num%C3%A9ration#compter$/);
+    await expect(page.getByRole("heading", { name: "Compter en grec ancien" })).toBeInViewport();
+    await goto("/logos", { waitUntil: "hydration" });
+    await expect(page.getByText("Voir aussi")).toHaveCount(0);
+  });
+
   // The words transliterated (a preference), never the letters used as figures.
   test("transliterated words, Greek figures", async ({ page, goto, context, baseURL }) => {
     await context.addCookies([{ name: "bailly-preferences", value: encodeURIComponent(JSON.stringify({ transliterateGreek: true })), url: baseURL ?? "http://127.0.0.1:4020" }]);

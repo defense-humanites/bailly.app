@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { entryRoute } from "~/utils/entryUri";
   import { transliterateText } from "~/utils/greek";
-  import { ACROPHONIC_SIGNS, ALPHABET, greekNumeral, LARGE_NUMBERS, NUMBERS, NUMERAL_LETTERS } from "~/utils/greekNumerals";
+  import { ACROPHONIC_SIGNS, ALPHABET, greekNumeral, LARGE_NUMBERS, NUMBERS, NUMERAL_LETTERS, NUMERALS_SECTIONS } from "~/utils/greekNumerals";
   import { formatCount } from "~/utils/numbers";
 
   definePageMeta({
@@ -79,7 +79,7 @@
         id="lettres"
         :class="HEADING"
       >
-        Les lettres employées comme chiffres
+        {{ NUMERALS_SECTIONS.letters.title }}
       </h2>
       <p>
         Neuf lettres servent aux unités, neuf aux dizaines, neuf aux centaines. L'alphabet n'en
@@ -153,7 +153,7 @@
         id="de-1-a-100"
         :class="HEADING"
       >
-        Les chiffres grecs de 1 à 100
+        {{ NUMERALS_SECTIONS.upTo100.title }}
       </h2>
       <p>
         Un nombre s'écrit de la plus grande valeur à la plus petite, avec un seul accent à la
@@ -195,7 +195,7 @@
         id="compter"
         :class="HEADING"
       >
-        Compter en grec ancien
+        {{ NUMERALS_SECTIONS.words.title }}
       </h2>
       <p>
         Les cardinaux disent combien (un, deux, trois), les ordinaux à quel rang (premier,
@@ -304,7 +304,7 @@
         id="au-dela-de-999"
         :class="HEADING"
       >
-        Au-delà de 999
+        {{ NUMERALS_SECTIONS.above999.title }}
       </h2>
       <p>
         Pour les milliers, on reprend les mêmes lettres, précédées d'un signe placé en bas à
@@ -399,7 +399,7 @@
         id="alphabet"
         :class="HEADING"
       >
-        Rang et valeur des 24 lettres
+        {{ NUMERALS_SECTIONS.alphabet.title }}
       </h2>
       <p>
         Le rang d'une lettre dans l'alphabet n'est pas toujours sa valeur comme chiffre, à cause

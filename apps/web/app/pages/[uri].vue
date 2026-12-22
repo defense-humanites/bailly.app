@@ -425,6 +425,7 @@
         </div>
       </aside>
     </section>
+    <EntrySeeAlso :uri="entry.uri" />
     <!--
       The links to the neighbouring entries, again after the entry, on every
       screen (on mobile, the header only has arrows).
