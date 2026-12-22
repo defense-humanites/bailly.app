@@ -218,8 +218,8 @@ importers:
         specifier: 'catalog:'
         version: 1.0.0
       '@libmorpheus/wasm':
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.7.0
+        version: 0.7.0
       hono:
         specifier: ^5.0.3
         version: 5.0.3
@@ -228,8 +228,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@libmorpheus/node':
-        specifier: ^0.4.0
-        version: 0.4.0
+        specifier: ^0.8.0
+        version: 0.8.0
       '@types/node':
         specifier: 'catalog:'
         version: 24.19.5
@@ -1109,35 +1109,35 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@libmorpheus/data@0.3.0':
-    resolution: {integrity: sha512-9j50TlbFQHYpgunJhL+ovIpMKJeKaG8liB8uXBQlyHGgVFJsWkBnbyxKNOCx8ZS6cyMY1KNbMVwxwxuO6NkCBA==}
+  '@libmorpheus/data@0.5.0':
+    resolution: {integrity: sha512-bNBBauDrL/S6XKz5wK/JditVa3/gKmQLTJU1nfDTQn36oKcVbDBLpa8T1Qrr29H/dMu0R8Cz07zxRYo0V4BUlQ==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@libmorpheus/node-darwin-arm64@0.4.0':
-    resolution: {integrity: sha512-siHaX//lpEG3SsxiAp8Y9KYORTPsz88oB4UkkYQB5jePlv8V+IMaWtvlN5x2pk+MlAtj0uBamx2QazCGOAYqqg==}
+  '@libmorpheus/node-darwin-arm64@0.8.0':
+    resolution: {integrity: sha512-biwGArTBZsIcpG9sYShpHkLTDDoknXlAyCXuDjTbghhfQww7LtNX4PwL2ZWrnDanOd7/b2Okc3rEaZ6FyZp8QQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@libmorpheus/node-linux-arm64-gnu@0.4.0':
-    resolution: {integrity: sha512-lNO/SO95E+nvkdHsJ5/1ScMFO5lOj5RYcUhjwDyFo5t/8jVqkTBi+b24AVcdM0yrzDYraArGxYdkypqCvcHMsg==}
+  '@libmorpheus/node-linux-arm64-gnu@0.8.0':
+    resolution: {integrity: sha512-HVcBWhRUq9t++ezVMY+XXc1zDceXbQWJuuM7O8Hlkg9E1iW30qQqMWYDKSULTQmhciouSEnOVyi5FIaArPm0gw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@libmorpheus/node-linux-x64-gnu@0.4.0':
-    resolution: {integrity: sha512-RVTOjIW2A4QjSLWxoeYsvkrtquLm18qi7yt6SNTzlx9QF6RysVBpDSaOFY5ioMgoIzbTb6vbR8KX3aZVTJ9wCA==}
+  '@libmorpheus/node-linux-x64-gnu@0.8.0':
+    resolution: {integrity: sha512-sKgIE+oWOwXDDdLA95Z/Px5qYsIWNBCGN/ldaMfSXjZoBdU9KwPUaVGQGxxfPiTdqgevvQM86ePafc/+DoXfzA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@libmorpheus/node@0.4.0':
-    resolution: {integrity: sha512-uSpeshPIqO1VvLwTYsEYLCqlUA3rDVQIqiXP2+d8fuKskcbXirhO6TaT2esfz0UG1BPWFpN2ZnzZiHki4Vmq/Q==}
+  '@libmorpheus/node@0.8.0':
+    resolution: {integrity: sha512-SNk/OTgAes9IUbMEQ6srrIe7rI1uejlGqahQnEMYEUhEexN+Tr7X0Pq22gB/1fSJzYQdJ2Iuoe5VJV1X64gVAg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@libmorpheus/wasm@0.3.0':
-    resolution: {integrity: sha512-OyOoEeEFRbB1piKFWJRzNPfbgTjkTjgOZ3zZjZ4KWAHUQxPsc9QfGxo2GDubQjFVQFYdp3c/7rQDt0GeEzD9gw==}
+  '@libmorpheus/wasm@0.7.0':
+    resolution: {integrity: sha512-cqKSptpplwZvnAQrKiF9jhpLutXyjh2KQ4j8tNd4SnAy0+1uYPee5To2ya40qsCtB/fUNSlJ30/XKDIK/X1bHQ==}
     engines: {node: '>=20'}
 
   '@mapbox/node-pre-gyp@2.0.3':
@@ -6494,26 +6494,26 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@libmorpheus/data@0.3.0': {}
+  '@libmorpheus/data@0.5.0': {}
 
-  '@libmorpheus/node-darwin-arm64@0.4.0':
+  '@libmorpheus/node-darwin-arm64@0.8.0':
     optional: true
 
-  '@libmorpheus/node-linux-arm64-gnu@0.4.0':
+  '@libmorpheus/node-linux-arm64-gnu@0.8.0':
     optional: true
 
-  '@libmorpheus/node-linux-x64-gnu@0.4.0':
+  '@libmorpheus/node-linux-x64-gnu@0.8.0':
     optional: true
 
-  '@libmorpheus/node@0.4.0':
+  '@libmorpheus/node@0.8.0':
     dependencies:
-      '@libmorpheus/data': 0.3.0
+      '@libmorpheus/data': 0.5.0
     optionalDependencies:
-      '@libmorpheus/node-darwin-arm64': 0.4.0
-      '@libmorpheus/node-linux-arm64-gnu': 0.4.0
-      '@libmorpheus/node-linux-x64-gnu': 0.4.0
+      '@libmorpheus/node-darwin-arm64': 0.8.0
+      '@libmorpheus/node-linux-arm64-gnu': 0.8.0
+      '@libmorpheus/node-linux-x64-gnu': 0.8.0
 
-  '@libmorpheus/wasm@0.3.0': {}
+  '@libmorpheus/wasm@0.7.0': {}
 
   '@mapbox/node-pre-gyp@2.0.3(supports-color@10.2.2)':
     dependencies:
