@@ -302,22 +302,24 @@
 
 /*
  * The serif font (entries, headwords…), chosen in the settings (cf.
- * `utils/fonts.ts`); Bailly Book by default (cf. `theme.css`).
+ * `utils/fonts.ts`); Bailly Book by default (cf. `theme.css`). After the
+ * others, IFAOGrec, then Bailly Book, for the characters they don't have
+ * (e.g. the keraia of the numerals, ʹ), rather than a font of the system.
  */
 :root[data-reading-font="didot"] {
-  --font-serif: "GFS Didot", IFAOGrec, ui-serif, Georgia, serif;
+  --font-serif: "GFS Didot", IFAOGrec, "Bailly Book", ui-serif, Georgia, serif;
 }
 
 :root[data-reading-font="artemisia"] {
-  --font-serif: "GFS Artemisia", IFAOGrec, ui-serif, Georgia, serif;
+  --font-serif: "GFS Artemisia", IFAOGrec, "Bailly Book", ui-serif, Georgia, serif;
 }
 
 :root[data-reading-font="bodoni"] {
-  --font-serif: "GFS Bodoni", IFAOGrec, ui-serif, Georgia, serif;
+  --font-serif: "GFS Bodoni", IFAOGrec, "Bailly Book", ui-serif, Georgia, serif;
 }
 
 :root[data-reading-font="neohellenic"] {
-  --font-serif: "GFS Neohellenic", IFAOGrec, ui-serif, Georgia, serif;
+  --font-serif: "GFS Neohellenic", IFAOGrec, "Bailly Book", ui-serif, Georgia, serif;
 }
 
 /*

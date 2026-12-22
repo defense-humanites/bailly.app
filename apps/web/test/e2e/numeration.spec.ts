@@ -93,6 +93,31 @@ test.describe("Greek numerals", () => {
     for (const [letter, width] of Object.entries(widths)) expect(width, letter).toBeGreaterThan(30);
   });
 
+  // Drawn by the application's fonts, not by one of the system, which may not
+  // have them: of IFAOGrec's and Bailly Book's widths (the size is 100 px).
+  test("in every reading font, the inscriptions' signs and the keraia", async ({ page, goto }) => {
+    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+    const widths = await page.evaluate(async () => {
+      const result: Record<string, number> = {};
+      const span = document.createElement("span");
+      span.style.cssText = "font: 100px var(--font-serif)";
+      document.body.append(span);
+      for (const readingFont of ["book", "didot", "artemisia", "bodoni", "neohellenic"]) {
+        document.documentElement.dataset.readingFont = readingFont;
+        for (const sign of ["\u{10144}", "\u{10145}", "\u{10146}", "\u{10147}", "\u02B9"]) {
+          await document.fonts.load(`100px ${getComputedStyle(span).fontFamily}`, sign);
+          span.textContent = sign;
+          result[`${sign} ${readingFont}`] = span.getBoundingClientRect().width;
+        }
+      }
+      span.remove();
+      return result;
+    });
+    for (const [sign, width] of Object.entries(widths)) {
+      expect(Math.abs(width - (sign.startsWith("\u02B9") ? 28.4 : 105.1)), `${sign}: ${width}`).toBeLessThan(0.5);
+    }
+  });
+
   // On paper: the whole page, without the application around it.
   test("prints whole", async ({ page, goto }) => {
     await goto(encodeURI("/numération"), { waitUntil: "hydration" });
