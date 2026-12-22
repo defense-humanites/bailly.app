@@ -68,6 +68,11 @@
       action: { label: "λ?γος", icon: SEARCH_ICON, search: "λ?γος" },
     },
     {
+      id: "numerals",
+      text: ["Cherchez un nombre pour l'écrire en grec."],
+      action: { label: "45", icon: SEARCH_ICON, search: "45" },
+    },
+    {
       id: "options",
       text: ["Cherchez une terminaison, avec ou sans accents."],
       action: { label: "Options", icon: "i-lucide-list-filter", options: true },

@@ -117,7 +117,7 @@ test.describe("home page", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     // Drawn as the third of the tips (beta code, with a fine pointer).
     await page.addInitScript(() => {
-      Math.random = () => 0.3;
+      Math.random = () => 0.25;
     });
     await goto("/", { waitUntil: "hydration" });
     const tip = page.getByText("Tapez le grec en beta code");
@@ -135,7 +135,7 @@ test.describe("home page", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     // Drawn as the third of the tips (beta code, with a fine pointer).
     await page.addInitScript(() => {
-      Math.random = () => 0.3;
+      Math.random = () => 0.25;
     });
     await goto("/", { waitUntil: "hydration" });
     const steps = page.evaluate(() => new Promise<{ value: string; panel: boolean }[]>((resolve) => {
@@ -159,7 +159,7 @@ test.describe("home page", () => {
   test("a tip's search typed: a key ends it, the whole text then shown; at once with reduced motion", async ({ page, goto }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.addInitScript(() => {
-      Math.random = () => 0.3;
+      Math.random = () => 0.25;
     });
     await goto("/", { waitUntil: "hydration" });
     const tip = page.getByRole("button", { name: "Rechercher « lo/gos »" });
