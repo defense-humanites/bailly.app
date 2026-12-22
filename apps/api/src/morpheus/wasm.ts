@@ -30,8 +30,8 @@ import {
   MorpheusOption,
   type StemlibEntries
 } from "@libmorpheus/wasm";
+import { nameMorpheusAnalysis } from "@libmorpheus/wasm/names";
 import { Shared } from "../shared.ts";
-import { decodeAnalysis } from "./decode.ts";
 import {
   type AnalyzeOptions,
   type Lemmatizer,
@@ -118,7 +118,7 @@ export class WasmLemmatizer implements Lemmatizer {
     if (ignoreAccents) flags |= MorpheusOption.IgnoreAccents;
 
     try {
-      return context.analyze(betaCode, flags).map(decodeAnalysis);
+      return context.analyze(betaCode, flags).map(nameMorpheusAnalysis);
     } catch (error) {
       if (error instanceof MorpheusError) {
         // A failure of this form only (e.g. an internal error): the instance is

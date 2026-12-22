@@ -14,9 +14,9 @@ L'API (Hono) est écrite pour deux plateformes, derrière deux interfaces :
   WebAssembly (`@libmorpheus/wasm`, `src/morpheus/wasm.ts`), partout ; ses données
   (stemlib Alpheios, sous-ensemble lu à l'exécution, ~7 Mo) sont chargées en
   mémoire depuis le disque sur Node.js, ou embarquées dans le Worker comme modules
-  `Data`. Les codes numériques du module sont décodés en noms (`src/morpheus/decode.ts`)
-  à l'identique des liaisons Deno et Node.js de libmorpheus, dont l'API expose un
-  sous-ensemble (`morphology=true`).
+  `Data`. Les codes numériques du module sont traduits en noms par le paquet lui-même
+  (`nameMorpheusAnalysis()` de `@libmorpheus/wasm/names`), à l'identique de la liaison
+  Node.js de libmorpheus, dont l'API expose un sous-ensemble (`morphology=true`).
 
 `src/app.ts` assemble les routes à partir de ces deux dépendances ; `src/node.ts` et
 `src/worker.ts` sont les points d'entrée des deux plateformes. Les réglages

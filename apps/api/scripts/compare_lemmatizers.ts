@@ -10,9 +10,10 @@
  * Usage (development only; a few minutes):
  *   node scripts/compare_lemmatizers.ts <native library root> [limit]
  *
- * Both must give exactly the same analyses, in the same order: the decoding of the
- * numeric codes (`src/morpheus/decode.ts`) and the module are then equivalent to the
- * native binding. Differences are listed with the first differing key.
+ * Both must give exactly the same analyses, in the same order: the naming of the
+ * numeric codes (`nameMorpheusAnalysis()` of `@libmorpheus/wasm/names`) and the
+ * module are then equivalent to the native binding. Differences are listed with the
+ * first differing key.
  */
 
 import {
