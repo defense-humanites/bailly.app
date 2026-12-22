@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Checks fonts against the dictionary's characters: lists, for each font file,
-those it does not draw (they fall back to IFAOGrec, for Greek and the private
-use area, then to the system's font). Useful to evaluate a reading font.
+those it does not draw (they fall back to IFAOGrec, for Greek, then to Bailly
+Book, then to the system's font). Useful to evaluate a reading font.
 
 Usage: scripts/check-font-coverage.py <the API's database, e.g. bailly-rev4.db> <font file>…
 
@@ -12,9 +12,9 @@ browser combines through `unicode-range`) is checked as one: a
 `*.subset.woff2` with its `*.extra.woff2` beside it, or files joined by `+`
 (`a.woff2+b.woff2`).
 
-Every text column of every table is read. The private use area (drawn by
-IFAOGrec, for which those characters were encoded) and the control
-characters are left out. Requires fontTools (`pip install fonttools brotli`).
+Every text column of every table is read. The control characters are left out.
+(No revision of the database has private use characters, which no font of the
+application draws: one would be listed.) Requires fontTools (`pip install fonttools brotli`).
 """
 
 import sqlite3
@@ -39,7 +39,7 @@ for table in tables:
 
 relevant = sorted(
     char for char in used
-    if not 0xE000 <= ord(char) <= 0xF8FF and unicodedata.category(char) not in ("Cc", "Cf")
+    if unicodedata.category(char) not in ("Cc", "Cf")
 )
 
 def files(argument: str) -> list[str]:

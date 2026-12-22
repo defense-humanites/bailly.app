@@ -741,11 +741,11 @@
 }
 
 /*
- * IFAOGrec font.
- *   Needed for uncommon characters (serves as a fallback to the reading fonts).
- *   Useful Unicode ranges: Greek, diacritics, private use area, ancient Greek
- *   numbers (the inscriptions' signs, on `/numération`), which no reading font
- *   has.
+ * IFAOGrec font, subset (cf. `scripts/subset-fonts.sh`, the same ranges).
+ *   The fallback of the reading fonts for the uncommon characters: the Greek
+ *   ones the GFS fonts don't have (ϝ, ϳ, ϛ…; Bailly Book has all those of the
+ *   dictionary), the combining diacritics, and the ancient Greek numbers (the
+ *   inscriptions' signs, on `/numération`), which no reading font has.
  */
 
 @font-face {
@@ -756,8 +756,8 @@
   ascent-override: 80.46%;
   descent-override: 20.03%;
   line-gap-override: 0%;
-  src: url("../fonts/IFAO_Grec/IFAO_Grec-Roman.woff2") format("woff2");
-  unicode-range: U+0370-03FF, U+1F00-1FFF, U+0300-036F, U+E000-F8FF, U+10140-1018F;
+  src: url("../fonts/IFAO_Grec/IFAO_Grec-Roman.subset.woff2") format("woff2");
+  unicode-range: U+0300-036F, U+0370-03FF, U+1F00-1FFF, U+10140-1018F;
 }
 
 @font-face {
@@ -768,6 +768,6 @@
   ascent-override: 80.46%;
   descent-override: 20.03%;
   line-gap-override: 0%;
-  src: url("../fonts/IFAO_Grec/IFAO_Grec-Bold.woff2") format("woff2");
-  unicode-range: U+0370-03FF, U+1F00-1FFF, U+0300-036F, U+E000-F8FF, U+10140-1018F;
+  src: url("../fonts/IFAO_Grec/IFAO_Grec-Bold.subset.woff2") format("woff2");
+  unicode-range: U+0300-036F, U+0370-03FF, U+1F00-1FFF, U+10140-1018F;
 }

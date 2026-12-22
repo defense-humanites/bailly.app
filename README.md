@@ -76,10 +76,9 @@ que la fonte
 (Jean-Luc Fournet, Ralph Hancock & Adam Bülow-Jacobsen), qui est libre de tous
 droits, pour rendre les caractères les plus spécifiques.
 
-Gentium et
-Inter sont servies en sous-ensembles (`apps/web/scripts/subset-fonts.sh`) ; « Gentium »
-étant un nom réservé de sa licence, le sous-ensemble de Gentium porte
-le nom « Bailly Book ».
+Gentium, Inter et IFAOGrec sont servies en sous-ensembles
+(`apps/web/scripts/subset-fonts.sh`) ; « Gentium » étant un nom réservé de sa
+licence, le sous-ensemble de Gentium porte le nom « Bailly Book ».
 
 Les fichiers des fontes, accompagnés de leurs licences, se trouvent dans
 `apps/web/app/assets/fonts/`.

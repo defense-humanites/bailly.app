@@ -1,8 +1,10 @@
 #!/bin/sh
 #
-# Subsets the fonts downloaded by (almost) every visit (cf.
-# `app/assets/css/fonts.css`), served as `*.subset.woff2`; the full fonts are
-# kept next to them, as the sources of this script.
+# Subsets the fonts (cf. `app/assets/css/fonts.css`), served as
+# `*.subset.woff2`; the full fonts are kept next to them, as the sources of
+# this script.
+#
+# Usage: scripts/subset-fonts.sh [inter] [gentium] [ifao] (all by default)
 #
 # - Inter, the interface's font, covers Cyrillic, Vietnamese, IPA and hundreds
 #   of alternates in the private use area, which the application never shows.
@@ -33,12 +35,21 @@
 #   Inter and the GFS fonts, which have none: the browsers on Windows
 #   (DirectWrite) barely use it at the reading sizes.
 #
-# The other reading fonts are served as they are: GFS Didot and GFS Neohellenic are
-# (as GFS Artemisia and GFS Bodoni) light and their names reserved (a modified
-# version would have to be renamed), and IFAOGrec is only downloaded for the rare characters that need
-# it.
+# - IFAOGrec (« libre de tous droits »), the fallback for the rare Greek
+#   characters, also covers the Coptic, the ancient musical notation and a
+#   private use area, which neither the dictionary nor the application has.
+#   Its subset, in both weights, keeps the whole Greek (polytonic included,
+#   beyond the few characters the reading fonts lack today), the combining
+#   diacritics and the ancient Greek numbers (the inscriptions' signs, on
+#   `/numération`), without the hinting: 191 KB -> about 20 KB. It has a
+#   single file, and says in its `name` table that it is a subset. (Neither
+#   it nor the full font has the Hebrew of a few entries, left to the system.)
 #
-# Each subset is split in two files (cf. `fonts.css`): `*.subset.woff2`, the
+# The other reading fonts are served as they are: GFS Didot, GFS Neohellenic,
+# GFS Artemisia and GFS Bodoni are light, and their names reserved (a modified
+# version would have to be renamed).
+#
+# The subsets of Inter and Gentium are split in two files (cf. `fonts.css`): `*.subset.woff2`, the
 # characters of nearly every page (Latin to Latin Extended-A, Greek and Greek
 # Extended, the combining diacritics, the general punctuation, the super- and
 # subscripts; for Inter, the symbols of the interface: ↵ and ⇧ of the
@@ -49,9 +60,16 @@
 # ǵ). The first files weigh about a third of the former subsets (Gentium's
 # rare blocks, e.g. Latin Extended Additional, hold most of its glyphs).
 #
-# Requires fontTools with Brotli (`pip install fonttools brotli`).
+# Requires fontTools with Brotli (`pip install fonttools brotli`; IFAOGrec's
+# subset: made with fontTools 4.67.0 and Brotli 1.2.1, the same to the byte
+# each time).
 set -e
 FONTS="$(dirname "$0")/../app/assets/fonts"
+SELECTED=" ${*:-inter gentium ifao} "
+
+selected() {
+  case "$SELECTED" in *" $1 "*) true ;; *) false ;; esac
+}
 
 # <source> <output> <unicodes> [pyftsubset options]
 subset() {
@@ -67,16 +85,18 @@ INTER_EXTRA="U+0180-024F,U+02B0-02FF,U+20A0-20AB,U+20AD-20CF,U+2100-218F,U+2194-
 BOOK="U+0000-017F,U+0300-036F,U+0370-03FF,U+1F00-1FFF,U+2000-206F,U+2070-209F,U+FEFF,U+FFFD"
 BOOK_EXTRA="U+0180-02FF,U+0440-0441,U+1DC0-1DFF,U+1E00-1EFF,U+20A0-20FF,U+2100-218F,U+2190-23FF,U+25A0-27BF,U+2C80-2CFF,U+2E00-2E7F,U+FB00-FB06,U+10100-1018F,U+1D200-1D24F"
 
-for face in Roman Italic; do
+IFAO="U+0300-036F,U+0370-03FF,U+1F00-1FFF,U+10140-1018F"
+
+if selected inter; then for face in Roman Italic; do
   file="$FONTS/Inter_Variable/Inter_Variable-$face"
   # The weights beyond the interface's dropped first (cf. `fonts.css`).
   fonttools varLib.instancer "$file.woff2" wght=400:700 --output="$file.wght.woff2"
   subset "$file.wght.woff2" "$file.subset.woff2" "$INTER" --layout-features+=tnum,case
   subset "$file.wght.woff2" "$file.extra.woff2" "$INTER_EXTRA" --layout-features+=tnum,case
   rm "$file.wght.woff2"
-done
+done; fi
 
-for face in Regular Italic Medium MediumItalic Bold BoldItalic; do
+if selected gentium; then for face in Regular Italic Medium MediumItalic Bold BoldItalic; do
   src="$FONTS/Gentium/Gentium-$face.woff2"
   for part in subset extra; do
     out="$FONTS/Gentium/BaillyBook-$face.$part.woff2"
@@ -103,4 +123,18 @@ name.setName("Bailly Book: a subset of Gentium 7 (SIL Global), renamed as the SI
 font.save(path)
 EOF
   done
-done
+done; fi
+
+if selected ifao; then for face in Roman Bold; do
+  out="$FONTS/IFAO_Grec/IFAO_Grec-$face.subset.woff2"
+  subset "$FONTS/IFAO_Grec/IFAO_Grec-$face.woff2" "$out" "$IFAO" --name-IDs='*' --no-hinting
+  # (Its date left as it is: the same file each time.)
+  python3 - "$out" <<'EOF'
+import sys
+from fontTools.ttLib import TTFont
+path = sys.argv[1]
+font = TTFont(path, recalcTimestamp=False)
+font["name"].setName("A subset of IFAO-Grec Unicode 2.00 (Jean-Luc Fournet, Ralph Hancock, Adam Bülow-Jacobsen), made for bailly.app.", 10, 3, 1, 0x409)
+font.save(path)
+EOF
+done; fi

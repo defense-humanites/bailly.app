@@ -25,7 +25,7 @@ function path(url: string): string {
  * The fonts that can be chosen to read the entries (cf. the `readingFont`
  * preference). They replace the serif font across the application (`--font-serif`,
  * cf. `root.css` and `fonts.css`), IFAOGrec remaining the fallback for the
- * rare Greek characters and the private use area. Their files are those of
+ * rare Greek characters. Their files are those of
  * `fonts.css` (the same URLs, versioned by Vite), preloaded (cf. `app.vue`):
  * the face of the entries' text for each weight of the `readingWeight`
  * preference (`text`), and the bold face (`bold`, the headwords, the

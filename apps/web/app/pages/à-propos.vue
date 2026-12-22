@@ -158,7 +158,7 @@
     },
     {
       title: "IFAOGrec",
-      description: "Les caractères grecs les plus spécifiques",
+      description: "Sous-ensemble, pour les caractères grecs les plus spécifiques",
       authors: "Jean-Luc Fournet, Ralph Hancock & Adam Bülow-Jacobsen",
       licence: "Libre de tous droits",
       links: [
