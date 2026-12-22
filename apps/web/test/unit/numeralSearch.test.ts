@@ -3,7 +3,7 @@ import { InputMode } from "../../app/enums";
 import { searchNumerals } from "../../app/utils/numeralSearch";
 import { toLookupQuery, toSearchGreek, toTransliteratedInput } from "../../app/utils/searchInput";
 import { searchResultGroups } from "../../app/utils/searchResults";
-import { searchSubmissionPage } from "../../server/lib/searchSubmission";
+import { searchSubmissionForm, searchSubmissionPage } from "../../server/lib/searchSubmission";
 
 /** What a search finds, typed in either input mode. */
 const both = (input: string) => [
@@ -17,19 +17,16 @@ test.each([
   ["me'", "45 = μεʹ", "", "#de-1-a-100"],
   ["150", "150 = ρνʹ", "", "#lettres"],
   ["2 026", "2\u202f026 = ͵βκϛʹ", "", "#au-dela-de-999"],
-  ["numération", "Les chiffres et les nombres grecs", "", ""],
-  ["Chiffres", "Les chiffres et les nombres grecs", "", ""],
-  ["alphabet", "Rang et valeur des 24 lettres", "", "#alphabet"],
 ])("%s: %s", (input, title, rest, hash) => {
   for (const found of both(input)) expect(found).toMatchObject({ title: title.normalize("NFC"), rest, hash });
 });
 
 test("nothing for the rest", () => {
-  for (const input of ["", "0", "1234567", "logos", "λόγος", "με", "l?gos", "45a"]) expect(both(input), input).toEqual([undefined, undefined]);
+  for (const input of ["", "0", "1234567", "logos", "λόγος", "με", "l?gos", "45a", "numération", "/45"]) expect(both(input), input).toEqual([undefined, undefined]);
 });
 
 test("first among the results, before the entries", () => {
-  const groups = searchResultGroups([{ uri: "logos", word: "λόγος", excerpt: "λόγος, ου (ὁ)", isExact: true, isMorpheus: false }], searchNumerals("45"));
+  const groups = searchResultGroups([{ uri: "logos", word: "λόγος", excerpt: "λόγος, ου (ὁ)", isExact: true, isMorpheus: false }], [searchNumerals("45")!]);
   expect(groups.map(({ label, items }) => [label, items[0]!.index, items[0]!.page?.hash])).toEqual([
     ["La numération grecque", 0, "#de-1-a-100"],
     ["Correspondances exactes", 1, undefined],
@@ -38,6 +35,10 @@ test("first among the results, before the entries", () => {
 
 test("submitted before the page is interactive", () => {
   expect(searchSubmissionPage("45", undefined)).toBe("/num%C3%A9ration#de-1-a-100");
+  expect(searchSubmissionPage(" /numération", undefined)).toBe("/num%C3%A9ration");
+  expect(searchSubmissionPage("/compter", "transliteration")).toBe("/num%C3%A9ration#compter");
+  expect(searchSubmissionPage("/logos", undefined)).toBeUndefined();
+  expect(searchSubmissionForm("/logos", undefined)).toBeNull();
   expect(searchSubmissionPage("logos", undefined)).toBeUndefined();
   expect(searchSubmissionPage(undefined, undefined)).toBeUndefined();
 });

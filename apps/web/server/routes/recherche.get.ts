@@ -4,7 +4,7 @@ import { searchSubmissionForm, searchSubmissionPage } from "../lib/searchSubmiss
 /**
  * The search bar's form, submitted before the page is interactive (cf.
  * `searchSubmissionForm`): to the entry of the form, or to the form's page;
- * about the numerals (`45`), to their page; an empty search, back to the
+ * for a page (`/numération`, `45`), to it; an empty search, back to the
  * home page.
  */
 export default defineEventHandler(async (event) => {

@@ -1204,28 +1204,6 @@
    "entries": []
   }
  },
- "/lookup/αλπηαβετ?diacriticSensitive=false&fields=word,uri,excerpt&inputMode=greek&limit=30&skipMorpheus=false": {
-  "data": {
-   "$query": {
-    "q": "αλπηαβετ",
-    "inputMode": "greek",
-    "fields": [
-     "word",
-     "uri",
-     "excerpt"
-    ],
-    "morphology": false,
-    "caseSensitive": false,
-    "diacriticSensitive": false,
-    "limit": 30,
-    "skipMorpheus": false
-   },
-   "version": "2023-02-28",
-   "count": 0,
-   "countAll": 0,
-   "entries": []
-  }
- },
  "/lookup/ἀνήρ?diacriticSensitive=false&fields=word,uri,excerpt&inputMode=greek&limit=30&skipMorpheus=false": {
   "data": {
    "$query": {

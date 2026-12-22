@@ -1,5 +1,6 @@
 import { InputMode } from "../../app/enums";
 import { searchNumerals } from "../../app/utils/numeralSearch";
+import { searchPages } from "../../app/utils/pageSearch";
 import { toLookupQuery, toSearchGreek } from "../../app/utils/searchInput";
 import { searchForm } from "./legacySearch";
 
@@ -20,11 +21,13 @@ const submittedQuery = (q: unknown, mode: unknown): string => {
 };
 
 /**
- * The page of the numerals, if a submitted search is about them.
+ * The page a submitted search is for: the first one of a search of the pages
+ * (`/numération`), or the numerals' for a number.
  * @example searchSubmissionPage("45", undefined) // "/num%C3%A9ration#de-1-a-100"
  */
 export function searchSubmissionPage(q: unknown, mode: unknown): string | undefined {
-  const found = searchNumerals(submittedQuery(q, mode).slice(0, 50));
+  const [page] = typeof q === "string" ? searchPages(q.trim().slice(0, 50)) : [];
+  const found = page ?? searchNumerals(submittedQuery(q, mode).slice(0, 50));
   return found && found.path + found.hash;
 }
 

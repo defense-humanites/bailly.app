@@ -1,7 +1,7 @@
 import type { LookupEntry } from "#shared/types/api";
 import { splitExcerpt } from "~/helpers";
 import { homonymAnchor } from "~/utils/entryUri";
-import type { NumeralSearchResult } from "~/utils/numeralSearch";
+import type { PageSearchResult } from "~/utils/pageSearch";
 
 /** The fields of the entries in the search results. */
 type ResultEntry = Pick<LookupEntry<"word" | "uri" | "excerpt">, "word" | "uri" | "excerpt" | "isExact" | "isMorpheus" | "children">;
@@ -43,10 +43,10 @@ export type SearchResultGroup = {
  * found through their inflected form last), then the other entries; each
  * entry a result, or its homonyms under their common headword (which leads
  * to the whole entry page). Each result numbered in the order of all.
- * @param numerals What the search says about the numerals, if anything (cf.
- * `searchNumerals`): first, in a group of its own.
+ * @param pages The pages found (cf. `searchNumerals`, `searchPages`): first,
+ * in a group of their own (all about the numerals, for now).
  */
-export function searchResultGroups(entries: readonly ResultEntry[], numerals?: NumeralSearchResult): SearchResultGroup[] {
+export function searchResultGroups(entries: readonly ResultEntry[], pages: readonly PageSearchResult[] = []): SearchResultGroup[] {
   let index = 0;
   const item = (entry: Pick<ResultEntry, "word" | "uri" | "excerpt"> & { isMorpheus?: boolean }, nested: boolean, headword = false): SearchResultItem => {
     const { word, rest } = headword ? { word: entry.word, rest: "" } : splitExcerpt(entry.word, entry.excerpt);
@@ -66,20 +66,20 @@ export function searchResultGroups(entries: readonly ResultEntry[], numerals?: N
       ? [item(entry, false, true), ...entry.children.map(child => item(child, true))]
       : [item(entry, false)];
 
-  const page = numerals && {
-    key: "page:numerals",
+  const page = ({ title, rest, path, hash }: PageSearchResult): SearchResultItem => ({
+    key: `page:${path}${hash}`,
     index: index++,
     uri: "",
-    page: { path: numerals.path, hash: numerals.hash },
-    word: numerals.title,
-    rest: numerals.rest,
+    page: { path, hash },
+    word: title,
+    rest,
     nested: false,
     isMorpheus: false,
-  };
+  });
   const exact = entries.filter(entry => entry.isExact);
   const others = entries.filter(entry => !entry.isExact);
   return [
-    { key: "numerals", label: "La numération grecque", items: page ? [page] : [] },
+    { key: "numerals", label: "La numération grecque", items: pages.map(page) },
     { key: "exact", label: "Correspondances exactes", items: exact.flatMap(items) },
     { key: "others", label: exact.length ? "Autres entrées" : "Entrées", items: others.flatMap(items) },
   ].filter(group => group.items.length);

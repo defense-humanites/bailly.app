@@ -27,10 +27,10 @@ test.describe("Greek numerals", () => {
     await expect(page.getByText("Voir aussi")).toHaveCount(0);
   });
 
-  test("found by the search bar: a number, a numeral, a word", async ({ page, goto }) => {
+  test("found by the search bar: a number, a numeral", async ({ page, goto }) => {
     await goto("/", { waitUntil: "hydration" });
     const option = searchResults(page).getByRole("option");
-    for (const [search, result] of [["me'", "45 = μεʹ"], ["alphabet", "Rang et valeur des 24 lettres"], ["45", "45 = μεʹ"]] as const) {
+    for (const [search, result] of [["me'", "45 = μεʹ"], ["45", "45 = μεʹ"]] as const) {
       await searchInput(page).fill("");
       await searchInput(page).pressSequentially(search);
       await expect(option).toHaveText([result]);
@@ -39,6 +39,24 @@ test.describe("Greek numerals", () => {
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/num%C3%A9ration#de-1-a-100$/);
     await expect(searchResults(page)).toBeHidden();
+  });
+
+  test("the pages, after a slash: the input left in French, nothing looked up", async ({ page, goto }) => {
+    const lookups: string[] = [];
+    page.on("request", request => request.url().includes("/lookup/") && lookups.push(request.url()));
+    await goto("/", { waitUntil: "hydration" });
+    const option = searchResults(page).getByRole("option");
+    await searchInput(page).pressSequentially("/");
+    await expect(option).toHaveCount(3);
+    await searchInput(page).pressSequentially("xyz");
+    await expect(searchResults(page)).toContainText("Aucune page pour « /xyz ».");
+    await searchInput(page).fill("");
+    await searchInput(page).pressSequentially("/numération");
+    await expect(searchInput(page)).toHaveValue("/numération");
+    await expect(option).toHaveText(["Les chiffres et les nombres grecs"]);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/num%C3%A9ration$/);
+    expect(lookups).toEqual([]);
   });
 
   // The words transliterated (a preference), never the letters used as figures.

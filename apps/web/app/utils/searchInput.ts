@@ -4,6 +4,7 @@ import { greekReader, greekWriter } from "@humanities/greek-conversion/greek";
 import { transliterationReader, transliterationWriter } from "@humanities/greek-conversion/transliteration";
 import { GREEK_LETTER, normalizeSearchGreek } from "#shared/utils/searchGreek";
 import { InputMode } from "~/enums";
+import { isPageSearch } from "~/utils/pageSearch";
 
 const GREEK_LETTER_RE = new RegExp(`^${GREEK_LETTER}$`, "u");
 
@@ -221,9 +222,11 @@ function applyDiacritics(text: string): string {
  * @remarks The input may mix Greek (already converted) and Beta Code (the
  * last characters typed). Diacritics and capital marks without a letter yet
  * wait for it (cf. `applyDiacritics`), and are left out of the query (cf.
- * `toSearchQuery`).
+ * `toSearchQuery`). A search of the pages is left as typed (cf.
+ * `isPageSearch`).
  */
 export function toSearchGreek(input: string): string {
+  if (isPageSearch(input)) return input;
   return normalizeSearchGreek(applyDiacritics(
     input.replace(POSITION_METACHARACTERS, "").replace(PSI_AS_PS, (_, pi: string) => (pi === "Π" ? "*y" : "y")).replace(BETA_CODE_LETTERS, run => convert(run, betaCodeReader, greekWriter)),
   ));
@@ -298,10 +301,12 @@ export function isLemmatizable(position: SearchPosition, wildcards = false): boo
 /**
  * The Greek query to look up, from the search bar input: already converted
  * from Beta Code while typing (cf. `toSearchGreek`), or transliterated, which
- * is converted now (`ph` can't be converted before the `h`).
+ * is converted now (`ph` can't be converted before the `h`). None for a
+ * search of the pages (cf. `isPageSearch`).
  * @example toLookupQuery("lógos", InputMode.Transliteration) // "λόγος"
  */
 export function toLookupQuery(input: string, inputMode: InputMode): string {
+  if (isPageSearch(input)) return "";
   if (inputMode !== InputMode.Transliteration) return toSearchQuery(input);
 
   // The segments between wildcards are converted one by one: the conversion
@@ -331,6 +336,7 @@ export function toLookupQuery(input: string, inputMode: InputMode): string {
  * @example toTransliteratedInput("rhếtôr") // "rhḗtōr"
  */
 export function toTransliteratedInput(input: string): string {
+  if (isPageSearch(input)) return input;
   return input.normalize("NFD").replace(/([eo])\u0302/giu, "$1\u0304").normalize("NFC");
 }
 
@@ -339,6 +345,7 @@ export function toTransliteratedInput(input: string): string {
  * @example convertSearchInput("λόγος", InputMode.Transliteration) // "lógos"
  */
 export function convertSearchInput(input: string, inputMode: InputMode): string {
+  if (isPageSearch(input)) return input;
   return inputMode === InputMode.Transliteration
     ? convert(toSearchQuery(input), greekReader, transliterationWriter)
     : toLookupQuery(input, InputMode.Transliteration);

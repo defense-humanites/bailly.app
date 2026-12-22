@@ -2,8 +2,9 @@
   import { InputMode } from "~/enums";
   import { entryRoute } from "~/utils/entryUri";
   import { formatCount } from "~/utils/numbers";
-  import { takeSearchHandoff } from "~/utils/searchHandoff";
   import { searchNumerals } from "~/utils/numeralSearch";
+  import { isPageSearch, searchPages, type PageSearchResult } from "~/utils/pageSearch";
+  import { takeSearchHandoff } from "~/utils/searchHandoff";
   import { convertSearchInput, hasWildcards, toLookupQuery, toSearchGreek, toSearchQuery, toTransliteratedInput } from "~/utils/searchInput";
   import { searchResultGroups, type SearchResultItem } from "~/utils/searchResults";
 
@@ -62,6 +63,12 @@
   const lookupQuery = computed((): string => toLookupQuery(query.value, inputMode.value));
 
   /**
+   * Whether the pages are searched, not the dictionary (`/numération`, cf.
+   * `isPageSearch`): nothing is looked up.
+   */
+  const searchingPages = computed((): boolean => isPageSearch(query.value));
+
+  /**
    * Whether the query has wildcards (cf. `hasWildcards`).
    */
   const wildcards = computed((): boolean => hasWildcards(lookupQuery.value));
@@ -72,7 +79,7 @@
    * diacritiques respectés »).
    */
   const optionsSummary = computed((): string | undefined => {
-    if ((defaultOptions.value && !wildcards.value) || !toSearchQuery(query.value)) return undefined;
+    if ((defaultOptions.value && !wildcards.value) || searchingPages.value || !toSearchQuery(query.value)) return undefined;
     const term = `«\u00a0${toSearchQuery(query.value)}\u00a0»`;
     const parts = [
       {
@@ -94,7 +101,7 @@
    * pending diacritic or capital mark); cf. `shown`.
    */
   const open = ref(false);
-  const searchable = computed((): boolean => lookupQuery.value !== "");
+  const searchable = computed((): boolean => searchingPages.value || lookupQuery.value !== "");
 
   /**
    * Whether the input method is composing.
@@ -390,10 +397,16 @@
    * The results, in their groups (cf. `searchResultGroups`): none until a
    * search is answered (cf. `answered`). They change with the result (and
    * not as letters are typed): the list is only rendered again then. Before
-   * them, what the search says about the numerals (`45`, `μεʹ`).
+   * them, the pages found: those searched (`/numération`), or what the search
+   * says about the numerals (`45`, `μεʹ`).
    */
-  const numerals = computed(() => (answered.value ? searchNumerals(toLookupQuery(resultQuery.value, inputMode.value)) : undefined));
-  const groups = computed(() => (answered.value ? searchResultGroups(result.value?.entries ?? [], numerals.value) : []));
+  const pages = computed((): PageSearchResult[] => {
+    if (!answered.value) return [];
+    if (isPageSearch(resultQuery.value)) return searchPages(resultQuery.value);
+    const numerals = searchNumerals(toLookupQuery(resultQuery.value, inputMode.value));
+    return numerals ? [numerals] : [];
+  });
+  const groups = computed(() => (answered.value ? searchResultGroups(result.value?.entries ?? [], pages.value) : []));
   const results = computed((): SearchResultItem[] => groups.value.flatMap(group => group.items));
 
   const hasMorpheusResults = computed((): boolean =>
@@ -422,6 +435,7 @@
    */
   const emptyText = computed((): string => {
     if (status.value === "error") return "La recherche a échoué. Veuillez réessayer.";
+    if (isPageSearch(resultQuery.value)) return `Aucune page pour «\u00a0${resultQuery.value}\u00a0».`;
     return `Aucun résultat pour «\u00a0${resultQuery.value}\u00a0».`;
   });
 
@@ -467,8 +481,8 @@
 
   /**
    * Enter without a chosen result: the only exact match (an entry, or
-   * homonyms under their headword) is opened, or the numerals' page if it is
-   * the only result; otherwise, the first result is highlighted, for a
+   * homonyms under their headword) is opened, or a page if it is the only
+   * result; otherwise, the first result is highlighted, for a
    * second Enter to open it.
    */
   const onEnter = (): void => {
@@ -576,7 +590,7 @@
         :aria-controls="listId"
         :aria-activedescendant="activeDescendant"
         :aria-label="`Rechercher une entrée (${transliterating ? 'translittération' : 'beta code'} ou grec)`"
-        :lang="transliterating ? 'grc-Latn' : 'grc'"
+        :lang="searchingPages ? 'fr' : transliterating ? 'grc-Latn' : 'grc'"
         :placeholder="placeholder"
         autocomplete="off"
         autocapitalize="off"
@@ -635,7 +649,7 @@
             class="size-3.5 animate-spin"
           />
           <template v-else>
-            {{ formatCount((result?.countAll ?? 0) + (numerals ? 1 : 0)) }}
+            {{ formatCount((result?.countAll ?? 0) + pages.length) }}
           </template>
         </UBadge>
       </span>
