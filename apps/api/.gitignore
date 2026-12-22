@@ -16,6 +16,8 @@ database/
 # runtime subset, generated from it for the Worker.
 morpheus-data/
 src/morpheus/stemlib-manifest.mjs
+# The snapshots of its results, to review an update (`scripts/morpheus_snapshot.ts`).
+morpheus-snapshots/
 
 # Wrangler: the runtime types (`pnpm run types`), the local state (the local D1
 # database, cf. `pnpm run d1:local`), the build output.

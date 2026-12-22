@@ -210,3 +210,25 @@ allers-retours vers D1 et les lignes lues (ce que D1 facture).
 `scripts/compare_lemmatizers.ts` compare les résultats de Morpheus (module
 WebAssembly contre bibliothèque native, par `@libmorpheus/node`) sur toutes les
 vedettes du dictionnaire.
+
+### Mettre à jour libmorpheus
+
+Une nouvelle version de `@libmorpheus/wasm` ou des données de Morpheus peut changer ce
+que voient les lecteurs (les entrées trouvées par l'analyse morphologique) comme ce
+que renvoie `morphology=true`. `scripts/morpheus_snapshot.ts` relève, avant et après la
+mise à jour, les résultats de Morpheus sur toutes les vedettes (clés de recherche,
+réglages stricts sur une vedette sur quatre, entrées trouvées par `/lookup`), puis les
+compare, des entrées aux dialectes (une dizaine de minutes par relevé) :
+
+```sh
+node scripts/morpheus_snapshot.ts snapshot morpheus-snapshots/avant.jsonl.gz
+pnpm add --filter bailly-api @libmorpheus/wasm@^<version>
+pnpm add -D --filter bailly-api @libmorpheus/node@^<version>   # il fournit les données
+pnpm run morpheus:data --force
+node scripts/morpheus_snapshot.ts snapshot morpheus-snapshots/après.jsonl.gz
+node scripts/morpheus_snapshot.ts compare morpheus-snapshots/avant.jsonl.gz morpheus-snapshots/après.jsonl.gz
+```
+
+Les entrées et les lemmes gagnés ou perdus sont à relire un par un ; la grammaire, les
+dialectes et les marques ne se voient que par `morphology=true`, que le front
+n'affiche pas encore.
