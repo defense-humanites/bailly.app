@@ -223,7 +223,8 @@
         </UPopover></span>
       </h1>
       <p class="order-3 text-lg text-pretty text-muted md:order-none">
-        Une application libre et gratuite, pensée pour la lecture du grec ancien et la recherche (<NuxtLink
+        L'ouvrage de référence pour le grec ancien, dans une application libre et gratuite, pensée
+        pour la lecture et la recherche (<NuxtLink
           :to="encodeURI('/à-propos')"
           class="link"
         >en savoir plus</NuxtLink>).

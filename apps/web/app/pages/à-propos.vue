@@ -257,8 +257,8 @@
             Le dictionnaire grec-français d'Anatole&nbsp;Bailly, à portée de recherche
           </h1>
           <p class="mt-[clamp(0.5rem,2svh,1.25rem)] max-w-2xl text-base text-pretty text-muted md:text-xl md:[@media(max-height:45rem)]:text-lg">
-            Le texte révisé par Gérard Gréco et son équipe, dans une application libre et
-            gratuite, pensée pour la lecture et la recherche, sans compte ni publicité.
+            L'ouvrage de référence pour le grec ancien, révisé par Gérard Gréco et son équipe, dans
+            une application libre et gratuite, pensée pour la lecture et la recherche.
           </p>
           <div class="mt-[clamp(1.25rem,4svh,2rem)] flex flex-wrap justify-center gap-2 md:gap-3">
             <UButton
