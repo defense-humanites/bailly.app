@@ -45,8 +45,11 @@
   const SEARCH_ICON = "i-lucide-search";
 
   // Another number at each visit, up to 999 (its numeral, three letters at
-  // most). The server's differs, but no tip is rendered there.
-  const randomNumber = String(1 + Math.floor(Math.random() * 999));
+  // most). The server's differs, but no tip is rendered there. Never 666, the
+  // number of the beast (Revelation 13:18), which some readers could take for
+  // a provocation, shown unasked; the search finds it as any other.
+  const drawnNumber = 1 + Math.floor(Math.random() * 999);
+  const randomNumber = String(drawnNumber === 666 ? 667 : drawnNumber);
 
   const TIPS: Tip[] = [
     {
