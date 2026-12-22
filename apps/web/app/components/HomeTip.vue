@@ -44,6 +44,10 @@
 
   const SEARCH_ICON = "i-lucide-search";
 
+  // Another number at each visit, up to 999 (its numeral, three letters at
+  // most). The server's differs, but no tip is rendered there.
+  const randomNumber = String(1 + Math.floor(Math.random() * 999));
+
   const TIPS: Tip[] = [
     {
       id: "citation",
@@ -70,7 +74,7 @@
     {
       id: "numerals",
       text: ["Cherchez un nombre pour l'écrire en grec."],
-      action: { label: "45", icon: SEARCH_ICON, search: "45" },
+      action: { label: randomNumber, icon: SEARCH_ICON, search: randomNumber },
     },
     {
       id: "options",

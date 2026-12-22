@@ -1,7 +1,7 @@
 import { expect, test } from "@nuxt/test-utils/playwright";
 import { FEATURES } from "../../shared/utils/features";
 import type { Locator } from "@playwright/test";
-import { searchInput } from "./helpers";
+import { searchInput, searchResults } from "./helpers";
 
 test.describe("home page", () => {
   test("opens the dictionary at random: an entry between its neighbors", async ({ page, goto }) => {
@@ -173,6 +173,16 @@ test.describe("home page", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await tip.click();
     expect(await searchInput(page).inputValue()).toBe("λόγος");
+  });
+
+  test("a tip's number, drawn at random: its numeral found", async ({ page, goto }) => {
+    await page.addInitScript(() => {
+      // Drawn as the sixth of the tips, with 550.
+      Math.random = () => 0.55;
+    });
+    await goto("/", { waitUntil: "hydration" });
+    await page.getByRole("button", { name: "Rechercher «\u00a0550\u00a0»" }).click();
+    await expect(searchResults(page).getByRole("option")).toHaveText(["550 = φνʹ"]);
   });
 
   test("the citation's tip points out the random entry's citation button, then opens it", async ({ page, goto }) => {
