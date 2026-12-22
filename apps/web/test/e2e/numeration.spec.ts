@@ -118,6 +118,48 @@ test.describe("Greek numerals", () => {
     }
   });
 
+  // On the text's right (from `xl`): the sections, the button to print, where
+  // the page comes from; in the text below.
+  test("the table of contents, with the page's tools", async ({ page, goto }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+    const toc = page.getByRole("navigation", { name: "Sommaire" });
+    const source = page.getByText("D'après la « Numération des Grecs »").filter({ visible: true });
+    await expect(toc.getByRole("link")).toHaveCount(6);
+    await toc.getByRole("link", { name: "Compter en grec ancien" }).click();
+    await expect(page).toHaveURL(/#compter$/);
+    await expect(page.getByRole("heading", { name: "Compter en grec ancien" })).toBeInViewport();
+    await expect(toc.locator("[aria-current]")).toHaveText("Compter en grec ancien");
+    // Still in sight, under the table of contents.
+    await expect(page.getByRole("button", { name: "Imprimer la page" })).toBeInViewport({ ratio: 1 });
+    await expect(source).toHaveCount(1);
+    await expect(source).toBeInViewport({ ratio: 1 });
+
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(toc).toBeHidden();
+    await expect(page.getByRole("button", { name: "Imprimer ou enregistrer en PDF" })).toBeVisible();
+    await expect(source).toHaveCount(1);
+  });
+
+  // The address follows the sections as the page scrolls, but not over a link
+  // just followed, its page still loading.
+  test("an entry's link followed, the page scrolled meanwhile", async ({ page, goto }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.route(/\/entry\/pente/, async (route) => {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      await route.continue();
+    });
+    await goto(encodeURI("/numération#compter"), { waitUntil: "hydration" });
+    await page.getByRole("link", { name: "πέντε" }).click();
+    await page.mouse.move(500, 500);
+    for (let step = 0; step < 8; step++) {
+      await page.mouse.wheel(0, 500);
+      await page.waitForTimeout(100);
+    }
+    await expect(page.locator("main h1")).toHaveText("πέντε");
+    await expect(page).toHaveURL(/\/pente$/);
+  });
+
   // On paper: the whole page, without the application around it.
   test("prints whole", async ({ page, goto }) => {
     await goto(encodeURI("/numération"), { waitUntil: "hydration" });

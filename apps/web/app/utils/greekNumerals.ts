@@ -134,6 +134,7 @@ export const NUMERALS_SECTIONS = {
   upTo100: { hash: "#de-1-a-100", title: "Les chiffres grecs de 1 à 100" },
   words: { hash: "#compter", title: "Compter en grec ancien" },
   above999: { hash: "#au-dela-de-999", title: "Au-delà de 999" },
+  inscriptions: { hash: "#inscriptions", title: "Les chiffres des inscriptions" },
   alphabet: { hash: "#alphabet", title: "Rang et valeur des 24 lettres" },
 } as const;
 
