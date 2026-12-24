@@ -176,4 +176,24 @@ test.describe("Greek numerals", () => {
     await expect(page.getByRole("button", { name: /^Imprimer/ })).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(2000);
   });
+
+  // The dark theme's light text came out faint on the white paper: the light
+  // theme's colors on paper, whatever the theme.
+  test("prints in the light theme's colors", async ({ page, goto, context, baseURL }) => {
+    const colors = async (theme: string) => {
+      await context.addCookies([{ name: "bailly-theme", value: theme, url: baseURL ?? "http://127.0.0.1:4020" }]);
+      await page.emulateMedia({ media: "screen" });
+      await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`));
+      const read = () => page.getByRole("heading", { name: "Compter en grec ancien" }).evaluate(heading => [heading, heading.nextElementSibling!].map(element => getComputedStyle(element).color));
+      const screen = await read();
+      await page.emulateMedia({ media: "print" });
+      return { screen, print: await read() };
+    };
+    const light = await colors("light");
+    const dark = await colors("dark");
+    expect(dark.screen).not.toEqual(light.screen);
+    expect(dark.print).toEqual(light.print);
+    expect(light.print).toEqual(light.screen);
+  });
 });

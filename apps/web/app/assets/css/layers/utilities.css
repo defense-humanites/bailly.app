@@ -60,6 +60,14 @@
     content: "\2060" / " (messagerie)";
   }
 
+  /* No arrow on paper (nor its room: the browsers don't print backgrounds). */
+  @media print {
+    &:is([target="_blank"], [href^="mailto:"])::after {
+      padding-inline-start: 0;
+      background: none;
+    }
+  }
+
   &:focus-visible {
     outline: 2px solid var(--link-focus, var(--ui-border-inverted));
     outline-offset: 2px;

@@ -123,73 +123,81 @@
   --link-mark-secondary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='%231a4d82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
 }
 
-.dark {
-  --ui-primary: var(--ui-color-primary-400); /* 5.8:1 */
-  --ui-secondary: var(--ui-color-secondary-300); /* 8.4:1 */
-  --ui-success: var(--ui-color-success-400); /* 5.7:1 */
-  --ui-error: var(--ui-color-error-400);
-  --ui-warning: var(--ui-color-warning-400);
+/*
+ * The dark theme on screen only: on paper, the light theme's colors (above,
+ * unlayered, they prevail over Nuxt UI's dark ones). The dark theme's light
+ * text came out faint on the white paper (the browsers don't print the
+ * backgrounds), its muted text darker than the rest.
+ */
+@media not print {
+  .dark {
+    --ui-primary: var(--ui-color-primary-400); /* 5.8:1 */
+    --ui-secondary: var(--ui-color-secondary-300); /* 8.4:1 */
+    --ui-success: var(--ui-color-success-400); /* 5.7:1 */
+    --ui-error: var(--ui-color-error-400);
+    --ui-warning: var(--ui-color-warning-400);
 
-  --ui-text-dimmed: var(--ui-color-neutral-500); /* 6:1 */
-  --ui-text-muted: var(--ui-color-neutral-400); /* 8.9:1 */
-  --ui-text-toned: var(--ui-color-neutral-300);
-  --ui-text: var(--ui-color-neutral-200); /* 14:1 */
-  --ui-text-highlighted: var(--ui-color-neutral-50);
-  --ui-text-inverted: var(--ui-color-neutral-900);
+    --ui-text-dimmed: var(--ui-color-neutral-500); /* 6:1 */
+    --ui-text-muted: var(--ui-color-neutral-400); /* 8.9:1 */
+    --ui-text-toned: var(--ui-color-neutral-300);
+    --ui-text: var(--ui-color-neutral-200); /* 14:1 */
+    --ui-text-highlighted: var(--ui-color-neutral-50);
+    --ui-text-inverted: var(--ui-color-neutral-900);
 
-  --ui-bg: var(--ui-color-neutral-900);
-  --ui-bg-muted: var(--ui-color-neutral-800);
-  --ui-bg-elevated: var(--ui-color-neutral-800);
-  --ui-bg-accented: var(--ui-color-neutral-700);
-  --ui-bg-inverted: var(--ui-color-neutral-100);
+    --ui-bg: var(--ui-color-neutral-900);
+    --ui-bg-muted: var(--ui-color-neutral-800);
+    --ui-bg-elevated: var(--ui-color-neutral-800);
+    --ui-bg-accented: var(--ui-color-neutral-700);
+    --ui-bg-inverted: var(--ui-color-neutral-100);
 
-  /* The cards' borders (and the dividers) between marble 800 and 900 (65 %),
-     as far from the cards as in the light theme (1.27:1, 1.23:1 there):
-     marble 800 stood out more (1.39:1, and 1.71:1 on the page). */
-  --ui-border: color-mix(in oklab, var(--ui-color-neutral-800) 65%, var(--ui-color-neutral-900));
-  --ui-border-muted: var(--ui-border);
-  /* The outline buttons' and fields' borders: between marble 700 and 800,
-     as in the light theme (cf. `:root`). */
-  --ui-border-accented: color-mix(in oklab, var(--ui-color-neutral-700) 50%, var(--ui-color-neutral-800));
-  --ui-border-inverted: var(--ui-color-neutral-100);
+    /* The cards' borders (and the dividers) between marble 800 and 900 (65 %),
+       as far from the cards as in the light theme (1.27:1, 1.23:1 there):
+       marble 800 stood out more (1.39:1, and 1.71:1 on the page). */
+    --ui-border: color-mix(in oklab, var(--ui-color-neutral-800) 65%, var(--ui-color-neutral-900));
+    --ui-border-muted: var(--ui-border);
+    /* The outline buttons' and fields' borders: between marble 700 and 800,
+       as in the light theme (cf. `:root`). */
+    --ui-border-accented: color-mix(in oklab, var(--ui-color-neutral-700) 50%, var(--ui-color-neutral-800));
+    --ui-border-inverted: var(--ui-color-neutral-100);
 
-  --app-page-bg: var(--color-vernis);
-  --app-favorite: var(--color-gold-300);
-  --app-page-hover: var(--ui-bg-elevated);
-  --app-highlight: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
-  --app-surface-raised: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-900));
-  /* The bars' buttons and the selects: as the ghost buttons on the cards,
-     two steps (hovered, then pressed or open), as in the light theme. */
-  --app-button-hover: var(--app-card-hover);
-  --app-button-active: var(--app-card-active);
-  --app-field-hover: var(--app-surface-raised);
-  --app-field-focus: var(--app-surface-raised);
-  /*
-   * The hover states as before 9 October 2026, a shade lighter than what
-   * they lie on; the active ones (cf. `:root`) half a shade further, told
-   * from them as in the light theme: on the page, between marble 800 and
-   * 700; the navigation's links, 800 (rather than half of it); on the
-   * cards, 700 at 65 % (rather than 50 %). The text keeps 4.4:1 at least
-   * (muted), the items' (highlighted) far more.
-   */
-  --app-page-active: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-700));
-  --app-nav-hover: color-mix(in oklab, var(--app-page-hover) 50%, transparent);
-  --app-nav-active: var(--app-page-hover);
-  --app-card-hover: color-mix(in oklab, var(--ui-bg-accented) 50%, transparent);
-  --app-card-active: color-mix(in oklab, var(--ui-bg-accented) 65%, transparent);
-  /* The panels: raised as in the light theme, the search's surface; their
-     highlighted item as the search bar's hover (`--search-hover`). */
-  --app-panel-bg: var(--app-surface-raised);
-  --app-panel-highlight: color-mix(in oklab, var(--ui-color-neutral-700) 50%, var(--app-surface-raised));
-  /* The bubbles and tooltips: as in the light theme, a shade below the
-     page (the vernis slightly darkened: darker, it made the page seem
-     light), a border between marble 800 and 900, softer than the bars'
-     and the cards' (marble 800), told apart from them. */
-  --app-bubble-bg: color-mix(in oklab, var(--app-page-bg) 80%, black);
-  --app-bubble-ring: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-900));
-  --app-field-ring: color-mix(in oklab, var(--ui-color-neutral-500) 75%, var(--ui-bg));
-  --link-mark-primary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='%23dc7643' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
-  --link-mark-secondary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='%2386b6e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+    --app-page-bg: var(--color-vernis);
+    --app-favorite: var(--color-gold-300);
+    --app-page-hover: var(--ui-bg-elevated);
+    --app-highlight: color-mix(in oklab, var(--ui-bg-elevated) 50%, transparent);
+    --app-surface-raised: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-900));
+    /* The bars' buttons and the selects: as the ghost buttons on the cards,
+       two steps (hovered, then pressed or open), as in the light theme. */
+    --app-button-hover: var(--app-card-hover);
+    --app-button-active: var(--app-card-active);
+    --app-field-hover: var(--app-surface-raised);
+    --app-field-focus: var(--app-surface-raised);
+    /*
+     * The hover states as before 9 October 2026, a shade lighter than what
+     * they lie on; the active ones (cf. `:root`) half a shade further, told
+     * from them as in the light theme: on the page, between marble 800 and
+     * 700; the navigation's links, 800 (rather than half of it); on the
+     * cards, 700 at 65 % (rather than 50 %). The text keeps 4.4:1 at least
+     * (muted), the items' (highlighted) far more.
+     */
+    --app-page-active: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-700));
+    --app-nav-hover: color-mix(in oklab, var(--app-page-hover) 50%, transparent);
+    --app-nav-active: var(--app-page-hover);
+    --app-card-hover: color-mix(in oklab, var(--ui-bg-accented) 50%, transparent);
+    --app-card-active: color-mix(in oklab, var(--ui-bg-accented) 65%, transparent);
+    /* The panels: raised as in the light theme, the search's surface; their
+       highlighted item as the search bar's hover (`--search-hover`). */
+    --app-panel-bg: var(--app-surface-raised);
+    --app-panel-highlight: color-mix(in oklab, var(--ui-color-neutral-700) 50%, var(--app-surface-raised));
+    /* The bubbles and tooltips: as in the light theme, a shade below the
+       page (the vernis slightly darkened: darker, it made the page seem
+       light), a border between marble 800 and 900, softer than the bars'
+       and the cards' (marble 800), told apart from them. */
+    --app-bubble-bg: color-mix(in oklab, var(--app-page-bg) 80%, black);
+    --app-bubble-ring: color-mix(in oklab, var(--ui-color-neutral-800) 50%, var(--ui-color-neutral-900));
+    --app-field-ring: color-mix(in oklab, var(--ui-color-neutral-500) 75%, var(--ui-bg));
+    --link-mark-primary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='%23dc7643' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+    --link-mark-secondary: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='4 4 16 16' fill='none' stroke='%2386b6e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+  }
 }
 
 /*
