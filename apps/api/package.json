@@ -12,6 +12,7 @@
     "types": "wrangler types",
     "typecheck": "pnpm run types && tsc --noEmit",
     "test": "vitest run --project node",
+    "test:start": "vitest run --project node tests/shared.test.ts tests/lookupColdStart.test.ts tests/canceledRequest.test.ts",
     "test:workers": "vitest run --project workers",
     "test:all": "vitest run",
     "morpheus:data": "node scripts/morpheus_data.ts",

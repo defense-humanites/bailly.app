@@ -185,12 +185,15 @@ provisoirement dans `src/vendor/` (cf. `src/searchKey.ts`).
 ```sh
 pnpm test                # suite sous Node.js (SQLite + Wasm), ~10 s
 pnpm run test:workers    # la même suite contre le Worker servi par wrangler dev (D1 local)
+pnpm run test:start      # démarrage d'un isolat et annulations, sans la base (aussi en CI)
 pnpm run typecheck       # génère les types du Worker, puis tsc
 ```
 
 Les deux projets Vitest (`vitest.config.ts`) font tourner les mêmes fichiers de test ;
 `#test-app` désigne l'application sous test de la plateforme (`tests/support/`). Les
 tests de Morpheus sont ignorés sans les données (`pnpm run morpheus:data`).
+`tests/canceledRequest.test.ts` sert son propre Worker, par `workerd` et devant une base
+factice : `wrangler dev` ne lui transmettrait pas la déconnexion d'un client.
 
 ### Test de charge
 

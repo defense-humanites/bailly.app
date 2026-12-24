@@ -94,8 +94,8 @@ export default {
 
     const pending = Promise.resolve(app.fetch(request, env, ctx));
     // Until the isolate has what its requests share, a canceled one goes on to its end:
-    // another may be waiting for what it is reading, and would wait in vain for the
-    // `patience` of `Shared`, two seconds (a search canceled by the next keystroke).
+    // another may be waiting for what it is reading (cf. `Shared`), typically a search
+    // canceled by the next keystroke.
     if (!isolateIsReady()) ctx.waitUntil(pending.catch(() => {}));
     const response = await pending;
     const morpheus = (lemmatizer?.instantiations ?? 0) > instantiations;
