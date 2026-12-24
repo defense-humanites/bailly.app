@@ -47,13 +47,14 @@ test.describe("Greek numerals", () => {
     await goto("/", { waitUntil: "hydration" });
     const option = searchResults(page).getByRole("option");
     await searchInput(page).pressSequentially("/");
-    await expect(option).toHaveCount(3);
+    await expect(option).toHaveText(["Les chiffres et les nombres grecs"]);
     await searchInput(page).pressSequentially("xyz");
     await expect(searchResults(page)).toContainText("Aucune page pour « /xyz ».");
     await searchInput(page).fill("");
     await searchInput(page).pressSequentially("/numération");
     await expect(searchInput(page)).toHaveValue("/numération");
-    await expect(option).toHaveText(["Les chiffres et les nombres grecs"]);
+    // The word that found the page, outside its title.
+    await expect(option).toHaveText(["Les chiffres et les nombres grecs · numération"]);
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/num%C3%A9ration$/);
     expect(lookups).toEqual([]);

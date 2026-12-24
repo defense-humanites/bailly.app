@@ -36,7 +36,7 @@ test("first among the results, before the entries", () => {
 test("submitted before the page is interactive", () => {
   expect(searchSubmissionPage("45", undefined)).toBe("/num%C3%A9ration#de-1-a-100");
   expect(searchSubmissionPage(" /numération", undefined)).toBe("/num%C3%A9ration");
-  expect(searchSubmissionPage("/compter", "transliteration")).toBe("/num%C3%A9ration#compter");
+  expect(searchSubmissionPage("/compter", "transliteration")).toBe("/num%C3%A9ration");
   expect(searchSubmissionPage("/logos", undefined)).toBeUndefined();
   expect(searchSubmissionForm("/logos", undefined)).toBeNull();
   expect(searchSubmissionPage("logos", undefined)).toBeUndefined();

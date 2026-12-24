@@ -6,14 +6,28 @@ import { convertSearchInput, toLookupQuery, toSearchGreek, toTransliteratedInput
 const found = (input: string) => searchPages(input).map(({ hash }) => hash);
 
 test("all the pages: the slash alone", () => {
-  for (const input of ["/", "/ "]) expect(found(input), input).toEqual(["", "#compter", "#alphabet"]);
+  for (const input of ["/", "/ "]) expect(found(input), input).toEqual([""]);
 });
 
 test("by the start of their words, without case nor accents", () => {
-  for (const input of ["/numération", "/NUM", "/numeration", "/chiffres", "/nombres grecs"]) expect(found(input), input).toEqual([""]);
-  expect(found("/compter")).toEqual(["#compter"]);
-  expect(found("/alphabet")).toEqual(["#alphabet"]);
-  expect(found("/grec")).toEqual(["", "#compter"]);
+  for (const input of ["/numération", "/NUM", "/numeration", "/chiffres", "/nombres grecs", "/grec"]) expect(found(input), input).toEqual([""]);
+});
+
+// The page itself, not its sections (it lists them).
+test("by the words of its sections' titles", () => {
+  for (const input of ["/compter", "/alphabet", "/inscriptions", "/ordinaux", "/au-delà", "/lettres"]) expect(found(input), input).toEqual([""]);
+});
+
+// Why the page is there, when its title doesn't say it: the words found
+// whole, as written (accents), the start typed apart.
+test("the words found outside the title", () => {
+  const words = (input: string) => searchPages(input)[0]?.found;
+  expect(words("/ins")).toEqual([{ typed: "ins", rest: "criptions" }]);
+  expect(words("/AU DELA")).toEqual([{ typed: "au", rest: "" }, { typed: "delà", rest: "" }]);
+  expect(words("/nombres ord")).toEqual([{ typed: "ord", rest: "inaux" }]);
+  expect(words("/ord ordinaux")).toEqual([{ typed: "ord", rest: "inaux" }]);
+  expect(words("/num")).toEqual([{ typed: "num", rest: "ération" }]);
+  for (const input of ["/", "/chiffres", "/nombres grecs"]) expect(words(input), input).toBeUndefined();
 });
 
 test("none for other words, nor without the slash", () => {

@@ -29,6 +29,8 @@ export type SearchResultItem = {
   homonym?: string;
   /** Whether the morphological analysis found it. */
   isMorpheus: boolean;
+  /** A page's words that found it outside its title (cf. `searchPages`). */
+  found?: PageSearchResult["found"];
 };
 
 /** A group of results, under its label. */
@@ -66,7 +68,7 @@ export function searchResultGroups(entries: readonly ResultEntry[], pages: reado
       ? [item(entry, false, true), ...entry.children.map(child => item(child, true))]
       : [item(entry, false)];
 
-  const page = ({ title, rest, path, hash }: PageSearchResult): SearchResultItem => ({
+  const page = ({ title, rest, path, hash, found }: PageSearchResult): SearchResultItem => ({
     key: `page:${path}${hash}`,
     index: index++,
     uri: "",
@@ -75,6 +77,7 @@ export function searchResultGroups(entries: readonly ResultEntry[], pages: reado
     rest,
     nested: false,
     isMorpheus: false,
+    found,
   });
   const exact = entries.filter(entry => entry.isExact);
   const others = entries.filter(entry => !entry.isExact);

@@ -17,7 +17,8 @@
   definition), on two lines at most; its tags, and whether the
   morphological analysis found it. Nuxt UI's input menu's classes; a
   homonym indented under its headword; a page's title as is (the figures of
-  the numerals are never transliterated). Rendered again only when the result
+  the numerals are never transliterated), then the words that found it
+  outside its title, if any, the start typed stressed. Rendered again only when the result
   or its highlight change.
 -->
 <template>
@@ -37,7 +38,13 @@
         ><span class="font-semibold">{{ item.page ? item.word : greek.text(item.word) }}<sup
           v-if="item.homonym"
           class="ms-px"
-        >{{ item.homonym }}</sup></span>{{ greek.text(item.rest) }}</span>
+        >{{ item.homonym }}</sup></span>{{ greek.text(item.rest) }}<span
+          v-if="item.found"
+          class="text-muted"
+        > · <template
+          v-for="({ typed, rest }, i) in item.found"
+          :key="typed + rest"
+        ><template v-if="i">, </template><span class="font-semibold text-toned">{{ typed }}</span>{{ rest }}</template></span></span>
       </span>
     </span>
     <span class="ms-auto inline-flex items-center gap-2">
