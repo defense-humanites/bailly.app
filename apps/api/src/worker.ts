@@ -29,6 +29,7 @@ import wasmModule from "@libmorpheus/wasm/morpheus.wasm";
 import type { Hono } from "hono";
 import { createApp } from "./app.ts";
 import { D1Dictionary } from "./db/d1.ts";
+import { isDerivedDataReady } from "./model/derived.ts";
 import { Morpheus } from "./Morpheus.ts";
 import { stemlibEntries } from "./morpheus/stemlib-manifest.mjs";
 import { WasmLemmatizer } from "./morpheus/wasm.ts";
@@ -41,6 +42,7 @@ let app: Hono | undefined;
 // Drawn by the first request (no random values in the global scope).
 let isolate: string | undefined;
 let served = 0;
+let dictionary: D1Dictionary | undefined;
 let lemmatizer: WasmLemmatizer | undefined;
 
 function createWorkerApp(env: Env): Hono {
@@ -52,10 +54,18 @@ function createWorkerApp(env: Env): Hono {
       stemlibEntries.map(([path, data]) => [path, new Uint8Array(data)] as const)
   });
 
+  dictionary = new D1Dictionary(env.DB);
+
   return createApp({
-    dictionary: new D1Dictionary(env.DB),
+    dictionary,
     morpheus: new Morpheus(lemmatizer)
   });
+}
+
+/** Whether what the requests share is there: the derived data and Morpheus. */
+function isolateIsReady(): boolean {
+  return dictionary !== undefined && isDerivedDataReady(dictionary) &&
+    lemmatizer?.isReady === true;
 }
 
 /**
@@ -82,7 +92,12 @@ export default {
 
     app ??= createWorkerApp(env);
 
-    const response = await app.fetch(request, env, ctx);
+    const pending = Promise.resolve(app.fetch(request, env, ctx));
+    // Until the isolate has what its requests share, a canceled one goes on to its end:
+    // another may be waiting for what it is reading, and would wait in vain for the
+    // `patience` of `Shared`, two seconds (a search canceled by the next keystroke).
+    if (!isolateIsReady()) ctx.waitUntil(pending.catch(() => {}));
+    const response = await pending;
     const morpheus = (lemmatizer?.instantiations ?? 0) > instantiations;
     if (request.method === "GET" && response.ok && lemmatizer && !lemmatizer.isReady) {
       ctx.waitUntil(prepareMorpheus(lemmatizer));

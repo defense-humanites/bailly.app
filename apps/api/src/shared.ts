@@ -14,6 +14,9 @@
  *     `patience` ms, drops it if it is still the current one, and starts its own (a
  *     slow but live initialization may then run twice: the first result is kept).
  *
+ * On Workers, `worker.ts` also keeps a canceled request going until these values are
+ * there, so that no other request exhausts its patience in the first place.
+ *
  * On Node.js, nothing is ever canceled that way: the patience is never exhausted.
  */
 export class Shared<T> {
