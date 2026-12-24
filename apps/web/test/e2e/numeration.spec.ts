@@ -59,12 +59,19 @@ test.describe("Greek numerals", () => {
     expect(lookups).toEqual([]);
   });
 
-  // The words transliterated (a preference), never the letters used as figures.
-  test("transliterated words, Greek figures", async ({ page, goto, context, baseURL }) => {
-    await context.addCookies([{ name: "bailly-preferences", value: encodeURIComponent(JSON.stringify({ transliterateGreek: true })), url: baseURL ?? "http://127.0.0.1:4020" }]);
-    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
-    await expect(page.getByRole("link", { name: "pente", exact: true })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Les chiffres grecs de 1 à 100" }).getByRole("listitem").nth(4)).toHaveText("5εʹ");
+  // The words in Greek and transliterated, whatever the preference; the
+  // letters used as figures never transliterated.
+  test("words in Greek and transliterated, Greek figures", async ({ page, goto, context, baseURL }) => {
+    for (const transliterateGreek of [false, true]) {
+      await context.addCookies([{ name: "bailly-preferences", value: encodeURIComponent(JSON.stringify({ transliterateGreek })), url: baseURL ?? "http://127.0.0.1:4020" }]);
+      await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+      const words = page.getByRole("region", { name: "Compter en grec ancien" });
+      await expect(words.getByRole("link", { name: "πέντε", exact: true })).toBeVisible();
+      await expect(words.getByText("pente", { exact: true })).toBeVisible();
+      const letters = page.getByRole("region", { name: "Les lettres employées comme chiffres" });
+      await expect(letters.getByRole("paragraph")).toContainText("ϛ (ἐπίσημον episēmon, l'ancien δίγαμμα digamma");
+      await expect(page.getByRole("region", { name: "Les chiffres grecs de 1 à 100" }).getByRole("listitem").nth(4)).toHaveText("5εʹ");
+    }
   });
 
   // GFS Didot's koppa has no advance width: the next letter fell on it.

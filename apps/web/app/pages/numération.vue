@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import type { RouteLocationRaw } from "vue-router";
   import { entryRoute } from "~/utils/entryUri";
   import { transliterateText } from "~/utils/greek";
   import { ACROPHONIC_SIGNS, ALPHABET, greekNumeral, LARGE_NUMBERS, NUMBERS, NUMERAL_LETTERS, NUMERALS_SECTIONS } from "~/utils/greekNumerals";
@@ -16,9 +17,9 @@
   /** The text is the reading font's (its bold, the letters of the tables). */
   usePreloadBoldFace();
 
-  // Greek may be transliterated (a preference): the number words, never the
-  // letters used as figures, which the page is about.
-  const greek = useGreek();
+  // The words in Greek, their transliteration after them, whatever the
+  // preference: the page teaches both (the transliteration the site's, which
+  // they follow). Never the letters used as figures, which the page is about.
 
   const HEADING = "scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-lg font-bold print:break-after-avoid";
   /** The tables lie on a card's surface, their rows alternately tinted. */
@@ -55,6 +56,9 @@
    */
   const [DefinePrintButton, PrintButton] = createReusableTemplate<{ label: string }>();
   const [DefineSource, Source] = createReusableTemplate();
+
+  /** A Greek word in the text, its transliteration after it; its entry, if any. */
+  const [DefineTerm, Term] = createReusableTemplate<{ word: string; to?: RouteLocationRaw }>();
 </script>
 
 <template>
@@ -68,10 +72,25 @@
         @click="print"
       />
     </DefinePrintButton>
+    <DefineTerm v-slot="{ word, to }">
+      <NuxtLink
+        v-if="to"
+        :to="to"
+        lang="grc"
+        class="link font-serif"
+      >{{ word }}</NuxtLink><span
+        v-else
+        lang="grc"
+        class="font-serif"
+      >{{ word }}</span>{{ " " }}<span
+        lang="grc-Latn"
+        class="text-sm text-muted"
+      >{{ transliterateText(word) }}</span>
+    </DefineTerm>
     <DefineSource>
       <p>
         D'après la «&nbsp;Numération des Grecs&nbsp;», en annexe du dictionnaire grec-français
-        d'Anatole Bailly, revu par Gérard Gréco et son équipe
+        d'Anatole&nbsp;Bailly, révisé par Gérard Gréco et son équipe
         (<a
           href="/documents/mesures.pdf"
           target="_blank"
@@ -82,7 +101,7 @@
 
     <PageHeader
       title="La numération grecque"
-      subtitle="Lire, écrire et dire les nombres en grec ancien, de 1 à 100 et au-delà."
+      subtitle="Lire et écrire les nombres en grec ancien, de 1 à 100 et au-delà."
     />
 
     <div class="relative space-y-10">
@@ -96,7 +115,10 @@
       <div class="space-y-3">
         <p>
           Les Grecs n'avaient pas de chiffres à part&nbsp;: ils comptaient avec les lettres de leur
-          alphabet, suivies d'un accent. Ainsi, <span
+          alphabet, suivies d'un signe semblable à un accent aigu, nommé <Term
+            word="κεραία"
+            :to="entryRoute('keraia')"
+          />. Ainsi, <span
             lang="grc"
             class="font-serif"
           >αʹ</span> vaut 1, <span
@@ -123,23 +145,30 @@
           {{ NUMERALS_SECTIONS.letters.title }}
         </h2>
         <p>
-          Neuf lettres servent aux unités, neuf aux dizaines, neuf aux centaines. L'alphabet n'en
-          ayant que vingt-quatre, on y ajoute trois signes&nbsp;: <span
+          Neuf lettres servent aux unités, neuf aux dizaines et neuf aux centaines. L'alphabet n'en
+          ayant que vingt-quatre, on y intercale, sans en changer l'ordre, trois signes particuliers&nbsp;:
+          <span
             lang="grc"
             class="font-serif"
-          >ϛ</span> (stigma) pour 6, <span
+          >ϛ</span> (<Term
+            word="ἐπίσημον"
+            :to="entryRoute('episêmos')"
+          />, l'ancien <Term
+            word="δίγαμμα"
+            :to="entryRoute('digamma')"
+          />, aujourd'hui appelé <Term word="στίγμα" />) pour 6, <span
             lang="grc"
             class="font-serif"
-          >ϟ</span> (<NuxtLink
+          >ϟ</span> (<Term
+            word="κόππα"
             :to="entryRoute('koppa')"
-            class="link"
-          >koppa</NuxtLink>) pour 90 et <span
+          />) pour 90 et <span
             lang="grc"
             class="font-serif"
-          >ϡ</span> (<NuxtLink
+          >ϡ</span> (<Term
+            word="σάμπι"
             :to="entryRoute('sampi')"
-            class="link"
-          >sampi</NuxtLink>) pour 900.
+          />) pour 900.
         </p>
         <div :class="SURFACE">
           <table class="w-full table-fixed text-center text-sm tabular-nums">
@@ -245,7 +274,7 @@
         <div :class="SURFACE">
           <table class="w-full table-fixed text-start text-sm">
             <caption class="sr-only">
-              Les nombres cardinaux et ordinaux de 1 à 100
+              Les nombres cardinaux et ordinaux de 1 à 20, puis les dizaines jusqu'à 100
             </caption>
             <thead>
               <tr class="text-start text-muted">
@@ -291,11 +320,11 @@
                 >
                   <NuxtLink
                     :to="entryRoute(uri)"
-                    :lang="greek.lang.value"
+                    lang="grc"
                     class="font-serif text-sm/6 text-highlighted hover:text-primary sm:text-base/6"
-                  >{{ greek.text(word) }}</NuxtLink>
+                  >{{ word }}</NuxtLink>
                   <span
-                    v-if="!greek.transliterated.value"
+                    lang="grc-Latn"
                     class="block text-xs text-muted"
                   >{{ transliterateText(word) }}</span>
                 </td>
@@ -304,15 +333,11 @@
           </table>
         </div>
         <p>
-          Les nombres intermédiaires réunissent les deux mots&nbsp;: 21 se dit <span
-            :lang="greek.lang.value"
-            class="font-serif"
-          >{{ greek.text("εἷς καὶ εἴκοσι") }}</span> ou <span
-            :lang="greek.lang.value"
-            class="font-serif"
-          >{{ greek.text("εἴκοσι καὶ εἷς") }}</span>. Seuls les quatre premiers cardinaux se
-          déclinent, puis de nouveau les centaines à partir de 200, les milliers et les dizaines
-          de milliers.
+          Les nombres intermédiaires réunissent les deux mots&nbsp;: 21 se dit <Term word="εἷς καὶ εἴκοσι" />
+          ou <Term word="εἴκοσι καὶ εἷς" />. Les quatre premiers cardinaux se
+          déclinent&#8239;; de 5 à 100, ils sont invariables&#8239;; à partir de 200, les centaines, les
+          milliers et les dizaines de milliers se déclinent comme des adjectifs au pluriel
+          (<Term word="‑οι" />, <Term word="‑αι" />, <Term word="‑α" />).
         </p>
         <ul
           class="grid gap-x-6 text-sm sm:grid-cols-2"
@@ -326,11 +351,11 @@
             <span class="w-14 shrink-0 text-end text-muted tabular-nums">{{ formatCount(value) }}</span>
             <NuxtLink
               :to="entryRoute(cardinal.uri)"
-              :lang="greek.lang.value"
+              lang="grc"
               class="font-serif text-base/6 text-highlighted hover:text-primary"
-            >{{ greek.text(cardinal.word) }}</NuxtLink>
+            >{{ cardinal.word }}</NuxtLink>
             <span
-              v-if="!greek.transliterated.value"
+              lang="grc-Latn"
               class="text-xs text-muted"
             >{{ transliterateText(cardinal.word) }}</span>
           </li>
@@ -348,8 +373,8 @@
           {{ NUMERALS_SECTIONS.above999.title }}
         </h2>
         <p>
-          Pour les milliers, on reprend les mêmes lettres, précédées d'un signe placé en bas à
-          gauche&nbsp;: <span
+          Pour les milliers, on reprend les mêmes lettres, marquées en bas à gauche d'un signe
+          qui rappelle l'iota souscrit&nbsp;: <span
             lang="grc"
             class="font-serif"
           >αʹ</span> vaut 1, <span
@@ -378,11 +403,10 @@
           </div>
         </dl>
         <p>
-          Au-dessus de 100&#8239;000, les Grecs préféraient compter en myriades, c'est-à-dire en
-          dizaines de milliers&nbsp;: un million se dit <span
-            :lang="greek.lang.value"
-            class="font-serif"
-          >{{ greek.text("ἑκατοντάκις μύριοι") }}</span>, «&nbsp;cent fois dix mille&nbsp;».
+          On s'arrêtait d'ordinaire à 100&#8239;000. Au-delà, on préférait compter en myriades,
+          c'est-à-dire en dizaines de milliers, avec <Term word="μύριοι" /> («&nbsp;dix mille&nbsp;») et un
+          adverbe multiplicatif&nbsp;: un million se dit <Term word="ἑκατοντάκις μύριοι" />, «&nbsp;cent fois
+          dix mille&nbsp;».
         </p>
       </section>
 
@@ -397,22 +421,23 @@
           {{ NUMERALS_SECTIONS.inscriptions.title }}
         </h2>
         <p>
-          Les anciennes inscriptions emploient un autre système, proche des chiffres romains.
-          Hormis le trait de l'unité, chaque signe est la première lettre du nombre qu'il désigne
-          (l'ancienne écriture notait <span
+          Les anciennes inscriptions emploient un autre système, proche des chiffres romains. Le 1
+          s'y écrit d'un simple trait, tandis que les autres signes de base y sont l'initiale du nom
+          du nombre (l'ancienne écriture notait <Term word="ἑκατόν" /> avec un <span
             lang="grc"
             class="font-serif"
-          >ἑκατόν</span> avec un <span
+          >Η</span>). 50, 500, 5&#8239;000 et 50&#8239;000 inscrivent le signe de 10, 100, 1&#8239;000 ou
+          10&#8239;000 dans un <span
             lang="grc"
             class="font-serif"
-          >Η</span>)&#8239;; les multiples de cinq combinent deux signes.
+          >Π</span> («&nbsp;cinq fois dix&nbsp;», etc.).
         </p>
         <ul
           class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5"
           :class="SURFACE"
         >
           <li
-            v-for="{ sign, value, from } in ACROPHONIC_SIGNS"
+            v-for="{ sign, value, from, word } in ACROPHONIC_SIGNS"
             :key="value"
             class="px-1 py-2 print:break-inside-avoid"
           >
@@ -421,14 +446,27 @@
               class="block font-serif text-2xl/8 text-highlighted"
             >{{ sign }}</span>
             <span class="block">{{ formatCount(value) }}</span>
-            <span class="block text-xs text-muted">{{ from }}</span>
+            <span class="block text-xs text-muted"><template v-if="word"><span
+              lang="grc"
+              class="font-serif text-sm"
+            >{{ word }}</span> <span lang="grc-Latn">{{ transliterateText(word) }}</span></template><template v-else>{{ from }}</template></span>
           </li>
         </ul>
         <p>
-          Les signes s'additionnent et peuvent se répéter jusqu'à quatre fois&nbsp;: <span
+          Les signes s'additionnent. <span
             lang="grc"
             class="font-serif"
-          >ΔΔΠΙΙ</span> vaut&nbsp;27.
+          >Ι, Δ, Η, Χ</span> et <span
+            lang="grc"
+            class="font-serif"
+          >Μ</span> peuvent se répéter jusqu'à quatre fois, sans soustraction à la romaine&nbsp;: 4
+          s'écrit <span
+            lang="grc"
+            class="font-serif"
+          >ΙΙΙΙ</span>, et <span
+            lang="grc"
+            class="font-serif"
+          >ΔΔΠΙΙ</span> vaut 27.
         </p>
       </section>
 
@@ -443,15 +481,16 @@
           {{ NUMERALS_SECTIONS.alphabet.title }}
         </h2>
         <p>
-          Le rang d'une lettre dans l'alphabet n'est pas toujours sa valeur comme chiffre, à cause
-          des trois signes ajoutés. C'est le rang qui numérote les chants de l'<em>Iliade</em> et
-          de l'<em>Odyssée</em>&nbsp;: le chant <span
+          Les chants de l'<em>Iliade</em> et de l'<em>Odyssée</em> sont désignés par les lettres
+          prises dans leur ordre, sans les trois signes intercalés&nbsp;: c'est leur rang, et non leur
+          valeur numérique, qui compte. Rang et valeur ne coïncident que pour les cinq premières
+          lettres&#8239;; ainsi, le chant <span
             lang="grc"
             class="font-serif"
           >Ω</span> est le vingt-quatrième, alors que <span
             lang="grc"
             class="font-serif"
-          >ωʹ</span> vaut&nbsp;800.
+          >ωʹ</span> vaut 800.
         </p>
         <div :class="SURFACE">
           <table class="w-full text-center text-sm tabular-nums">

@@ -85,17 +85,20 @@ export const LARGE_NUMBERS: { value: number; cardinal: NumberWord }[] = [
   { value: 10_000, cardinal: word("μύριοι", "murioi") },
 ];
 
-/** The signs of the inscriptions (acrophonic numerals), and the word each starts. */
-export const ACROPHONIC_SIGNS: { sign: string; value: number; from: string }[] = [
+/**
+ * The signs of the inscriptions (acrophonic numerals): the Greek word each
+ * starts (`word`), or what it is made of (`from`).
+ */
+export const ACROPHONIC_SIGNS: { sign: string; value: number; from?: string; word?: string }[] = [
   { sign: "Ι", value: 1, from: "un trait" },
-  { sign: "Π", value: 5, from: "πέντε" },
-  { sign: "Δ", value: 10, from: "δέκα" },
+  { sign: "Π", value: 5, word: "πέντε" },
+  { sign: "Δ", value: 10, word: "δέκα" },
   { sign: "\u{10144}", value: 50, from: "Π et Δ" },
-  { sign: "Η", value: 100, from: "ἑκατόν" },
+  { sign: "Η", value: 100, word: "ἑκατόν" },
   { sign: "\u{10145}", value: 500, from: "Π et Η" },
-  { sign: "Χ", value: 1000, from: "χίλιοι" },
+  { sign: "Χ", value: 1000, word: "χίλιοι" },
   { sign: "\u{10146}", value: 5000, from: "Π et Χ" },
-  { sign: "Μ", value: 10_000, from: "μύριοι" },
+  { sign: "Μ", value: 10_000, word: "μύριοι" },
   { sign: "\u{10147}", value: 50_000, from: "Π et Μ" },
 ];
 
