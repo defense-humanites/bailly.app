@@ -11,7 +11,9 @@ import { test } from "./support/test.ts";
 test("Shared: initialized once, then the value itself", async () => {
   let calls = 0;
   const shared = new Shared(async () => ++calls);
+  assertEquals(shared.isReady, false);
   assertEquals(await Promise.all([shared.get(), shared.get()]), [1, 1]);
+  assertEquals(shared.isReady, true);
   assertEquals(await shared.get(), 1);
   assertEquals(calls, 1);
 });
@@ -46,5 +48,6 @@ test("Shared: reset() forgets the value", async () => {
   const shared = new Shared(async () => ++calls);
   assertEquals(await shared.get(), 1);
   shared.reset();
+  assertEquals(shared.isReady, false);
   assertEquals(await shared.get(), 2);
 });

@@ -22,7 +22,8 @@
  * the isolates), and the durations of the requests that started one (`cold`) or found
  * it ready (`warm`), by kind of request;
  * `morpheus_starts` and `morpheus_req_duration`, the requests that instantiated
- * Morpheus (on their isolate's first analysis).
+ * Morpheus (on their isolate's first analysis, unless a previous request of the
+ * isolate prepared it after its response); those that overlap it are counted too.
  */
 
 import http from "k6/http";
@@ -83,7 +84,7 @@ export const options = {
     "http_req_duration{kind:entry}": ["max>=0"],
     "http_req_duration{kind:random}": ["max>=0"],
     "http_req_duration{kind:excerpts}": ["max>=0"],
-    // The cold starts by kind (Morpheus is only instantiated by a lookup).
+    // The cold starts by kind (only a lookup needs Morpheus).
     "cold_req_duration{kind:lookup}": ["max>=0"],
     "cold_req_duration{kind:entry}": ["max>=0"]
   },

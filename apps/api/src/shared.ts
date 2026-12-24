@@ -44,6 +44,11 @@ export class Shared<T> {
     }
   }
 
+  /** Whether the value is there: `get()` then waits for nothing. */
+  get isReady(): boolean {
+    return this.#value !== undefined;
+  }
+
   /** Forgets the value (e.g. a Morpheus instance left unusable by an abort). */
   reset(): void {
     this.#value = undefined;

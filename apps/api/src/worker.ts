@@ -7,8 +7,8 @@
  * imported as a module and the Emscripten loader statically; both are handed to the
  * binding (`wasmModule`, `factory`). The application is created once per isolate, on
  * the first request (global-scope execution is capped at one second), and reused;
- * Morpheus is only instantiated by the first request that analyzes a form (a
- * lookup): the others (entries, random entries, excerpts) never wait for it.
+ * Morpheus is instantiated by the first request that analyzes a form (a lookup), or
+ * after the response of another (an entry, excerpts…), which does not wait for it: the next lookup of the isolate finds it ready.
  *
  * A request with a `Bailly-Diagnostics` header learns, in a `Server-Timing` header,
  * which isolate served it, whether it was the isolate's first request (`cold`), and
@@ -17,7 +17,8 @@
  *
  *   Server-Timing: isolate;desc="1f2e3d4c", requests;desc="1", cold, morpheus
  *
- * (No durations: the clock of a Worker does not advance while it computes.) Such a
+ * (`morpheus` is approximate if concurrent requests overlap the instantiation. No
+ * durations: the clock of a Worker does not advance while it computes.) Such a
  * response is never stored by the Worker's cache (`Cache-Control: no-store`): the
  * others must not be given its diagnostics. A response served by the cache does not
  * run the Worker, and has none.
@@ -57,6 +58,22 @@ function createWorkerApp(env: Env): Hono {
   });
 }
 
+/**
+ * Instantiates Morpheus once the response is sent: the computation, which never
+ * yields, would otherwise delay it.
+ */
+async function prepareMorpheus(lemmatizer: WasmLemmatizer): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  if (lemmatizer.isReady) return;
+
+  try {
+    await lemmatizer.prepare();
+  } catch (error) {
+    // The next lookup tries again.
+    console.error("Morpheus could not be prepared:", error);
+  }
+}
+
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const start = app === undefined ? "cold" : "";
@@ -66,13 +83,15 @@ export default {
     app ??= createWorkerApp(env);
 
     const response = await app.fetch(request, env, ctx);
+    const morpheus = (lemmatizer?.instantiations ?? 0) > instantiations;
+    if (request.method === "GET" && response.ok && lemmatizer && !lemmatizer.isReady) {
+      ctx.waitUntil(prepareMorpheus(lemmatizer));
+    }
     if (!request.headers.has("Bailly-Diagnostics")) return response;
 
     // A copy: the headers of a response may be immutable.
     const timed = new Response(response.body, response);
     timed.headers.set("Cache-Control", "no-store");
-    // (Approximate if concurrent requests of the isolate overlap the instantiation.)
-    const morpheus = (lemmatizer?.instantiations ?? 0) > instantiations;
     timed.headers.append(
       "Server-Timing",
       `isolate;desc="${isolate}", requests;desc="${++served}"` +
