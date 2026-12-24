@@ -178,8 +178,8 @@ test.describe("Greek numerals", () => {
   });
 
   // On paper: no links (a PDF would keep them), nothing a screen alone
-  // does, the paragraphs justified, the column centered at any width.
-  test("prints without links, its column centered", async ({ page, goto }) => {
+  // does, the paragraphs justified, over the whole width.
+  test("prints without links, over the whole width", async ({ page, goto }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await goto(encodeURI("/numération"), { waitUntil: "hydration" });
     const links = page.locator("article a[href]");
@@ -194,7 +194,8 @@ test.describe("Greek numerals", () => {
     const intro = page.getByText("Les Grecs n'avaient pas de chiffres");
     await expect(intro).toHaveCSS("text-align", "justify");
     const box = (await page.locator("article").boundingBox())!;
-    expect(Math.abs(box.x - (1440 - box.x - box.width))).toBeLessThan(2);
+    expect(box.x).toBeLessThan(2);
+    expect(box.width).toBeGreaterThan(1400);
     await page.emulateMedia({ media: "screen" });
     await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
     await expect(links).toHaveCount(count);

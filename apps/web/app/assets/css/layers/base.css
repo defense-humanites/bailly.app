@@ -64,7 +64,7 @@
   }
 }
 
-/* The paper's margins, the same on every side (the column centered within). */
+/* The paper's margins, the same on every side (the text fills the width within). */
 @page {
   margin: 15mm;
 }
