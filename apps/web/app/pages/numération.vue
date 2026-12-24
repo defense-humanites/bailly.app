@@ -112,7 +112,10 @@
         </div>
       </PageToc>
 
-      <div class="space-y-3">
+      <div class="space-y-6">
+        <div class="-mt-4 xl:hidden print:hidden">
+          <PrintButton label="Imprimer ou enregistrer en PDF" />
+        </div>
         <p>
           Les Grecs n'avaient pas de chiffres à part&nbsp;: ils comptaient avec les lettres de leur
           alphabet, suivies d'un signe semblable à un accent aigu, nommé <Term
@@ -129,9 +132,6 @@
             class="font-serif"
           >καʹ</span> vaut 21.
         </p>
-        <div class="xl:hidden print:hidden">
-          <PrintButton label="Imprimer ou enregistrer en PDF" />
-        </div>
       </div>
 
       <section
