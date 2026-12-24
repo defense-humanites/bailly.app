@@ -60,8 +60,11 @@
     content: "\2060" / " (messagerie)";
   }
 
-  /* No arrow on paper (nor its room: the browsers don't print backgrounds). */
+  /* On paper, plain text: no underline, no arrow (nor its room: the
+     browsers don't print backgrounds). */
   @media print {
+    text-decoration-line: none;
+
     &:is([target="_blank"], [href^="mailto:"])::after {
       padding-inline-start: 0;
       background: none;

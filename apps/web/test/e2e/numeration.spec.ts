@@ -177,6 +177,30 @@ test.describe("Greek numerals", () => {
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(2000);
   });
 
+  // On paper: no links (a PDF would keep them), nothing a screen alone
+  // does, the paragraphs justified, the column centered at any width.
+  test("prints without links, its column centered", async ({ page, goto }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+    const links = page.locator("article a[href]");
+    const count = await links.count();
+    expect(count).toBeGreaterThan(50);
+    await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await expect(links).toHaveCount(0);
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByText("Chaque mot mène à son entrée")).toBeHidden();
+    // Once, at the end (not in the table of contents, hidden).
+    await expect(page.getByText("en PDF sur bailly.app").filter({ visible: true })).toHaveCount(1);
+    const intro = page.getByText("Les Grecs n'avaient pas de chiffres");
+    await expect(intro).toHaveCSS("text-align", "justify");
+    const box = (await page.locator("article").boundingBox())!;
+    expect(Math.abs(box.x - (1440 - box.x - box.width))).toBeLessThan(2);
+    await page.emulateMedia({ media: "screen" });
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await expect(links).toHaveCount(count);
+    await expect(page.getByRole("link", { name: "πέντε", exact: true })).toHaveAttribute("href", "/pente");
+  });
+
   // The dark theme's light text came out faint on the white paper: the light
   // theme's colors on paper, whatever the theme.
   test("prints in the light theme's colors", async ({ page, goto, context, baseURL }) => {

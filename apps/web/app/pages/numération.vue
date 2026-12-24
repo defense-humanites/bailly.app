@@ -50,6 +50,25 @@
   };
 
   /**
+   * No links on paper (a PDF would keep them, as links): their addresses
+   * taken off while the page prints, given back after (cf. the `link`
+   * utility, for their look).
+   */
+  const article = useTemplateRef<HTMLElement>("article");
+  useEventListener("beforeprint", () => {
+    for (const link of article.value?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []) {
+      link.dataset.printHref = link.getAttribute("href") ?? "";
+      link.removeAttribute("href");
+    }
+  });
+  useEventListener("afterprint", () => {
+    for (const link of article.value?.querySelectorAll<HTMLAnchorElement>("a[data-print-href]") ?? []) {
+      link.setAttribute("href", link.dataset.printHref ?? "");
+      delete link.dataset.printHref;
+    }
+  });
+
+  /**
    * The button to print and where the page comes from: under the table of
    * contents where it shows (`xl`), else after the introduction and at the
    * page's end (on paper too, but for the button).
@@ -62,7 +81,10 @@
 </script>
 
 <template>
-  <article class="space-y-10">
+  <article
+    ref="article"
+    class="space-y-10 print:[&_p]:text-justify print:[&_p]:hyphens-auto"
+  >
     <DefinePrintButton v-slot="{ label }">
       <UButton
         color="neutral"
@@ -94,8 +116,8 @@
         (<a
           href="/documents/mesures.pdf"
           target="_blank"
-          class="link"
-        >PDF</a>, avec les mesures, les monnaies et le calendrier).
+          class="link print:hidden"
+        >PDF</a><span class="hidden print:inline">en PDF sur bailly.app</span>, avec les mesures, les monnaies et le calendrier).
       </p>
     </DefineSource>
 
@@ -269,7 +291,8 @@
         </h2>
         <p>
           Les cardinaux disent combien (un, deux, trois), les ordinaux à quel rang (premier,
-          deuxième, troisième). Chaque mot mène à son entrée dans le Bailly.
+          deuxième, troisième).<span class="print:hidden"> Chaque mot mène à son entrée dans le
+            Bailly.</span>
         </p>
         <div :class="SURFACE">
           <table class="w-full table-fixed text-start text-sm">

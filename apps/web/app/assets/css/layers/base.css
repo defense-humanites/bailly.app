@@ -36,9 +36,14 @@
     }
   }
 
+  /*
+   * On paper, everything an eighth smaller (every size is in rem): the body
+   * text at 14px, 10.5pt, rather than 12pt.
+   */
   @media print {
     html {
       overflow: visible;
+      font-size: 87.5%;
     }
   }
 
@@ -57,4 +62,9 @@
     /* Cf. `--app-min-width` (root.css). */
     min-width: var(--app-min-width);
   }
+}
+
+/* The paper's margins, the same on every side (the column centered within). */
+@page {
+  margin: 15mm;
 }
