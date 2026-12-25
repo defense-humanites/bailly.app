@@ -185,9 +185,14 @@ test.describe("Greek numerals", () => {
     const links = page.locator("article a[href]");
     const count = await links.count();
     expect(count).toBeGreaterThan(50);
+    // Links on screen without a hover (a touch screen has none), in the
+    // tables too; their look taken off on paper.
+    const words = ["πέντε", "διακόσιοι", "gamma"].map(name => page.locator("article a", { hasText: new RegExp(`^${name}$`) }));
+    for (const word of words) await expect(word).toHaveCSS("text-decoration-line", "underline");
     await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await expect(links).toHaveCount(0);
     await page.emulateMedia({ media: "print" });
+    for (const word of words) await expect(word).toHaveCSS("text-decoration-line", "none");
     await expect(page.getByText("Chaque mot mène à son entrée")).toBeHidden();
     // Once, at the end (not in the table of contents, hidden).
     await expect(page.getByText("en PDF sur bailly.app").filter({ visible: true })).toHaveCount(1);

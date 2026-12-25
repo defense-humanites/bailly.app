@@ -22,7 +22,7 @@
   text-decoration-line: underline;
   text-decoration-style: solid;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--link-accent, var(--ui-primary)) 60%, transparent);
+  text-decoration-color: var(--link-line, color-mix(in srgb, var(--link-accent, var(--ui-primary)) 60%, transparent));
   text-decoration-skip-ink: auto;
   text-underline-offset: 0.25em;
   transition-property: text-decoration-color, text-decoration-thickness;
@@ -76,6 +76,15 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
+}
+
+/*
+ * The links of a table, one in each row or more: a grey underline, as the
+ * definitions' links', not to distract from the content; the main color on
+ * hover, as the others.
+ */
+@utility link-quiet {
+  --link-line: color-mix(in srgb, var(--ui-text-muted) 35%, transparent);
 }
 
 /* The links of the synchronization's surfaces, in their Aegean blue. */

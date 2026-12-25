@@ -346,7 +346,7 @@
                   <NuxtLink
                     :to="entryRoute(uri)"
                     lang="grc"
-                    class="font-serif text-sm/6 text-highlighted hover:text-primary sm:text-base/6"
+                    class="link link-quiet font-serif text-sm/6 text-highlighted sm:text-base/6"
                   >{{ word }}</NuxtLink>
                   <span
                     lang="grc-Latn"
@@ -377,7 +377,7 @@
             <NuxtLink
               :to="entryRoute(cardinal.uri)"
               lang="grc"
-              class="font-serif text-base/6 text-highlighted hover:text-primary"
+              class="link link-quiet font-serif text-base/6 text-highlighted"
             >{{ cardinal.word }}</NuxtLink>
             <span
               lang="grc-Latn"
@@ -553,10 +553,8 @@
                 <td class="py-1">
                   <NuxtLink
                     :to="entryRoute(uri)"
-                    class="hover:text-primary"
-                  >
-                    {{ name }}
-                  </NuxtLink>
+                    class="link link-quiet"
+                  >{{ name }}</NuxtLink>
                 </td>
                 <td class="rounded-e-md py-1">
                   {{ value }}
