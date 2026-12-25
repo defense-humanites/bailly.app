@@ -9,7 +9,7 @@
  * page). Their tests are skipped meanwhile.
  */
 export const FEATURES: { news: boolean; donations: boolean; aboutClosing: boolean } = {
-  news: true,
+  news: false,
   donations: false,
   aboutClosing: false,
 };
