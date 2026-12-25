@@ -178,7 +178,7 @@
           />, l'ancien <Term
             word="δίγαμμα"
             :to="entryRoute('digamma')"
-          />, aujourd'hui appelé <Term word="στίγμα" />) pour 6, <span
+          />, aujourd'hui appelé <Term word="στίγμα" />, littéralement «&nbsp;piqûre&nbsp;») pour 6, <span
             lang="grc"
             class="font-serif"
           >ϟ</span> (<Term
