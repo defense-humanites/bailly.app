@@ -21,6 +21,10 @@ test.each([
   for (const found of both(input)) expect(found).toMatchObject({ title: title.normalize("NFC"), rest, hash });
 });
 
+test("the numeral alone to copy", () => {
+  for (const input of ["5", "ε'"]) expect(searchNumerals(toLookupQuery(toSearchGreek(input), InputMode.BetaCode))?.copy, input).toBe("ε\u02B9");
+});
+
 test("nothing for the rest", () => {
   for (const input of ["", "0", "1234567", "logos", "λόγος", "με", "l?gos", "45a", "numération", "/45"]) expect(both(input), input).toEqual([undefined, undefined]);
 });

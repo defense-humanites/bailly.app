@@ -31,6 +31,8 @@ export type SearchResultItem = {
   isMorpheus: boolean;
   /** A page's words that found it outside its title (cf. `searchPages`). */
   found?: PageSearchResult["found"];
+  /** What a page's result lets copy (a numeral), if anything. */
+  copy?: string;
 };
 
 /** A group of results, under its label. */
@@ -68,7 +70,7 @@ export function searchResultGroups(entries: readonly ResultEntry[], pages: reado
       ? [item(entry, false, true), ...entry.children.map(child => item(child, true))]
       : [item(entry, false)];
 
-  const page = ({ title, rest, path, hash, found }: PageSearchResult): SearchResultItem => ({
+  const page = ({ title, rest, path, hash, found, copy }: PageSearchResult): SearchResultItem => ({
     key: `page:${path}${hash}`,
     index: index++,
     uri: "",
@@ -78,6 +80,7 @@ export function searchResultGroups(entries: readonly ResultEntry[], pages: reado
     nested: false,
     isMorpheus: false,
     found,
+    copy,
   });
   const exact = entries.filter(entry => entry.isExact);
   const others = entries.filter(entry => !entry.isExact);

@@ -33,12 +33,36 @@ test.describe("Greek numerals", () => {
     for (const [search, result] of [["me'", "45 = μεʹ"], ["45", "45 = μεʹ"]] as const) {
       await searchInput(page).fill("");
       await searchInput(page).pressSequentially(search);
-      await expect(option).toHaveText([result]);
+      await expect(option).toHaveText([`${result}Copier`]);
     }
     // The only answer: Enter opens it.
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/num%C3%A9ration#de-1-a-100$/);
     await expect(searchResults(page)).toBeHidden();
+  });
+
+  // Any number's numeral, without leaving the search: by its button, or by
+  // the keyboard (no selection in the field, whose copy is left alone).
+  test("a numeral copied from its result", async ({ page, goto, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await goto("/", { waitUntil: "hydration" });
+    const copied = () => page.evaluate(() => navigator.clipboard.readText());
+    const option = searchResults(page).getByRole("option");
+    await searchInput(page).pressSequentially("222222");
+    await expect(option).toContainText("͵σ͵κ͵βσκβʹ");
+    await option.getByText("Copier").click();
+    await expect(page.getByText("Nombre grec copié", { exact: true })).toBeVisible();
+    expect(await copied()).toBe("͵σ͵κ͵βσκβʹ".normalize("NFC"));
+    await expect(option).toBeVisible();
+    await expect(searchInput(page)).toBeFocused();
+    await searchInput(page).fill("1453");
+    await expect(option).toContainText("͵αυνγʹ");
+    await page.keyboard.press("ControlOrMeta+c");
+    await expect.poll(copied).toBe("͵αυνγʹ".normalize("NFC"));
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.press("ControlOrMeta+c");
+    await expect.poll(copied).toBe("1453");
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test("the pages, after a slash: the input left in French, nothing looked up", async ({ page, goto }) => {

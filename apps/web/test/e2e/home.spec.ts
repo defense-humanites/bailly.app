@@ -182,7 +182,7 @@ test.describe("home page", () => {
     });
     await goto("/", { waitUntil: "hydration" });
     await page.getByRole("button", { name: "Rechercher «\u00a0550\u00a0»" }).click();
-    await expect(searchResults(page).getByRole("option")).toHaveText(["550 = φνʹ"]);
+    await expect(searchResults(page).getByRole("option")).toHaveText(["550 = φνʹCopier"]);
   });
 
   test("the citation's tip points out the random entry's citation button, then opens it", async ({ page, goto }) => {

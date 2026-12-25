@@ -13,6 +13,8 @@ export type PageSearchResult = {
    * it: the start typed, then the rest.
    */
   found?: { typed: string; rest: string }[];
+  /** What may be copied from the result, without opening it (a numeral). */
+  copy?: string;
 };
 
 /** What starts a search of the pages, and lists them all alone. */

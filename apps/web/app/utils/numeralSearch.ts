@@ -16,5 +16,6 @@ export function searchNumerals(query: string): PageSearchResult | undefined {
   const section = word
     ? NUMERALS_SECTIONS.words
     : number <= 100 ? NUMERALS_SECTIONS.upTo100 : number <= 999 ? NUMERALS_SECTIONS.letters : NUMERALS_SECTIONS.above999;
-  return { title: `${formatCount(number)} = ${greekNumeral(number)}`, rest: word ? `, ${word}` : "", path: NUMERALS_PATH, hash: section.hash };
+  const numeral = greekNumeral(number);
+  return { title: `${formatCount(number)} = ${numeral}`, rest: word ? `, ${word}` : "", path: NUMERALS_PATH, hash: section.hash, copy: numeral };
 }

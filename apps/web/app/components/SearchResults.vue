@@ -31,6 +31,8 @@
     point: [index: number];
     /** A result chosen (its index). */
     select: [index: number];
+    /** A result's text to copy (its index), the panel left open. */
+    copy: [index: number];
     /** The panel dismissed (a pointer down outside it and the field). */
     dismiss: [];
     /** The panel gone, once closed (its animation ended). */
@@ -146,7 +148,9 @@
   };
   const onClick = (event: MouseEvent): void => {
     const index = optionIndex(event);
-    if (index >= 0) emit("select", index);
+    if (index < 0) return;
+    if ((event.target as Element).closest("[data-copy]")) emit("copy", index);
+    else emit("select", index);
   };
 </script>
 

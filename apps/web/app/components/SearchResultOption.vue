@@ -58,6 +58,22 @@
         class="size-4 shrink-0 text-primary"
         aria-label="Trouvé par l'analyse morphologique"
       />
+      <!-- A pointer's way to copy (an option holds no control of its own
+           for the screen readers), handled by the list; the keyboard's,
+           ⌘C or Ctrl C (cf. `SearchBar`). No taller than the line. -->
+      <UButton
+        v-if="item.copy"
+        data-copy
+        icon="i-lucide-copy"
+        label="Copier"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        tabindex="-1"
+        aria-hidden="true"
+        class="relative -my-0.5 before:absolute before:-inset-2"
+        :title="`Copier ${item.copy}`"
+      />
     </span>
   </div>
 </template>

@@ -474,6 +474,19 @@
     if (item) openResult(item.page ?? entryRoute(item.uri));
   };
 
+  /** Copies what a result gives to copy (a numeral, cf. `searchNumerals`). */
+  const toast = useToast();
+  const copyResult = async (index: number): Promise<void> => {
+    const text = results.value[index]?.copy;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.add({ title: "Nombre grec copié", icon: "i-lucide-circle-check", color: "success" });
+    } catch {
+      toast.add({ title: "Le nombre n'a pas pu être copié", icon: "i-lucide-circle-alert", color: "error" });
+    }
+  };
+
   /** A result pointed at: highlighted. */
   const point = (index: number): void => {
     highlighted.value = index;
@@ -511,7 +524,8 @@
    * through them (the first press highlights the first result), without
    * wrapping; Enter opens the highlighted result, or follows `onEnter`;
    * Escape closes the results. The other keys are the input's (Home and End
-   * move the caret).
+   * move the caret); ⌘C or Ctrl C, only with a selection in it: without one,
+   * it copies the highlighted result's text (or the first one's), if any.
    */
   const onKeydown = (event: KeyboardEvent): void => {
     finishTyping();
@@ -536,6 +550,12 @@
       event.preventDefault();
       event.stopPropagation();
       open.value = false;
+    } else if (event.key.toLowerCase() === "c" && (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && shown.value) {
+      const field = event.target as HTMLInputElement;
+      const index = Math.max(0, highlighted.value);
+      if (field.selectionStart !== field.selectionEnd || !results.value[index]?.copy) return;
+      event.preventDefault();
+      void copyResult(index);
     }
   };
 
@@ -670,6 +690,7 @@
       :footer="footer"
       @point="point"
       @select="select"
+      @copy="copyResult"
       @dismiss="open = false"
       @closed="onResultsClosed"
       @reset="resetOptions"
