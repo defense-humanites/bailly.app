@@ -1,4 +1,4 @@
-import { NUMERALS_PATH, NUMERALS_SECTIONS } from "~/utils/greekNumerals";
+import { NUMERALS_PATH } from "~/utils/greekNumerals";
 
 /** A page of the application found by the search bar, or a section of it. */
 export type PageSearchResult = {
@@ -9,8 +9,8 @@ export type PageSearchResult = {
   path: string;
   hash: string;
   /**
-   * The words that found it outside its title (those of its sections'
-   * titles, its keywords), shown after it: the start typed, then the rest.
+   * The words that found it outside its title (its keywords), shown after
+   * it: the start typed, then the rest.
    */
   found?: { typed: string; rest: string }[];
 };
@@ -20,8 +20,10 @@ const PREFIX = "/";
 
 /**
  * The pages, reference contents only (the menu leads to the application's
- * others), with the words that find them besides their title's: those of
- * their sections' titles too, which lead to the page itself (it lists them).
+ * others), with the words that find them besides their title's, what their
+ * sections are about included. Each is shown when it finds the page: words
+ * that mean something, not those of the sections' titles as they come (the
+ * « de » of « de 1 à 100 » seemed to name a section).
  */
 const PAGES: (PageSearchResult & { keywords: string })[] = [
   {
@@ -29,12 +31,15 @@ const PAGES: (PageSearchResult & { keywords: string })[] = [
     rest: "",
     path: NUMERALS_PATH,
     hash: "",
-    keywords: ["numération numéros cardinaux ordinaux alphabet", ...Object.values(NUMERALS_SECTIONS).map(({ title }) => title)].join(" "),
+    keywords: "numération numéros cardinaux ordinaux alphabet lettres rang valeur compter milliers myriades inscriptions ancien",
   },
 ];
 
 /** A word without case nor accents. */
 const fold = (word: string): string => word.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** The words that say nothing of what is searched. */
+const TOOL_WORDS = new Set(["a", "au", "aux", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les"]);
 
 /** The words of a text, without case nor accents. */
 const wordsOf = (text: string): string[] => fold(text).match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -56,13 +61,15 @@ export function isPageSearch(input: string): boolean {
  * The pages found by an input (cf. `isPageSearch`), each of its words
  * starting one of theirs; all of them for the slash alone (also typed first
  * by mistake: a way to come across them). A word found outside the title is
- * given whole (`found`): it tells why the page is there.
+ * given whole (`found`): it tells why the page is there. The tool words
+ * don't count among others (« /lettres de l'alphabet »).
  * @example searchPages("/numération") // The page of the numerals.
  * @example searchPages("/ins")[0].found // [{ typed: "ins", rest: "criptions" }]
  */
 export function searchPages(input: string): PageSearchResult[] {
   if (!isPageSearch(input)) return [];
-  const typed = wordsOf(input);
+  const words = wordsOf(input);
+  const typed = words.length > 1 ? words.filter(word => !TOOL_WORDS.has(word)) : words;
   return PAGES.flatMap(({ title, rest, path, hash, keywords }) => {
     const inTitle = wordsOf(title);
     const others = writtenWordsOf(keywords);
