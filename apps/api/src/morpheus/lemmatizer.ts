@@ -21,6 +21,12 @@ export interface AnalyzeOptions {
 
 export interface Lemmatizer {
   /**
+   * `false` if the next analysis has to start the analyzer first, a computation of
+   * some tens of milliseconds (cf. `WasmLemmatizer.lazy()`).
+   */
+  readonly isReady?: boolean;
+
+  /**
    * Analyzes a Beta Code form (e.g. `lo/gou`), with Morpheus' ordering and
    * duplicates. The analyses are empty for an unknown form.
    * @throws {LemmatizerError} On a failure of libmorpheus for this form (e.g. an

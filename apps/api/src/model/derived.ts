@@ -115,6 +115,11 @@ export function getDerivedData(db: Dictionary): Promise<DerivedData> {
   return data.get();
 }
 
+/** Whether the derived data is already read. */
+export function isDerivedDataReady(db: Dictionary): boolean {
+  return cache.get(db)?.isReady ?? false;
+}
+
 async function loadDerivedData(db: Dictionary): Promise<DerivedData> {
   const [names, [{ maxOrderedID } = { maxOrderedID: 0 }]] = await db.batch<
     { name: string } & { maxOrderedID: number }

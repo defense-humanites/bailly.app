@@ -87,11 +87,23 @@ export class WasmLemmatizer implements Lemmatizer {
 
   /**
    * Creates the lemmatizer without instantiating the module: the first analysis
-   * does. For a Worker, whose isolates start often and whose requests mostly need
-   * no analysis (entries, random entries, excerpts): they no longer pay for it.
+   * does, or `prepare()`. For a Worker, whose isolates start often and whose requests
+   * mostly need no analysis (entries, random entries, excerpts): they don't wait for it.
    */
   static lazy(options: WasmLemmatizerOptions): WasmLemmatizer {
     return new WasmLemmatizer(options);
+  }
+
+  get isReady(): boolean {
+    return this.#instance.isReady;
+  }
+
+  /**
+   * Instantiates the module, and analyzes a first form: the module only reads its
+   * tables then, a third of the cost of a start.
+   */
+  async prepare(): Promise<void> {
+    await this.analyze("lo/gos", { strictCase: false, ignoreAccents: true });
   }
 
   #ready(): Promise<Instance> {

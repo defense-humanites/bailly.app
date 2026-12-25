@@ -12,7 +12,7 @@ L'API (Hono) est écrite pour deux plateformes, derrière deux interfaces :
   dans le Worker (`src/db/d1.ts`) ; paramètres positionnels (`?1`…) ;
 - **le lemmatiseur** (`src/morpheus/lemmatizer.ts`) : libmorpheus compilé en
   WebAssembly (`@libmorpheus/wasm`, `src/morpheus/wasm.ts`), partout ; ses données
-  (stemlib Alpheios, sous-ensemble lu à l'exécution, ~7 Mo) sont chargées en
+  (stemlib Alpheios, sous-ensemble lu à l'exécution, ~6,5 Mo) sont chargées en
   mémoire depuis le disque sur Node.js, ou embarquées dans le Worker comme modules
   `Data`. Les codes numériques du module sont traduits en noms par le paquet lui-même
   (`nameMorpheusAnalysis()` de `@libmorpheus/wasm/names`), à l'identique de la liaison
@@ -144,7 +144,14 @@ Une requête qui porte l'en-tête `Bailly-Diagnostics` reçoit un en-tête `Serv
 de diagnostic : l'isolat qui l'a servie (`isolate`, `requests`), et s'il a dû démarrer
 (`cold`) ou instancier Morpheus (`morpheus`) ; sa réponse n'est jamais gardée par le
 cache (`no-store`). `scripts/load_test/k6.js` s'en sert pour mesurer les démarrages à
-froid. Le journal du Worker (`pnpm exec wrangler tail bailly-api`) donne une ligne par
+froid.
+
+Morpheus démarre (~30 ms de calcul) pendant que D1 répond à la première requête d'une
+recherche, si l'isolat n'a encore ni l'un ni l'autre (`getEntries()`) ; ou après une
+réponse qui n'en avait pas besoin (une entrée, des extraits…), pour la recherche
+suivante (`ctx.waitUntil()`).
+
+Le journal du Worker (`pnpm exec wrangler tail bailly-api`) donne une ligne par
 requête qui le fait tourner.
 
 Base de production : la base D1 du binding `DB` de `wrangler.jsonc`. D1 n'importe que
@@ -178,12 +185,15 @@ provisoirement dans `src/vendor/` (cf. `src/searchKey.ts`).
 ```sh
 pnpm test                # suite sous Node.js (SQLite + Wasm), ~10 s
 pnpm run test:workers    # la même suite contre le Worker servi par wrangler dev (D1 local)
+pnpm run test:start      # démarrage d'un isolat et annulations, sans la base (aussi en CI)
 pnpm run typecheck       # génère les types du Worker, puis tsc
 ```
 
 Les deux projets Vitest (`vitest.config.ts`) font tourner les mêmes fichiers de test ;
 `#test-app` désigne l'application sous test de la plateforme (`tests/support/`). Les
 tests de Morpheus sont ignorés sans les données (`pnpm run morpheus:data`).
+`tests/canceledRequest.test.ts` sert son propre Worker, par `workerd` et devant une base
+factice : `wrangler dev` ne lui transmettrait pas la déconnexion d'un client.
 
 ### Test de charge
 

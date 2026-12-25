@@ -167,6 +167,14 @@ export class Morpheus {
     );
   }
 
+  /**
+   * Whether `lookup()` would have to start the analyzer first (cf.
+   * `Lemmatizer.isReady`): it then computes for a while without yielding.
+   */
+  needsStart(greekStr: string): boolean {
+    return this.#lemmatizer?.isReady === false && this.#isNeeded(greekStr);
+  }
+
   async lookup(
     greekStr: string,
     options: MorpheusLookupOptions
