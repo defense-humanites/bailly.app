@@ -31,7 +31,7 @@
       </span>
       {{ eyebrow.label }}
     </p>
-    <h1 class="text-3xl/tight font-bold text-balance text-highlighted md:text-4xl/tight">
+    <h1 class="text-3xl/tight font-bold text-balance text-highlighted md:text-4xl/tight print:text-3xl/tight">
       {{ title }}
     </h1>
     <p

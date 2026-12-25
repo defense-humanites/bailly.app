@@ -341,20 +341,17 @@
                   :key="uri"
                   class="py-1 pe-1 align-baseline wrap-anywhere last:rounded-e-md"
                 >
-                  <!-- The word and its transliteration never parted on paper:
-                       Safari splits a row across two pages (whatever its
-                       `break-inside`), not an inline block. -->
-                  <span class="print:inline-block">
-                    <NuxtLink
-                      :to="entryRoute(uri)"
-                      lang="grc"
-                      class="font-serif text-sm/6 text-highlighted hover:text-primary sm:text-base/6"
-                    >{{ word }}</NuxtLink>
-                    <span
-                      lang="grc-Latn"
-                      class="block text-xs text-muted"
-                    >{{ transliterateText(word) }}</span>
-                  </span>
+                  <!-- On paper, on one line: fewer pages, and no row split
+                       across two (Safari does, whatever its `break-inside`). -->
+                  <NuxtLink
+                    :to="entryRoute(uri)"
+                    lang="grc"
+                    class="font-serif text-sm/6 text-highlighted hover:text-primary sm:text-base/6"
+                  >{{ word }}</NuxtLink>
+                  <span
+                    lang="grc-Latn"
+                    class="block text-xs text-muted print:ms-3 print:inline"
+                  >{{ transliterateText(word) }}</span>
                 </td>
               </tr>
             </tbody>
