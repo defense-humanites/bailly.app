@@ -21,6 +21,7 @@ import { Settings } from "../Settings.ts";
 import {
   type DerivedData,
   getDerivedData,
+  isDerivedDataReady,
   PREFIX_COUNT_MAX_LENGTH,
   reverseKey,
   reversedColumn,
@@ -810,6 +811,18 @@ export async function getEntries<K extends keyof QueryableFields>(
     diacriticSensitive
   );
 
+  // The first lookup of an isolate needs both the derived data (a round trip to D1) and
+  // Morpheus (some 30 ms of computation to start it): the computation is done while the
+  // database answers. The query only leaves once the event loop runs, hence the pause;
+  // it belongs to this request, not to the shared start of Morpheus, which another
+  // request may be waiting for (cf. `Shared`).
+  let derivedData: Promise<DerivedData> | undefined;
+  if (!skipMorpheus && !isDerivedDataReady(db) && morpheus.needsStart(surfaceForm)) {
+    derivedData = getDerivedData(db);
+    derivedData.catch(() => {}); // An error is thrown below, where it is awaited.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
   const morpheusAnalyses = skipMorpheus ? {} : await getMorpheusAnalyses(
     morpheus,
     surfaceForm,
@@ -861,7 +874,7 @@ export async function getEntries<K extends keyof QueryableFields>(
     ? -1
     : settings.queryMaxRows;
 
-  const derived = await getDerivedData(db);
+  const derived = await (derivedData ?? getDerivedData(db));
   const reversedKeys = derived.reversedKeys;
   const variant = getOtherVariant(searchableField, kind, derived);
   const reversedText = kind === "suffix" ? reverseKey(text) : null;

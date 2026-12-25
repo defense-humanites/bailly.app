@@ -34,8 +34,8 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["tests/**/*.test.ts"],
-          // Node.js only (git, file system).
-          exclude: ["tests/database.test.ts"],
+          // Node.js only (git, file system); its own Worker, served by `workerd`.
+          exclude: ["tests/database.test.ts", "tests/canceledRequest.test.ts"],
           globalSetup: [support("wrangler.ts")],
           testTimeout: 30_000
         },

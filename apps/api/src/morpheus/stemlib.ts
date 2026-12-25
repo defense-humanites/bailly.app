@@ -3,8 +3,10 @@
  * expects it: `[path, bytes]` entries under `Greek/…`.
  *
  * Only the files the runtime reads are kept (`RUNTIME_FILE_PATTERNS`, from the
- * binding's README): the Alpheios tree also carries the sources of the stem
- * indexes and various working files, which would double the data for nothing.
+ * binding's README, without `stemsrc/lemlist`, which neither analysis nor generation
+ * opens: defense-humanites/libmorpheus#283): the Alpheios tree also carries the
+ * sources of the stem indexes and various working files, which would double the data
+ * for nothing.
  *
  * Node.js reads the directory acquired by `pnpm run morpheus:data` (`loadStemlib()`);
  * the Worker bundles the same files as Data modules (cf. `scripts/morpheus_data.ts`,
@@ -23,7 +25,7 @@ export const RUNTIME_FILE_PATTERNS: readonly RegExp[] = [
   /^endtables\/indices\/[^/]+$/,
   /^endtables\/out\/[^/]+$/,
   /^derivs\/indices\/derivind$/,
-  /^stemsrc\/(vbs\.cmp\.ml|lemlist)$/
+  /^stemsrc\/vbs\.cmp\.ml$/
 ];
 
 /** Whether a path (relative to the language directory) is read by the runtime. */

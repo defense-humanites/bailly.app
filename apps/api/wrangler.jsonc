@@ -52,8 +52,7 @@
         "**/morpheus-data/**/vbind",
         "**/morpheus-data/**/nendind",
         "**/morpheus-data/**/vbendind",
-        "**/morpheus-data/**/derivind",
-        "**/morpheus-data/**/lemlist"
+        "**/morpheus-data/**/derivind"
       ],
       "fallthrough": true
     }

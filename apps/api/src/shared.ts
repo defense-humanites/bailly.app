@@ -1,3 +1,10 @@
+/** An initialization under way. */
+type Pending<T> = {
+  readonly promise: Promise<T>;
+  /** Set when it fails by itself, not when it is lost with its request. */
+  failed: boolean;
+};
+
 /**
  * A value shared by the requests of a process or an isolate, initialized by the first
  * request that needs it (the derived data of the dictionary, the Morpheus instance).
@@ -12,7 +19,15 @@
  *   - the value, once there, is kept as such, not as a promise;
  *   - a request that waits for another request's initialization gives up after
  *     `patience` ms, drops it if it is still the current one, and starts its own (a
- *     slow but live initialization may then run twice: the first result is kept).
+ *     slow but live initialization may then run twice: the first result is kept);
+ *   - it does so at once if the runtime tells it that the initialization is lost: with
+ *     `handle_cross_request_promise_resolution` (on by default with a recent
+ *     compatibility date), workerd rejects whoever waits for the promise of a request
+ *     that has ended. Kept, such a promise made every later search of the isolate fail
+ *     (seen locally, cf. `tests/canceledRequest.test.ts`).
+ *
+ * On Workers, `worker.ts` also keeps a canceled request going until these values are
+ * there, so that they are not lost in the first place.
  *
  * On Node.js, nothing is ever canceled that way: the patience is never exhausted.
  */
@@ -20,7 +35,7 @@ export class Shared<T> {
   readonly #init: () => Promise<T>;
   readonly #patience: number;
   #value: { readonly value: T } | undefined;
-  #pending: Promise<T> | undefined;
+  #pending: Pending<T> | undefined;
 
   constructor(init: () => Promise<T>, { patience = 2_000 } = {}) {
     this.#init = init;
@@ -36,12 +51,21 @@ export class Shared<T> {
       // own request is alive as long as it waits).
       if (!pending) return this.#start();
 
-      const settled = await settleWithin(pending, this.#patience);
-      if (settled) return settled.value;
+      try {
+        const settled = await settleWithin(pending.promise, this.#patience);
+        if (settled) return settled.value;
+      } catch (error) {
+        if (pending.failed) throw error;
+      }
 
-      // Stale (presumably that of a canceled request): start afresh.
+      // Stale (that of a canceled request, presumably or surely): start afresh.
       if (this.#pending === pending) this.#pending = undefined;
     }
+  }
+
+  /** Whether the value is there: `get()` then waits for nothing. */
+  get isReady(): boolean {
+    return this.#value !== undefined;
   }
 
   /** Forgets the value (e.g. a Morpheus instance left unusable by an abort). */
@@ -51,20 +75,24 @@ export class Shared<T> {
   }
 
   #start(): Promise<T> {
-    const pending: Promise<T> = this.#init().then(
-      (value) => {
-        this.#value ??= { value };
-        if (this.#pending === pending) this.#pending = undefined;
-        return this.#value.value;
-      },
-      (error: unknown) => {
-        // A failed initialization is retried by the next request.
-        if (this.#pending === pending) this.#pending = undefined;
-        throw error;
-      }
-    );
+    const pending: Pending<T> = {
+      failed: false,
+      promise: this.#init().then(
+        (value) => {
+          this.#value ??= { value };
+          if (this.#pending === pending) this.#pending = undefined;
+          return this.#value.value;
+        },
+        (error: unknown) => {
+          // A failed initialization is retried by the next request.
+          pending.failed = true;
+          if (this.#pending === pending) this.#pending = undefined;
+          throw error;
+        }
+      )
+    };
     this.#pending = pending;
-    return pending;
+    return pending.promise;
   }
 }
 
