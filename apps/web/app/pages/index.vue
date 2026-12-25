@@ -155,11 +155,11 @@
         offered (cf. `FEATURES`).
       -->
       <div
-        v-if="FEATURES.news || FEATURES.donations"
+        v-if="FEATURES.newsLinks || FEATURES.donations"
         class="flex gap-2 max-md:hidden md:mb-5 lg:mb-0"
       >
         <UButton
-          v-if="FEATURES.news"
+          v-if="FEATURES.newsLinks"
           :to="encodeURI('/nouveautés')"
           size="sm"
           color="secondary"

@@ -184,7 +184,7 @@
       -->
       <div class="flex items-center md:col-start-3 md:row-start-1 md:justify-self-end">
         <UButton
-          v-if="FEATURES.news && route.path === '/'"
+          v-if="FEATURES.newsLinks && route.path === '/'"
           :to="encodeURI('/nouveautés')"
           icon="i-lucide-party-popper"
           color="secondary"
