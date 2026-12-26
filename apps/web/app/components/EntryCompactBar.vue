@@ -67,7 +67,7 @@
   path is 6 px above it).
 -->
 <template>
-  <div class="pointer-events-none sticky top-(--header-bottom) z-20 h-0 transition-[top] duration-300 ease-out motion-reduce:transition-none">
+  <div class="pointer-events-none sticky top-(--header-bottom) z-20 h-0 transition-[top] duration-300 ease-out motion-reduce:transition-none print:hidden">
     <nav
       aria-label="Navigation de l'entrée"
       data-compact-bar

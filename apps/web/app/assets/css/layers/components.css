@@ -202,7 +202,8 @@
   .rub > .sect,
   .rub > .moyen,
   .rub > .fleche {
-    @apply min-[30rem]:ml-6;
+    /* On paper always: Safari on iOS judges by the phone's width. */
+    @apply min-[30rem]:ml-6 print:ml-6;
   }
 
   .secta {
@@ -331,6 +332,10 @@
     text-decoration-skip-ink: auto;
     transition-property: text-decoration-color, text-decoration-thickness;
     transition-duration: 150ms;
+
+    @media print {
+      text-decoration-line: none;
+    }
 
     @media (hover: hover) {
       &:hover {

@@ -58,24 +58,8 @@
     window.print();
   };
 
-  /**
-   * No links on paper (a PDF would keep them, as links): their addresses
-   * taken off while the page prints, given back after (cf. the `link`
-   * utility, for their look).
-   */
   const article = useTemplateRef<HTMLElement>("article");
-  useEventListener("beforeprint", () => {
-    for (const link of article.value?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []) {
-      link.dataset.printHref = link.getAttribute("href") ?? "";
-      link.removeAttribute("href");
-    }
-  });
-  useEventListener("afterprint", () => {
-    for (const link of article.value?.querySelectorAll<HTMLAnchorElement>("a[data-print-href]") ?? []) {
-      link.setAttribute("href", link.dataset.printHref ?? "");
-      delete link.dataset.printHref;
-    }
-  });
+  usePrintWithoutLinks(article);
 
   /**
    * The button to print and where the page comes from: under the table of

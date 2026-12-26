@@ -17,7 +17,7 @@
 <template>
   <p
     v-if="section"
-    class="mt-4 text-sm text-muted"
+    class="mt-4 text-sm text-muted print:hidden"
   >
     Voir aussi&nbsp;: <NuxtLink
       :to="{ path: NUMERALS_PATH, hash: section.hash }"

@@ -66,7 +66,17 @@
    */
   const NAV = "relative flex items-center justify-between gap-1.5 [&>div]:w-full [&>div]:min-w-0";
   const LIST = "isolate flex min-w-0 items-center";
-  const ITEM = "min-w-0 flex-1 pb-2";
+  const ITEM = "min-w-0 flex-1 pb-2 print:hidden";
+
+  /**
+   * On paper, the entry alone, as in a book: its title, its text without a
+   * card nor its toolbar, its reference; nor its neighbours, its outline.
+   */
+  const CARD_UI = {
+    root: "print:overflow-visible print:rounded-none print:shadow-none print:ring-0",
+    header: "print:hidden",
+    body: "print:p-0!",
+  };
 
   /** In a tooltip, text set apart as Nuxt UI's keys are (a middle dot). */
   const SEPARATED = "before:me-0.5 before:content-['·']";
@@ -97,6 +107,7 @@
    * in a short one, the homonym itself).
    */
   const article = useTemplateRef<HTMLElement>("article");
+  usePrintWithoutLinks(article);
   const pageScroller = usePageScroller();
   const currentSense = shallowRef<Element | null>(null);
   const sensePathShown = ref<SenseStep[]>([]);
@@ -309,7 +320,10 @@
         @select="goToSense"
       />
     </DeferredClientOnly>
-    <header ref="title">
+    <header
+      ref="title"
+      class="print:mb-4 print:border-b print:border-default"
+    >
       <!--
         The links' hover is the header menu's (`bg-elevated`, Nuxt UI's, is
         the page's own color in the light theme). The title: homonyms
@@ -328,13 +342,13 @@
               >
                 <h1
                   data-slot="link"
-                  class="relative flex w-full items-center justify-center gap-1.5 px-2.5 py-1.5 text-center font-serif text-2xl font-bold text-highlighted"
+                  class="relative flex w-full items-center justify-center gap-1.5 px-2.5 py-1.5 text-center font-serif text-2xl font-bold text-highlighted print:justify-start print:px-0"
                 >
                   <UIcon
                     v-if="entry.children?.length"
                     name="i-lucide-playing-cards-fan"
                     data-slot="linkLeadingIcon"
-                    class="size-6 shrink-0"
+                    class="size-6 shrink-0 print:hidden"
                   />
                   <span
                     v-truncated-title
@@ -390,6 +404,7 @@
     <section class="relative">
       <EntryCard
         :entry="entry"
+        :ui="CARD_UI"
         toolbar
       >
         <!--
@@ -405,7 +420,7 @@
       </EntryCard>
       <aside
         v-if="outline.length && wide"
-        class="absolute start-full top-0 ms-12 hidden h-full w-56 xl:block"
+        class="absolute start-full top-0 ms-12 hidden h-full w-56 xl:block print:hidden"
       >
         <div class="sticky top-[calc(var(--header-bottom)+1.5rem)] flex max-h-[calc(100dvh-var(--header-bottom)-3rem)] flex-col">
           <p
@@ -430,8 +445,14 @@
       The links to the neighbouring entries, again after the entry, on every
       screen (on mobile, the header only has arrows).
     -->
-    <footer class="mt-8">
+    <footer class="mt-8 print:hidden">
       <EntrySurround :siblings="siblings" />
     </footer>
+    <DeferredClientOnly :priority="3">
+      <EntryPrintReference
+        :entry="entry"
+        :version="dataVersion"
+      />
+    </DeferredClientOnly>
   </article>
 </template>

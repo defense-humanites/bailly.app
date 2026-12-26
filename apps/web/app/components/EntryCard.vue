@@ -219,7 +219,7 @@
 
   <div
     v-if="entry.children?.length"
-    class="flex flex-col gap-6"
+    class="flex flex-col gap-6 print:block print:space-y-6"
   >
     <!--
       Each homonym is anchored by its number (e.g. `oudos#2` → `#2`; the

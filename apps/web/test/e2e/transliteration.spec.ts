@@ -17,7 +17,9 @@ test.describe("transliterated Greek", () => {
 
     await goto("/logos", { waitUntil: "hydration" });
     await expect(page.locator("main h1")).toHaveText("logos");
-    const article = await page.locator("main article").textContent();
+    // What shows: the reference printed after the entry keeps its lemma in
+    // Greek, as every citation (cf. `EntryPrintReference`).
+    const article = await page.locator("main article").innerText();
     expect(article).not.toMatch(GREEK);
     await expect(page.getByRole("link", { name: /^Entrée suivante\s: / }).first()).toHaveAccessibleName(/^Entrée suivante\s: [a-zāēōū·]+$/);
   });
