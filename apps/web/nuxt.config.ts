@@ -127,8 +127,10 @@ export default defineNuxtConfig({
      * The API's address for the requests of the server only
      * (`NUXT_API_SERVER_HOST`, cf. `serverApiHost`): on a server that hosts
      * the API too, its address on the private network (e.g.
-     * `http://api:3000`). Empty: the public `apiHost`. Unused on Cloudflare,
-     * where the service binding takes its place.
+     * `http://api:3000`). Empty: the public `apiHost`. On Cloudflare, the
+     * service binding takes the address's place, but keeps its path: the
+     * preview, whose `apiHost` is its relay (`/_api`), sets a base without it
+     * (cf. `scripts/wrangler-preview.mjs`).
      */
     apiServerHost: "",
     /**

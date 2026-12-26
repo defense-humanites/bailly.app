@@ -73,6 +73,9 @@ const preview = {
     ...config.vars,
     NUXT_PUBLIC_API_HOST: `${PREVIEW.url}/_api`,
     NUXT_API_RELAY: "true",
+    // The server's own requests go straight through the binding, which only
+    // passes the path on: a base without the relay's prefix (any host).
+    NUXT_API_SERVER_HOST: "https://api.internal",
   },
 };
 if (!preview.d1_databases.some(database => database.binding === "SYNC_DB")) {
