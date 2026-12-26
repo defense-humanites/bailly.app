@@ -132,6 +132,13 @@ export default defineNuxtConfig({
      */
     apiServerHost: "",
     /**
+     * Whether the server relays the browser's requests to the API under
+     * `/_api` (`NUXT_API_RELAY`, cf. `server/routes/_api`), through the API
+     * Worker's service binding: on for the preview only (cf.
+     * `scripts/wrangler-preview.mjs`), whose API has no public address.
+     */
+    apiRelay: false,
+    /**
      * The daily budgets of an address and of the server for the
      * synchronization lockers (cf. `server/lib/syncBudget.ts`; 0: no limit,
      * e.g. `NUXT_SYNC_DAILY_BYTES=0`);
