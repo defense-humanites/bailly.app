@@ -987,7 +987,17 @@
     height: 1.25rem;
     translate: -50% -50%;
     background-color: var(--rule-color);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cg stroke='black' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 1.6v6.8M9.06 3.3l5.88 3.4M9.06 6.7l5.88-3.4'/%3E%3Cpath d='M6 11.6v6.8M3.06 13.3l5.88 3.4M3.06 16.7l5.88-3.4'/%3E%3Cpath d='M18 11.6v6.8M15.06 13.3l5.88 3.4M15.06 16.7l5.88-3.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    --svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cg stroke='black' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 1.6v6.8M9.06 3.3l5.88 3.4M9.06 6.7l5.88-3.4'/%3E%3Cpath d='M6 11.6v6.8M3.06 13.3l5.88 3.4M3.06 16.7l5.88-3.4'/%3E%3Cpath d='M18 11.6v6.8M15.06 13.3l5.88 3.4M15.06 16.7l5.88-3.4'/%3E%3C/g%3E%3C/svg%3E");
+
+    mask: var(--svg) center / contain no-repeat;
+
+    /* Safari doesn't cut out by a mask on paper (cf. `base.css`). */
+    @media print {
+      @supports (hanging-punctuation: first) {
+        background: var(--svg) center / contain no-repeat;
+        print-color-adjust: exact;
+      }
+    }
   }
 }
 

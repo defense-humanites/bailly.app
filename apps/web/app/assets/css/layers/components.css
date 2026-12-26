@@ -188,6 +188,15 @@
     font-size: 0;
     background-color: currentColor;
     mask: url("~/assets/icons/arrow.svg") center / contain no-repeat;
+
+    /*
+     * On paper, a picture, in the notes' color (`--ui-text-muted`, light
+     * theme): Safari doesn't cut out by a mask there (cf. `base.css`).
+     */
+    @media print {
+      background: url("~/assets/images/arrow-print.svg") center / contain no-repeat;
+      mask: none;
+    }
   }
 
   /*

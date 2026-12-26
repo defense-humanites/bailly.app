@@ -27,11 +27,15 @@ test.describe("print", () => {
     expect(light.print).toEqual(light.screen);
   });
 
-  // Drawn by a background, which the browsers don't print by default.
+  // Drawn by a background, which the browsers don't print by default, and not
+  // by a mask, which Safari paints over it (a dark arrow in a colored box).
   test("the Bailly's arrow", async ({ page, goto }) => {
     await goto("/oudos", { waitUntil: "hydration" });
     await page.emulateMedia({ media: "print" });
     await expect(page.locator(".flechea").first()).toHaveCSS("print-color-adjust", "exact");
+    await expect(page.locator(".flechea").first()).toHaveCSS("mask-image", "none");
+    await expect(page.locator(".flechea").first()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(page.locator(".flechea").first()).toHaveCSS("background-image", /^url\(.*svg/);
     await expect(page.locator(".definition").first()).toHaveCSS("print-color-adjust", "economy");
   });
 

@@ -78,6 +78,24 @@
       print-color-adjust: exact;
     }
 
+    /*
+     * Safari (seen on iOS) prints a mask as a picture, in black, over the
+     * whole background it should cut out: no mask there, and the icons drawn
+     * by their picture, black (`hanging-punctuation`: WebKit only).
+     */
+    @supports (hanging-punctuation: first) {
+      *,
+      ::before,
+      ::after {
+        mask: none !important;
+      }
+
+      [class*="i-lucide:"],
+      [class*="i-bailly:"] {
+        background: var(--svg) center / 100% 100% no-repeat !important;
+      }
+    }
+
     :is(h1, h2, h3) {
       break-after: avoid;
     }
