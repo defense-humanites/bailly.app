@@ -27,6 +27,14 @@ test.describe("print", () => {
     expect(light.print).toEqual(light.screen);
   });
 
+  // Drawn by a background, which the browsers don't print by default.
+  test("the Bailly's arrow", async ({ page, goto }) => {
+    await goto("/oudos", { waitUntil: "hydration" });
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(".flechea").first()).toHaveCSS("print-color-adjust", "exact");
+    await expect(page.locator(".definition").first()).toHaveCSS("print-color-adjust", "economy");
+  });
+
   // The page scrolls in a container of its own: only its first screen would
   // be printed; a window left open stops its scroll and covers it.
   test("a long entry whole, even under an open window", async ({ page, goto }) => {

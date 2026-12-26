@@ -68,6 +68,16 @@
       animation: none !important;
     }
 
+    /*
+     * The icons and the Bailly's arrow, backgrounds cut out by a mask: printed
+     * even without the backgrounds, which the browsers leave out by default.
+     */
+    [class*="i-lucide:"],
+    [class*="i-bailly:"],
+    .flechea {
+      print-color-adjust: exact;
+    }
+
     :is(h1, h2, h3) {
       break-after: avoid;
     }
