@@ -1011,16 +1011,20 @@
   --rule-color: var(--color-terracotta-700);
 }
 
-:global(.dark) .chapter {
-  --rule-color: var(--color-terracotta-600);
+@media not print {
+  :global(.dark) .chapter {
+    --rule-color: var(--color-terracotta-600);
+  }
 }
 
 /*
  * The origin's frames (double, as the hero's): a shade darker in the dark
  * theme, as the hero's and the random entry's (cf. `RandomOpening`).
  */
-:global(.dark) .chapter-framed {
-  --rule-color: var(--color-terracotta-700);
+@media not print {
+  :global(.dark) .chapter-framed {
+    --rule-color: var(--color-terracotta-700);
+  }
 }
 
 /* The scroll invitation bounces a few times once the page is shown. */

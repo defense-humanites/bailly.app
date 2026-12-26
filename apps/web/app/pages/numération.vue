@@ -21,12 +21,12 @@
   // preference: the page teaches both (the transliteration the site's, which
   // they follow). Never the letters used as figures, which the page is about.
 
+  const HEADING = "scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-lg font-bold";
   /**
-   * On paper, a heading keeps the start of its section: `break-after`, and
-   * for Safari, which ignores it, room for a few lines in its own unbreakable
-   * box, taken back by a negative margin.
+   * A section's heading with its first paragraph, never parted on paper
+   * (Safari and Firefox ignore a heading's `break-after`).
    */
-  const HEADING = "scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-lg font-bold print:break-inside-avoid print:break-after-avoid print:after:-mb-24 print:after:block print:after:h-24";
+  const OPENING = "space-y-4 print:break-inside-avoid";
   /**
    * The tables lie on a card's surface, their rows alternately tinted (not on
    * paper). Their layout on paper is always the wide one (`print:`): Safari on
@@ -169,38 +169,40 @@
         aria-labelledby="lettres"
         class="space-y-4"
       >
-        <h2
-          id="lettres"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.letters.title }}
-        </h2>
-        <p>
-          Neuf lettres servent aux unités, neuf aux dizaines et neuf aux centaines. L'alphabet n'en
-          ayant que vingt-quatre, on y intercale, sans en changer l'ordre, trois signes particuliers&nbsp;:
-          <span
-            lang="grc"
-            class="font-serif"
-          >ϛ</span> (<Term
-            word="ἐπίσημον"
-            :to="entryRoute('episêmos')"
-          />, l'ancien <Term
-            word="δίγαμμα"
-            :to="entryRoute('digamma')"
-          />, aujourd'hui appelé <Term word="στίγμα" />, littéralement «&nbsp;piqûre&nbsp;») pour 6, <span
-            lang="grc"
-            class="font-serif"
-          >ϟ</span> (<Term
-            word="κόππα"
-            :to="entryRoute('koppa')"
-          />) pour 90 et <span
-            lang="grc"
-            class="font-serif"
-          >ϡ</span> (<Term
-            word="σάμπι"
-            :to="entryRoute('sampi')"
-          />) pour 900.
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="lettres"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.letters.title }}
+          </h2>
+          <p>
+            Neuf lettres servent aux unités, neuf aux dizaines et neuf aux centaines. L'alphabet n'en
+            ayant que vingt-quatre, on y intercale, sans en changer l'ordre, trois signes particuliers&nbsp;:
+            <span
+              lang="grc"
+              class="font-serif"
+            >ϛ</span> (<Term
+              word="ἐπίσημον"
+              :to="entryRoute('episêmos')"
+            />, l'ancien <Term
+              word="δίγαμμα"
+              :to="entryRoute('digamma')"
+            />, aujourd'hui appelé <Term word="στίγμα" />, littéralement «&nbsp;piqûre&nbsp;») pour 6, <span
+              lang="grc"
+              class="font-serif"
+            >ϟ</span> (<Term
+              word="κόππα"
+              :to="entryRoute('koppa')"
+            />) pour 90 et <span
+              lang="grc"
+              class="font-serif"
+            >ϡ</span> (<Term
+              word="σάμπι"
+              :to="entryRoute('sampi')"
+            />) pour 900.
+          </p>
+        </div>
         <div :class="SURFACE">
           <table class="w-full table-fixed text-center text-sm tabular-nums">
             <caption class="sr-only">
@@ -250,25 +252,27 @@
         aria-labelledby="de-1-a-100"
         class="space-y-4 print:break-inside-avoid"
       >
-        <h2
-          id="de-1-a-100"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.upTo100.title }}
-        </h2>
-        <p>
-          Un nombre s'écrit de la plus grande valeur à la plus petite, avec un seul accent à la
-          fin&nbsp;: 45 se décompose en 40 (<span
-            lang="grc"
-            class="font-serif"
-          >μ</span>) et 5 (<span
-            lang="grc"
-            class="font-serif"
-          >ε</span>), d'où <span
-            lang="grc"
-            class="font-serif"
-          >μεʹ</span>. Il n'y a pas de zéro.
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="de-1-a-100"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.upTo100.title }}
+          </h2>
+          <p>
+            Un nombre s'écrit de la plus grande valeur à la plus petite, avec un seul accent à la
+            fin&nbsp;: 45 se décompose en 40 (<span
+              lang="grc"
+              class="font-serif"
+            >μ</span>) et 5 (<span
+              lang="grc"
+              class="font-serif"
+            >ε</span>), d'où <span
+              lang="grc"
+              class="font-serif"
+            >μεʹ</span>. Il n'y a pas de zéro.
+          </p>
+        </div>
         <ol
           class="grid grid-cols-5 gap-y-1 text-center tabular-nums sm:grid-cols-10 print:grid-cols-10"
           :class="SURFACE"
@@ -292,17 +296,19 @@
         aria-labelledby="compter"
         class="space-y-4"
       >
-        <h2
-          id="compter"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.words.title }}
-        </h2>
-        <p>
-          Les cardinaux disent combien (un, deux, trois), les ordinaux à quel rang (premier,
-          deuxième, troisième).<span class="print:hidden"> Chaque mot mène à son entrée dans le
-            Bailly.</span>
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="compter"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.words.title }}
+          </h2>
+          <p>
+            Les cardinaux disent combien (un, deux, trois), les ordinaux à quel rang (premier,
+            deuxième, troisième).<span class="print:hidden"> Chaque mot mène à son entrée dans le
+              Bailly.</span>
+          </p>
+        </div>
         <div :class="SURFACE">
           <table class="w-full table-fixed text-start text-sm">
             <caption class="sr-only">
@@ -400,22 +406,24 @@
         aria-labelledby="au-dela-de-999"
         class="space-y-4"
       >
-        <h2
-          id="au-dela-de-999"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.above999.title }}
-        </h2>
-        <p>
-          Pour les milliers, on reprend les mêmes lettres, marquées en bas à gauche d'un signe
-          qui rappelle l'iota souscrit&nbsp;: <span
-            lang="grc"
-            class="font-serif"
-          >αʹ</span> vaut 1, <span
-            lang="grc"
-            class="font-serif"
-          >͵α</span> vaut 1&#8239;000.
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="au-dela-de-999"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.above999.title }}
+          </h2>
+          <p>
+            Pour les milliers, on reprend les mêmes lettres, marquées en bas à gauche d'un signe
+            qui rappelle l'iota souscrit&nbsp;: <span
+              lang="grc"
+              class="font-serif"
+            >αʹ</span> vaut 1, <span
+              lang="grc"
+              class="font-serif"
+            >͵α</span> vaut 1&#8239;000.
+          </p>
+        </div>
         <dl
           class="flex flex-wrap justify-around gap-x-2 text-center tabular-nums"
           :class="SURFACE"
@@ -448,24 +456,26 @@
         aria-labelledby="inscriptions"
         class="space-y-4"
       >
-        <h2
-          id="inscriptions"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.inscriptions.title }}
-        </h2>
-        <p>
-          Les anciennes inscriptions emploient un autre système, proche des chiffres romains. Le 1
-          s'y écrit d'un simple trait, tandis que les autres signes de base y sont l'initiale du nom
-          du nombre (l'ancienne écriture notait <Term word="ἑκατόν" /> avec un <span
-            lang="grc"
-            class="font-serif"
-          >Η</span>). 50, 500, 5&#8239;000 et 50&#8239;000 inscrivent le signe de 10, 100, 1&#8239;000 ou
-          10&#8239;000 dans un <span
-            lang="grc"
-            class="font-serif"
-          >Π</span> («&nbsp;cinq fois dix&nbsp;», etc.).
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="inscriptions"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.inscriptions.title }}
+          </h2>
+          <p>
+            Les anciennes inscriptions emploient un autre système, proche des chiffres romains. Le 1
+            s'y écrit d'un simple trait, tandis que les autres signes de base y sont l'initiale du nom
+            du nombre (l'ancienne écriture notait <Term word="ἑκατόν" /> avec un <span
+              lang="grc"
+              class="font-serif"
+            >Η</span>). 50, 500, 5&#8239;000 et 50&#8239;000 inscrivent le signe de 10, 100, 1&#8239;000 ou
+            10&#8239;000 dans un <span
+              lang="grc"
+              class="font-serif"
+            >Π</span> («&nbsp;cinq fois dix&nbsp;», etc.).
+          </p>
+        </div>
         <ul
           class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5 print:grid-cols-5"
           :class="SURFACE"
@@ -508,24 +518,26 @@
         aria-labelledby="alphabet"
         class="space-y-4"
       >
-        <h2
-          id="alphabet"
-          :class="HEADING"
-        >
-          {{ NUMERALS_SECTIONS.alphabet.title }}
-        </h2>
-        <p>
-          Les chants de l'<em>Iliade</em> et de l'<em>Odyssée</em> sont désignés par les lettres
-          prises dans leur ordre, sans les trois signes intercalés&nbsp;: c'est leur rang, et non leur
-          valeur numérique, qui compte. Rang et valeur ne coïncident que pour les cinq premières
-          lettres&#8239;; ainsi, le chant <span
-            lang="grc"
-            class="font-serif"
-          >Ω</span> est le vingt-quatrième, alors que <span
-            lang="grc"
-            class="font-serif"
-          >ωʹ</span> vaut 800.
-        </p>
+        <div :class="OPENING">
+          <h2
+            id="alphabet"
+            :class="HEADING"
+          >
+            {{ NUMERALS_SECTIONS.alphabet.title }}
+          </h2>
+          <p>
+            Les chants de l'<em>Iliade</em> et de l'<em>Odyssée</em> sont désignés par les lettres
+            prises dans leur ordre, sans les trois signes intercalés&nbsp;: c'est leur rang, et non leur
+            valeur numérique, qui compte. Rang et valeur ne coïncident que pour les cinq premières
+            lettres&#8239;; ainsi, le chant <span
+              lang="grc"
+              class="font-serif"
+            >Ω</span> est le vingt-quatrième, alors que <span
+              lang="grc"
+              class="font-serif"
+            >ωʹ</span> vaut 800.
+          </p>
+        </div>
         <div :class="SURFACE">
           <table class="w-full text-center text-sm tabular-nums">
             <caption class="sr-only">

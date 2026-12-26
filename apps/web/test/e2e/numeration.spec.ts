@@ -244,7 +244,9 @@ test.describe("Greek numerals", () => {
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
     const row = page.getByRole("region", { name: "Rang et valeur des 24 lettres" }).locator("tbody tr").first();
     await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    const sheets = (await page.pdf({ width: "634px", height: "926px", margin: { top: "44px", right: "48px", bottom: "106px", left: "48px" } })).toString("latin1").match(/\/Type\s*\/Page\b/g);
+    // The margins of an iPhone, which are not ours.
+    await page.addStyleTag({ content: "@page { margin: 55px 71px 129px !important }" });
+    const sheets = (await page.pdf({ format: "A4", preferCSSPageSize: true })).toString("latin1").match(/\/Type\s*\/Page\b/g);
     expect(sheets).toHaveLength(5);
   });
 

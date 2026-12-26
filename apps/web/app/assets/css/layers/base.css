@@ -37,24 +37,39 @@
   }
 
   /*
-   * On paper, everything an eighth smaller (every size is in rem): the body
-   * text at 14px, 10.5pt, rather than 12pt.
+   * On paper: everything an eighth smaller (every size is in rem), the body
+   * text at 14px, 10.5pt, rather than 12pt (Safari prints it some 7% larger:
+   * 90 pixels to the inch, not 96); the page whole, even under an open
+   * window, which stops its scroll; the application only, without what is
+   * laid over it (its toasts, panels and windows, teleported in the body);
+   * nothing caught in the middle of an animation; no heading left at the foot
+   * of a page (Chromium only: Safari and Firefox ignore it, cf. the page of
+   * the numerals, whose headings hold to their first paragraph).
    */
   @media print {
     html {
+      color-scheme: light;
       overflow: visible;
       font-size: 87.5%;
     }
-  }
 
-  /*
-   * An iPhone prints larger (a pixel is 0.91pt, 0.8pt for Safari on macOS,
-   * 0.75pt elsewhere) and is told by its own width: the text at 10.5pt
-   * there too.
-   */
-  @media print and (max-width: 639px) {
-    html {
-      font-size: 72%;
+    body {
+      overflow: visible !important;
+    }
+
+    body > :not(#__nuxt) {
+      display: none !important;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    :is(h1, h2, h3) {
+      break-after: avoid;
     }
   }
 
@@ -64,8 +79,10 @@
    * background too (e.g. the paper around a contained scan). Not the SVG
    * (the logos, drawn for each theme; small ones inlined by Vite).
    */
-  .dark img:not([src$=".svg"], [src^="data:image/svg"]) {
-    filter: brightness(0.85);
+  @media not print {
+    .dark img:not([src$=".svg"], [src^="data:image/svg"]) {
+      filter: brightness(0.85);
+    }
   }
 
   body {
@@ -75,7 +92,14 @@
   }
 }
 
-/* The paper's margins, the same on every side (the text fills the width within). */
-@page {
-  margin: 15mm;
+/*
+ * The paper's margins, the same on every side (the text fills the width
+ * within). Not on iOS, whose Safari (27) narrows the page by them, then
+ * enlarges it to fill the margins of its own: the text was printed a fifth
+ * larger, on more sheets. (`-webkit-touch-callout`: only there.)
+ */
+@supports not (-webkit-touch-callout: none) {
+  @page {
+    margin: 15mm;
+  }
 }

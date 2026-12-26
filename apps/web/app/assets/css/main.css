@@ -18,3 +18,16 @@
 @import "~/assets/css/layers/base.css";
 @import "~/assets/css/layers/components.css";
 @import "~/assets/css/layers/utilities.css";
+
+/*
+ * The dark theme on screen only (Nuxt UI's variant, but for paper): a class
+ * on the page, unlike a preference of the system, stays on in print, and its
+ * light colors were printed (cf. `root.css` for the variables).
+ */
+@custom-variant dark {
+  @media not print {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
