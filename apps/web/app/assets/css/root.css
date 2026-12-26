@@ -200,6 +200,14 @@
   }
 }
 
+/* On paper, white: Safari on iOS prints the backgrounds, the others don't. */
+@media print {
+  :root {
+    --app-page-bg: #fff;
+    --ui-bg: #fff;
+  }
+}
+
 /*
  * In the dark theme, the panels over the interface (popovers, menus,
  * lists: Reka's, raised, cf. `--app-panel-bg`) keep their separators (and

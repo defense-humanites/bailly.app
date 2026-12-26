@@ -21,11 +21,20 @@
   // preference: the page teaches both (the transliteration the site's, which
   // they follow). Never the letters used as figures, which the page is about.
 
-  const HEADING = "scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-lg font-bold print:break-after-avoid";
-  /** The tables lie on a card's surface, their rows alternately tinted. */
+  /**
+   * On paper, a heading keeps the start of its section: `break-after`, and
+   * for Safari, which ignores it, room for a few lines in its own unbreakable
+   * box, taken back by a negative margin.
+   */
+  const HEADING = "scroll-mt-[calc(var(--header-bottom)+1.5rem)] text-lg font-bold print:break-inside-avoid print:break-after-avoid print:after:-mb-24 print:after:block print:after:h-24";
+  /**
+   * The tables lie on a card's surface, their rows alternately tinted (not on
+   * paper). Their layout on paper is always the wide one (`print:`): Safari on
+   * iOS judges the breakpoints by the phone's width.
+   */
   const SURFACE = "rounded-lg bg-default p-2 ring ring-default sm:p-3 print:p-0 print:ring-0";
   const COLUMN = "pt-1 pb-2 font-medium";
-  const ROW = "odd:bg-elevated/60 print:break-inside-avoid";
+  const ROW = "odd:bg-elevated/60 print:break-inside-avoid print:bg-transparent!";
   const LETTER = "font-serif text-lg/7 text-highlighted";
 
   /** The nine rows of the letters: a unit, a ten, a hundred. */
@@ -261,7 +270,7 @@
           >μεʹ</span>. Il n'y a pas de zéro.
         </p>
         <ol
-          class="grid grid-cols-5 gap-y-1 text-center tabular-nums sm:grid-cols-10"
+          class="grid grid-cols-5 gap-y-1 text-center tabular-nums sm:grid-cols-10 print:grid-cols-10"
           :class="SURFACE"
         >
           <li
@@ -303,7 +312,7 @@
               <tr class="text-start text-muted">
                 <th
                   scope="col"
-                  class="w-10 pe-3 text-end sm:w-12"
+                  class="w-10 pe-3 text-end sm:w-12 print:w-12"
                   :class="COLUMN"
                 >
                   <span class="sr-only">Nombre</span>
@@ -346,7 +355,7 @@
                   <NuxtLink
                     :to="entryRoute(uri)"
                     lang="grc"
-                    class="link link-quiet font-serif text-sm/6 text-highlighted sm:text-base/6"
+                    class="link link-quiet font-serif text-sm/6 text-highlighted sm:text-base/6 print:text-base/6"
                   >{{ word }}</NuxtLink>
                   <span
                     lang="grc-Latn"
@@ -365,7 +374,7 @@
           (<Term word="‑οι" />, <Term word="‑αι" />, <Term word="‑α" />).
         </p>
         <ul
-          class="grid gap-x-6 text-sm sm:grid-cols-2"
+          class="grid gap-x-6 text-sm sm:grid-cols-2 print:grid-cols-2"
           :class="SURFACE"
         >
           <li
@@ -458,7 +467,7 @@
           >Π</span> («&nbsp;cinq fois dix&nbsp;», etc.).
         </p>
         <ul
-          class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5"
+          class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5 print:grid-cols-5"
           :class="SURFACE"
         >
           <li

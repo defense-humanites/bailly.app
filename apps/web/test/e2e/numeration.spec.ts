@@ -231,6 +231,23 @@ test.describe("Greek numerals", () => {
     await expect(page.getByRole("link", { name: "πέντε", exact: true })).toHaveAttribute("href", "/pente");
   });
 
+  // Safari on iOS prints the backgrounds, and lays the page out for the
+  // phone's width: white, the tables as on a wide page (five sheets, not seven).
+  test("prints from a phone as from a computer", async ({ page, goto }) => {
+    await page.setViewportSize({ width: 393, height: 760 });
+    await goto(encodeURI("/numération"), { waitUntil: "hydration" });
+    const upTo100 = page.getByRole("region", { name: "Les chiffres grecs de 1 à 100" });
+    const columns = () => upTo100.getByRole("list").evaluate(list => getComputedStyle(list).gridTemplateColumns.split(" ").length);
+    expect(await columns()).toBe(5);
+    await page.emulateMedia({ media: "print" });
+    expect(await columns()).toBe(10);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    const row = page.getByRole("region", { name: "Rang et valeur des 24 lettres" }).locator("tbody tr").first();
+    await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const sheets = (await page.pdf({ width: "634px", height: "926px", margin: { top: "44px", right: "48px", bottom: "106px", left: "48px" } })).toString("latin1").match(/\/Type\s*\/Page\b/g);
+    expect(sheets).toHaveLength(5);
+  });
+
   // The dark theme's light text came out faint on the white paper: the light
   // theme's colors on paper, whatever the theme.
   test("prints in the light theme's colors", async ({ page, goto, context, baseURL }) => {
