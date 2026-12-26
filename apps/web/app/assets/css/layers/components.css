@@ -385,6 +385,43 @@
   }
 }
 
+/*
+ * A table printed on several sheets, in Safari: its layout engine only keeps
+ * whole (`break-inside`) the children of a plain block. The rows of a table
+ * are cut in two, and their cells parted. There, each row is a grid of its
+ * own, in a block (`--paged-columns`, its columns). The head makes room for
+ * a row, which then covers it: it is never left alone at the foot of a sheet.
+ * The other browsers print the table as it is, its head repeated on each sheet.
+ * (`hanging-punctuation`: WebKit only.)
+ */
+@media print {
+  @supports (hanging-punctuation: first) {
+    .paged-table,
+    .paged-table > :is(thead, tbody) {
+      display: block;
+    }
+
+    .paged-table > :is(thead, tbody) > tr {
+      display: grid;
+      grid-template-columns: var(--paged-columns);
+      align-items: baseline;
+      break-inside: avoid;
+    }
+
+    .paged-table > thead {
+      margin-bottom: -2.5rem;
+
+      > tr {
+        padding-bottom: 2.5rem;
+      }
+    }
+
+    .paged-table [colspan="2"] {
+      grid-column: span 2;
+    }
+  }
+}
+
 @keyframes card-highlight {
   0% {
     outline: 3px solid color-mix(in srgb, var(--card-highlight, var(--tag-400)) 0%, transparent);

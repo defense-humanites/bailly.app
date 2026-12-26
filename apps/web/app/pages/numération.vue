@@ -30,9 +30,13 @@
   /**
    * The tables lie on a card's surface, their rows alternately tinted (not on
    * paper). Their layout on paper is always the wide one (`print:`): Safari on
-   * iOS judges the breakpoints by the phone's width.
+   * iOS judges the breakpoints by the phone's width. Never a row cut in two by
+   * the end of a sheet: a list in a grid is kept whole (`WHOLE`; inline, as
+   * Safari heeds the sheets within a grid, and stretches its rows), a table
+   * goes on row by row (`paged-table`, components.css).
    */
   const SURFACE = "rounded-lg bg-default p-2 ring ring-default sm:p-3 print:p-0 print:ring-0";
+  const WHOLE = [SURFACE, "print:w-full print:break-inside-avoid print:align-top"];
   const COLUMN = "pt-1 pb-2 font-medium";
   const ROW = "odd:bg-elevated/60 print:break-inside-avoid print:bg-transparent!";
   const LETTER = "font-serif text-lg/7 text-highlighted";
@@ -188,7 +192,7 @@
           </p>
         </div>
         <div :class="SURFACE">
-          <table class="w-full table-fixed text-center text-sm tabular-nums">
+          <table class="paged-table w-full table-fixed text-center text-sm tabular-nums [--paged-columns:repeat(6,1fr)]">
             <caption class="sr-only">
               Les vingt-sept lettres et signes employés comme chiffres
             </caption>
@@ -258,8 +262,8 @@
           </p>
         </div>
         <ol
-          class="grid grid-cols-5 gap-y-1 text-center tabular-nums sm:grid-cols-10 print:grid-cols-10"
-          :class="SURFACE"
+          class="grid grid-cols-5 gap-y-1 text-center tabular-nums sm:grid-cols-10 print:inline-grid print:grid-cols-10"
+          :class="WHOLE"
         >
           <li
             v-for="number in upTo100"
@@ -294,7 +298,7 @@
           </p>
         </div>
         <div :class="SURFACE">
-          <table class="w-full table-fixed text-start text-sm">
+          <table class="paged-table w-full table-fixed text-start text-sm [--paged-columns:3rem_1fr_1fr]">
             <caption class="sr-only">
               Les nombres cardinaux et ordinaux de 1 à 20, puis les dizaines jusqu'à 100
             </caption>
@@ -340,8 +344,7 @@
                   :key="uri"
                   class="py-1 pe-1 align-baseline wrap-anywhere last:rounded-e-md"
                 >
-                  <!-- On paper, on one line: fewer pages, and no row split
-                       across two (Safari does, whatever its `break-inside`). -->
+                  <!-- On paper, on one line: fewer pages. -->
                   <NuxtLink
                     :to="entryRoute(uri)"
                     lang="grc"
@@ -364,13 +367,13 @@
           (<Term word="‑οι" />, <Term word="‑αι" />, <Term word="‑α" />).
         </p>
         <ul
-          class="grid gap-x-6 text-sm sm:grid-cols-2 print:grid-cols-2"
-          :class="SURFACE"
+          class="grid gap-x-6 text-sm sm:grid-cols-2 print:inline-grid print:grid-cols-2"
+          :class="WHOLE"
         >
           <li
             v-for="{ value, cardinal } in LARGE_NUMBERS"
             :key="value"
-            class="flex items-baseline gap-3 py-1 print:break-inside-avoid"
+            class="flex items-baseline gap-3 py-1"
           >
             <span class="w-14 shrink-0 text-end text-muted tabular-nums">{{ formatCount(value) }}</span>
             <NuxtLink
@@ -409,8 +412,8 @@
           </p>
         </div>
         <dl
-          class="flex flex-wrap justify-around gap-x-2 text-center tabular-nums"
-          :class="SURFACE"
+          class="flex flex-wrap justify-around gap-x-2 text-center tabular-nums print:inline-flex"
+          :class="WHOLE"
         >
           <div
             v-for="number in LARGE_EXAMPLES"
@@ -461,13 +464,13 @@
           </p>
         </div>
         <ul
-          class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5 print:grid-cols-5"
-          :class="SURFACE"
+          class="grid grid-cols-2 gap-1 text-center text-sm tabular-nums sm:grid-cols-5 print:inline-grid print:grid-cols-5"
+          :class="WHOLE"
         >
           <li
             v-for="{ sign, value, from, word } in ACROPHONIC_SIGNS"
             :key="value"
-            class="px-1 py-2 print:break-inside-avoid"
+            class="px-1 py-2"
           >
             <span
               lang="grc"
@@ -523,7 +526,7 @@
           </p>
         </div>
         <div :class="SURFACE">
-          <table class="w-full text-center text-sm tabular-nums">
+          <table class="paged-table w-full text-center text-sm tabular-nums [--paged-columns:repeat(4,1fr)]">
             <caption class="sr-only">
               Les lettres de l'alphabet grec, leur rang et leur valeur comme chiffres
             </caption>
