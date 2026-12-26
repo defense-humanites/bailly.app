@@ -121,6 +121,25 @@ le dépôt (les deux applications) dans ce dossier :
 Le front (`bailly.app`) appelle l'API par un service binding (`API`) pour les pages
 qu'il rend ; il doit donc toujours trouver le Worker `bailly-api` déployé.
 
+### Préversion (Cloudflare)
+
+Le Worker `bailly-api-preview` (`env.preview` de `wrangler.jsonc`) se déploie depuis
+`dev` par Workers Builds, avec les mêmes réglages que la production, sauf la commande
+de déploiement : `pnpm run deploy:preview` (`wrangler deploy --env preview`). Il lit sa
+propre base, `bailly-dict-preview`, et n'a aucune adresse publique : seule la
+préversion du front l'appelle, par son service binding. Pour un essai direct (curl,
+k6), activer son adresse `workers.dev` dans le tableau de bord (Settings > Domains &
+Routes) ; le déploiement suivant la désactive. La section `env.preview` doit garder
+`"routes": []` : sans elle, elle hériterait du domaine personnalisé de la production,
+que Wrangler déplacerait sur la préversion.
+
+Une nouvelle révision de la base s'importe d'abord dans la préversion, avec le code qui
+l'attend, puis dans la production à la publication (cf. ci-dessous) :
+
+```sh
+pnpm exec wrangler d1 execute DB --remote --env preview --file=database/bailly-revN.sql
+```
+
 `api.bailly.app` est un domaine personnalisé du Worker (`routes` de `wrangler.jsonc`,
 `custom_domain: true`) : Cloudflare en gère l'enregistrement DNS et le certificat.
 Le Worker n'a pas d'adresse `workers.dev` (`workers_dev: false`) : l'API n'est joignable

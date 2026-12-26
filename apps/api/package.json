@@ -9,6 +9,7 @@
     "dev": "node --watch --env-file-if-exists=.env src/node.ts",
     "start": "node src/node.ts",
     "dev:worker": "wrangler dev",
+    "deploy:preview": "wrangler deploy --env preview",
     "types": "wrangler types",
     "typecheck": "pnpm run types && tsc --noEmit",
     "test": "vitest run --project node",

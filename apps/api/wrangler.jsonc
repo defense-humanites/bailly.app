@@ -60,5 +60,33 @@
   // Cf. `src/Settings.ts` (`.env.example` documents them for Node.js).
   "vars": {
     "API_ENV": "production"
+  },
+  "env": {
+    // The preview (`pnpm run deploy:preview`, i.e. `wrangler deploy --env preview`):
+    // another Worker, deployed from `dev` by Workers Builds, with its own copy of the
+    // dictionary, so that a new revision can be imported and tested with the code
+    // that expects it before the production gets it (`wrangler d1 execute DB --remote
+    // --env preview`). No public address: only the preview of the front end reaches
+    // it, by its service binding. For a direct test, its `workers.dev` address can be
+    // turned on in the dashboard; the next deployment turns it off again.
+    "preview": {
+      "name": "bailly-api-preview",
+      // Never inherit the production's routes: Wrangler would move the custom domain
+      // (`api.bailly.app`) to this Worker.
+      "routes": [],
+      "workers_dev": false,
+      "preview_urls": false,
+      "cache": { "enabled": true },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "bailly-dict-preview",
+          "database_id": "7eedbe98-33ca-4925-ab97-682a773cb58f"
+        }
+      ],
+      "vars": {
+        "API_ENV": "production"
+      }
+    }
   }
 }
